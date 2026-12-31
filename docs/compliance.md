@@ -1,0 +1,24 @@
+# Compliance
+
+What was checked, what it rests on, and what is still open. This is not legal advice.
+
+| Topic | State |
+|---|---|
+| Starting models and teacher | Apache 2.0. Changes are stated and notices kept, as section 4 asks. Their licence is not withdrawn: ours covers our own work |
+| FalAR | The [dataset page](https://huggingface.co/datasets/inesc-id/FalAR) says CC BY 4.0; the [paper](https://arxiv.org/abs/2605.27062) is under CC BY-NC-SA 4.0. **Open:** confirmation from its authors that the dataset licence is the one on its page |
+| OpenSLR 28 | Apache 2.0 |
+| Common Voice | CC0. Its terms ask not to identify speakers: only sentences and renumbered voices are kept here |
+| Personal data | FalAR is speech by members of parliament in public sittings, published by others. Speaker numbers serve to separate tests and limit hours. They are left out here, but the utterance identifiers lead back to the public corpus |
+| Audio of users | None. Nothing here sends or collects audio |
+
+## Not allowed, whatever the licence
+
+Recording people without the consent the law requires, identifying someone from their voice, or presenting a transcript as an
+official record without a person checking it.
+
+## Before the weights are released
+
+- [ ] Written answer from the authors of FalAR
+- [ ] Model card with data, limits and results of the final test
+- [ ] Checksums of every file
+- [ ] The five release conditions in [architecture](architecture.md) met, with the transcripts in `benchmarks/`

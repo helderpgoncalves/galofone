@@ -1,0 +1,24 @@
+# Training
+
+Linux with an NVIDIA card and `pip install -e ".[train]"`. Training Galo takes about 30 GB of GPU memory. Every step can be
+stopped and started again. `D` is a working folder.
+
+```bash
+python -m galofone.pack     $D/falar/data                          # audio with direct access, beside each parquet file
+python -m galofone.rooms    2000 $D/rooms.npy                      # simulated meeting rooms
+python -m galofone.sets     --data $D/falar/data --split dev  --rooms $D/measured.txt --out $D/sets --n 200
+python -m galofone.sets     --data $D/falar/data --split test --rooms $D/measured.txt --out $D/sets --n 200
+python -m galofone.label    $TEACHER 'train_*' $D/labels.jsonl --data $D/falar/data
+python -m galofone.select   $D/labels.jsonl --out $D/chosen.jsonl
+python -m galofone.train    --init $NANO --train $D/chosen.jsonl --rooms $D/rooms.npy --sounds $D/sounds.txt \
+                            --sets $D/sets/dev-clean.json $D/sets/dev-far.json --out $D/run --step-size 3e-4
+python -m galofone.average  $NANO_HF $D/mix $D/run/2000 $D/run/2200 $D/run/2400 --share 0.6 0.8 1
+python -m galofone.evaluate $D/mix-0.8 $D/sets/test-clean.json $D/sets/test-far.json --out $D/eval
+python -m galofone.compare  $D/eval-nano/test-far.json $D/eval/test-far.json $D/sets/test-far.json
+python -m galofone.export   $NANO_HF nano-BF16.gguf $D/mix-0.8 galo-BF16.gguf
+```
+
+`$NANO_HF` is Nano loaded and saved once with Transformers, so that its weights carry the same names as the trained ones.
+`measured.txt` and `sounds.txt` list the measured rooms and the point-source noises of OpenSLR 28, one path a line.
+
+If training makes things worse, `python -m galofone.diagnose` compares step sizes on speech kept aside in a few minutes.

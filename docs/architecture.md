@@ -1,0 +1,38 @@
+# Architecture
+
+```
+microphone ─┬─ Pintainho   live text while people talk     small devices
+            ├─ Galo        the text that is kept           computers, recent phones
+            └─ voices      who is speaking                 an existing model, not trained here
+```
+
+| Part | Starts from | Why this one |
+|---|---|---|
+| Galo | [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), Apache 2.0 | lowest Portuguese error we found at its size; shares its vocabulary with the teacher |
+| Teacher | [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), 2.1B, Apache 2.0 | about half the error of Nano on our read sentences |
+| Pintainho | [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), Apache 2.0 | streams, and publishes training code and full-precision weights |
+| Voices | [Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization), OpenMDW 1.1 | up to 8 people, runs on every platform we target |
+
+## Decisions
+
+**The student hears a worse copy than the teacher.** The teacher writes down clean audio. The student gets half of it clean and
+half with the echo and noise of a room, and must produce the same text.
+
+**Each weight moves in proportion to its own size.** Nano keeps some weights near 0.002 and others near 0.15. AdamW with one
+learning rate of 2e-5 raised the far-field error on the development voices from 10.5 to 13.4 in 150 steps. With the step scaled
+to each weight, the same data lowers it.
+
+**Averaging with the original.** Mixing trained and original weights protects what the model already knew. How much to mix is
+chosen on the development voices.
+
+**The published file is the authors' file with new numbers in it.** `galofone.export` pairs every tensor by value and replaces
+it. With the original weights the output is byte for byte the published file, and it refuses to finish if a trained weight has
+no place.
+
+## A model is released only if
+
+1. the error across the room falls, and the 95% interval of the paired difference, over voices, leaves out zero;
+2. the error close to the microphone does not rise by more than 0.3 points;
+3. it writes nothing when nobody speaks;
+4. the compressed file loses at most 0.3 points against the full one;
+5. it is measured on the test voices once, after every choice has been made on the development voices.

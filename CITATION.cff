@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use Galofone, please cite it, and the FalAR corpus it learns from.
+title: "Galofone: European Portuguese speech recognition on the device"
+type: software
+authors:
+  - family-names: Gonçalves
+    given-names: Hélder
+repository-code: https://github.com/helderpgoncalves/galofone
+license-url: https://polyformproject.org/licenses/noncommercial/1.0.0
+references:
+  - type: article
+    title: "FalAR: A Large-scale Speaker-Annotated European Portuguese Speech Corpus of Parliamentary Sessions"
+    authors:
+      - family-names: Teixeira
+        given-names: Francisco
+      - name: others
+    year: 2026
+    url: https://arxiv.org/abs/2605.27062
