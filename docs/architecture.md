@@ -22,7 +22,8 @@ the sentence is fixed after 1.9 s, using 11% of that core. Phones have not been 
 
 The network also learns with plain PyTorch and the transducer loss of torchaudio, through the port in
 [tinyasr.blood](https://github.com/mahimairaja/tinyasr.blood) (Apache 2.0), so its training needs neither k2 nor icefall. So far
-this was checked only on six utterances.
+this was checked only on six utterances. `galofone.zipformer` is that network for whole batches; on 12 clips of
+different lengths it writes the same text as the port it comes from.
 
 ## Decisions
 

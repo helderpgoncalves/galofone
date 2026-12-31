@@ -17,6 +17,7 @@ dependencies = ["jiwer>=4", "num2words>=0.5.14"]
 [project.optional-dependencies]
 train = [
   "torch>=2.14",
+  "torchaudio>=2.11",
   "transformers>=5.27",
   "accelerate",
   "gguf",

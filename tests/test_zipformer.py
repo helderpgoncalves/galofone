@@ -1,0 +1,40 @@
+import unittest
+
+try:
+    import torch
+
+    from galofone.zipformer import ALLOWED, Pieces, Pintainho
+except ImportError:
+    torch = None
+
+
+@unittest.skipUnless(torch, "needs torch")
+class Small(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        torch.manual_seed(0)
+        cls.model = Pintainho().eval()
+
+    def test_a_batch_hears_what_each_one_hears_alone(self):
+        f = self.model.sound(torch.randn(3, 24000) / 10)
+        with torch.no_grad():
+            together, alone = self.model.hear(f), torch.cat([self.model.hear(x[None]) for x in f])
+        self.assertEqual(together.shape, (3, 36, 512))
+        self.assertLess(float((together - alone).abs().max()), 1e-4)
+
+    def test_what_is_recalled_step_by_step_is_what_training_uses(self):
+        y = torch.tensor([[5, 40, 41, 42]])
+        whole = self.model.recall(torch.nn.functional.pad(y, (2, 0)).unfold(1, 2, 1))
+        self.assertTrue(torch.allclose(whole[0, 2], self.model.recall(y[:, :2])[0], atol=1e-6))
+
+    def test_words_go_to_pieces_and_back(self):
+        own = ["<blk>", "<sos/eos>", "<unk>", "▁", ","] + ["."] * 27 + ["▁a", "ão", "▁ma", "m", "a", "n", "h", "ã"]
+        pieces = [""] * 4128
+        for i, p in zip(ALLOWED, own):
+            pieces[i] = p
+        p = Pieces(pieces)
+        self.assertEqual(p.decode(p.encode("amanhã, a mamã.")), "amanhã, a mamã.")
+
+
+if __name__ == "__main__":
+    unittest.main()

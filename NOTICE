@@ -9,6 +9,12 @@ This work builds on the following, which keep their own licences:
 - Cohere Transcribe 2 and Cohere Transcribe 2 Nano, Cohere and Cohere Labs, Apache License 2.0
   https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
   Galo is a modified version of Cohere Transcribe 2 Nano: its weights were trained further.
+- TinyASR, dkaraush and Telegram Messenger, Apache License 2.0
+  https://huggingface.co/TelegramMessenger/TinyASR
+  Pintainho is a modified version of it: its weights are trained further.
+- tinyasr.blood, Copyright 2026 Mahimai Raja J, Apache License 2.0
+  https://github.com/mahimairaja/tinyasr.blood
+  src/galofone/zipformer.py is adapted from its PyTorch port of TinyASR, with the changes stated in that file.
 - FalAR, F. Teixeira, C. Carvalho, M. Julião, C. Botelho, R. Solera-Ureña, S. Paulo, T. Rolland, B. Peters,
   I. Trancoso and A. Abad (INESC-ID), CC BY 4.0
   https://huggingface.co/datasets/inesc-id/FalAR

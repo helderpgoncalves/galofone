@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Training texts follow the spelling of Portugal, and the benchmarks count the forms of Brazil a model writes.
 - A training text now needs a second source for nearly every word, and for its first and last one.
+- Network and trainer of Pintainho, the small model for live text (`galofone.train_small`), experimental.
 
 ### Changed
 - Scoring treats "aspecto" and "aspeto" as the same word, for every model. Parliament errors of the starting model go from 4.1 to
