@@ -1,0 +1,13 @@
+name: Propose a dataset
+description: Speech in European Portuguese
+labels: [data]
+body:
+  - type: input
+    attributes: { label: Page of the dataset }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Licence, as its authors state it }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "What it contains: hours, people, regions, how the text was made" }
+    validations: { required: true }

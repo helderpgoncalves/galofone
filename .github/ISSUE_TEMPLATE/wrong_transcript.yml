@@ -1,0 +1,17 @@
+name: Wrong transcript
+description: The model heard something else
+labels: [transcript]
+body:
+  - type: markdown
+    attributes: { value: "Do not attach audio of people who have not agreed to it." }
+  - type: textarea
+    attributes: { label: What was said, description: Word for word }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What was written }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Model file and device }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Speaker's region and distance to the microphone }
