@@ -31,8 +31,8 @@ Word error rate, lower is better, before any training of ours:
 <!-- benchmarks -->
 | Test | Galo's starting model | Its teacher |
 |---|---|---|
-| Parliament, close microphone | 4.1 | |
-| Parliament, across a measured room | 9.7 | |
+| Parliament, close microphone | 3.7 | |
+| Parliament, across a measured room | 9.2 | |
 | Read sentences, close microphone | 6.4 | 3.2 |
 | Read sentences, simulated table | 20.8 | 11.5 |
 <!-- /benchmarks -->

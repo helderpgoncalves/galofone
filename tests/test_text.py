@@ -1,8 +1,8 @@
 import unittest
 
 from galofone.score import paired
-from galofone.select import repair
-from galofone.text import brazilian, european, looped, spoken
+from galofone.select import doubt, repair
+from galofone.text import brazilian, european, fluent, looped, modern, spoken
 
 
 class Text(unittest.TestCase):
@@ -56,6 +56,28 @@ class Text(unittest.TestCase):
     def test_other_words_are_counted_and_left(self):
         self.assertEqual(european("a equipe"), "a equipe")
         self.assertEqual(brazilian("a equipe"), ["equipe"])
+
+    def test_consonants_nobody_says(self):
+        for old, new in {
+            "O aspecto e a perspectiva respectiva": "O aspeto e a perspetiva respetiva",
+            "Acção directa do sector, em actos": "Ação direta do setor, em atos",
+            "a concepção, a excepção e o projecto eléctrico": "a conceção, a exceção e o projeto elétrico",
+            "reflectido e óptimo": "refletido e ótimo",
+        }.items():
+            self.assertEqual(modern(old), new)
+            self.assertEqual(spoken(old), spoken(new))
+        same = "O facto, o pacto, o contacto, a secção, a ficção e o carácter intelectual do espectador na Direct."
+        self.assertEqual(modern(same), same)
+
+    def test_hesitation_goes_and_the_sentence_stays(self):
+        self.assertEqual(fluent("Eh, o senhor, eh, disse. Eh... não."), "O senhor, disse. Não.")
+        self.assertEqual(fluent("nós, eh, eh preocupa-nos"), "nós, preocupa-nos")
+        self.assertEqual(fluent("O chefe tem mel."), "O chefe tem mel.")
+
+    def test_a_word_needs_a_second_source(self):
+        self.assertEqual(doubt("a b c d", "a b c d", "a c d"), (0, False))
+        self.assertEqual(doubt("a b x d", "a b c d", "a b c d"), (0.5, False))
+        self.assertEqual(doubt("a b c x", "a b c", "a b c"), (0.25, True))
 
 
 if __name__ == "__main__":

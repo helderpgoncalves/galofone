@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - Training texts follow the spelling of Portugal, and the benchmarks count the forms of Brazil a model writes.
+- A training text now needs a second source for nearly every word, and for its first and last one.
+
+### Changed
+- Scoring treats "aspecto" and "aspeto" as the same word, for every model. Parliament errors of the starting model go from 4.1 to
+  3.7 (close) and from 9.7 to 9.2 (across a room); part of the old figure was the spelling of older records.
 
 ## 0.1.0 - 2026-12-31
 

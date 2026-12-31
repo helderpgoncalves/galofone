@@ -13,6 +13,17 @@ microphone ─┬─ Pintainho   live text while people talk     small devices
 | Pintainho | [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), Apache 2.0 | streams, and publishes training code and full-precision weights |
 | Voices | [Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization), OpenMDW 1.1 | up to 8 people, runs on every platform we target |
 
+## Live text
+
+The live model listens again to the open sentence every 0.32 s and at each pause; the final model then replaces a finished
+sentence. Before any training of ours, with the original TinyASR engine and weights on one core of an Apple M1 (20 read sentences
+in Portuguese, 155 words, beam 4), a word of the final text first shows 0.3 s after it was said (median; 90% within 0.7 s) and
+the sentence is fixed after 1.9 s, using 11% of that core. Phones have not been measured.
+
+The network also learns with plain PyTorch and the transducer loss of torchaudio, through the port in
+[tinyasr.blood](https://github.com/mahimairaja/tinyasr.blood) (Apache 2.0), so its training needs neither k2 nor icefall. So far
+this was checked only on six utterances.
+
 ## Decisions
 
 **The student hears a worse copy than the teacher.** The teacher writes down clean audio. The student gets half of it clean and

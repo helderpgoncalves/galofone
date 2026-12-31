@@ -10,7 +10,7 @@ Word error rate in percent, lower is better, with its 95% interval over utteranc
 
 | Model | Error | 95% interval | Swapped | Missing | Extra | Forms of Brazil | Against the starting model |
 |---|---|---|---|---|---|---|---|
-| nano (`CohereLabs/cohere-transcribe-2.0-nano`) | 4.15 | 3.50 to 4.89 | 199 | 48 | 115 | 17 | starting model |
+| nano (`CohereLabs/cohere-transcribe-2.0-nano`) | 3.71 | 3.05 to 4.46 | 161 | 48 | 115 | 17 | starting model |
 
 ## Parliament, across a measured room, 0 to 10 dB
 
@@ -18,7 +18,7 @@ Word error rate in percent, lower is better, with its 95% interval over utteranc
 
 | Model | Error | 95% interval | Swapped | Missing | Extra | Forms of Brazil | Against the starting model |
 |---|---|---|---|---|---|---|---|
-| nano (`CohereLabs/cohere-transcribe-2.0-nano`) | 9.66 | 8.03 to 11.65 | 556 | 109 | 178 | 22 | starting model |
+| nano (`CohereLabs/cohere-transcribe-2.0-nano`) | 9.23 | 7.53 to 11.27 | 518 | 109 | 178 | 22 | starting model |
 
 ## Read sentences, close microphone
 

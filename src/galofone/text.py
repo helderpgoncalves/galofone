@@ -12,7 +12,9 @@ def norm(s):
 
 
 def spoken(s):
-    """Numbers as words, so that "28,4%" and "vinte e oito vírgula quatro por cento" compare equal."""
+    """Numbers as words, so that "28,4%" and "vinte e oito vírgula quatro por cento" compare equal; so do both spellings
+    of a consonant that is not said ("aspecto", "aspeto")."""
+    s = modern(unicodedata.normalize("NFC", s))
     s = re.sub(r"(?<=\d)\.(?=\d{3}\b)", "", s).replace("%", " por cento").replace("€", " euros")
     s = re.sub(r"(\d+),(\d+)", lambda m: f"{num2words(int(m[1]), lang='pt')} vírgula {num2words(int(m[2]), lang='pt')}", s)
     s = re.sub(r"\d+", lambda m: num2words(int(m[0]), lang="pt") if len(m[0]) < 10 else m[0], s)
@@ -77,6 +79,28 @@ SAME = {
 LETTERS = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 NOUN = re.compile(r"(?<!que )(?<!não )\b(o|do|no|ao|um|sob|sem|pelo) controle\b", re.I)
 FACT = re.compile(r"\b(o|do|ao|pelo) fato (?=que\b|de (?!treino|banho|macaco|gala|cerimónia))", re.I)
+
+
+# Consonants Portugal stopped writing with the 1990 agreement and Brazil may still write. Only words where it is never said.
+SILENT = re.compile(
+    r"\b(?:(?:pers|pros|retros)pec(?=tiv)|respec(?=tiv)|aspec(?=tos?\b)|direc(?=t(?:[oa]s?\b|amente|iv|or|riz)|ç(?:ão|ões)\b)"
+    r"|(?:in)?correc(?=t[oa]s?\b|ç)|inspec(?=t[oa]r|ç)|(?:con|per|re|ex|inter)cep(?=ç)|excep(?=cion|t[ou])|detec(?=t[aáeo]|ç)"
+    r"|(?:sub|inter)?sec(?=tor(?:es|ia[li]s?)?\b)|ac(?=tos?\b|tua|tiv|ç(?:ão|ões)\b)|objec(?=tiv|t[oa]s?\b|ç)|projec(?=t[oa]|ç)"
+    r"|colec(?=tiv|ç)|reflec(?=t)|protec(?=ç|t)|selec(?=ç)|redac(?=ç|t)|reac(?=ç)|frac(?=ç)|afec(?=t)"
+    r"|efec(?=t)|adop(?=t|ç)|óp(?=tim)|arquitec(?=t)|el[eé]c(?=tr[iíoó]))",
+    re.I,
+)
+HESITATION = re.compile(r"(^|[.?!…]\s+)?(?:\beh\b[,.…]*\s*)+(\w)?", re.I)
+
+
+def modern(text):
+    """Spelling in force in Portugal: "aspeto", "respetivo", "conceção"."""
+    return SILENT.sub(lambda m: m[0][:-1], text)
+
+
+def fluent(text):
+    """Without the "eh" of somebody looking for a word."""
+    return HESITATION.sub(lambda m: (m[1] or "") + ((m[2] or "").upper() if m[1] is not None else m[2] or ""), text).strip()
 
 
 def european(text):

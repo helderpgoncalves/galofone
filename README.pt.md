@@ -31,8 +31,8 @@ Percentagem de palavras erradas (menos é melhor), antes de qualquer treino noss
 <!-- benchmarks -->
 | Teste | Modelo de partida do Galo | O professor dele |
 |---|---|---|
-| Parlamento, microfone perto | 4,1 | |
-| Parlamento, do outro lado de uma sala medida | 9,7 | |
+| Parlamento, microfone perto | 3,7 | |
+| Parlamento, do outro lado de uma sala medida | 9,2 | |
 | Frases lidas, microfone perto | 6,4 | 3,2 |
 | Frases lidas, mesa simulada | 20,8 | 11,5 |
 <!-- /benchmarks -->

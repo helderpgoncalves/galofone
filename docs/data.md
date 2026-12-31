@@ -19,8 +19,10 @@ people. So:
    *déficit* into *défice*, *controle* into *controlo* and *registro* into *registo*.
 3. What is left of Brazilian spelling (*econômico*, *comitê*, *porcentagem*) becomes the spelling of Portugal, by a rule checked against
    the official record. Utterances with words that are Brazilian and not only a spelling (*equipe*, *ônibus*) are left out.
-4. An utterance stays if the teacher and the older recogniser heard nearly the same thing. Loops, repeats and impossible speaking
-   rates go. No voice gets more than 4 hours.
+4. Spelling follows the agreement in force (*aspeto*, *respetivo*), and the "eh" of somebody looking for a word goes.
+5. Every word needs a second source. An utterance goes if more than 3% of its words were written by the teacher alone, or were
+   written by both others and missed by the teacher, or if this happens to its first or last word, which may be cut in half.
+6. Loops, repeats and impossible speaking rates go. No voice gets more than 4 hours.
 
 ## Keeping the tests honest
 
@@ -30,6 +32,8 @@ people. So:
 - No private recording and no real meeting is used for training.
 
 ## Known gaps
+
+A strict choice also favours easy speech, which every source writes alike. Whether it gives a better model is measured, not assumed.
 
 Parliament is formal speech, one person at a time, near a microphone. Conversation, overlapping speakers, children and many
 regional accents are missing or rare. Expect worse results there.
