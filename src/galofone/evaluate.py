@@ -32,8 +32,10 @@ def transcribe(model, processor, wavs, batch=24, mode="verbatim"):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("model"), p.add_argument("sets", nargs="+")
-    p.add_argument("--out", required=True), p.add_argument("--mode", default="verbatim")
+    p.add_argument("model")
+    p.add_argument("sets", nargs="+")
+    p.add_argument("--out", required=True)
+    p.add_argument("--mode", default="verbatim")
     a = p.parse_args()
     processor = AutoProcessor.from_pretrained(a.model)
     model = AutoModelForSpeechSeq2Seq.from_pretrained(a.model, dtype=torch.bfloat16).to("cuda").eval()

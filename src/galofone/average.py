@@ -13,7 +13,9 @@ from safetensors.torch import load_file, save_file
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("base"), p.add_argument("out"), p.add_argument("steps", nargs="+")
+    p.add_argument("base")
+    p.add_argument("out")
+    p.add_argument("steps", nargs="+")
     p.add_argument("--share", type=float, nargs="+", default=[1.0], help="weight of the training against the original")
     a = p.parse_args()
     base = load_file(f"{a.base}/model.safetensors")

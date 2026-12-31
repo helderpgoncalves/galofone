@@ -14,7 +14,8 @@ from .train import Collate, Speech, groups
 init, chosen, rooms = sys.argv[1:4]
 torch.cuda.set_per_process_memory_fraction(0.3)
 items = [json.loads(x) for x in open(chosen)]
-random.seed(3), random.shuffle(items)
+random.seed(3)
+random.shuffle(items)
 P = AutoProcessor.from_pretrained(init)
 R = list(np.load(rooms, allow_pickle=True))
 data, make = Speech(items, R, [], 0.5), Collate(P)
@@ -67,7 +68,8 @@ for step in map(float, sys.argv[4:]):
         now = loss(m, x)
         now.backward()
         torch.nn.utils.clip_grad_norm_(ws, 1.0)
-        opt.step(), opt.zero_grad(set_to_none=True)
+        opt.step()
+        opt.zero_grad(set_to_none=True)
         seen.append(now.item())
     print(
         "step",

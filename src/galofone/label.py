@@ -21,12 +21,12 @@ from .text import looped, norm
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("model"), p.add_argument("split"), p.add_argument("out")
-    (
-        p.add_argument("--data", required=True),
-        p.add_argument("--share", default="0/1"),
-        p.add_argument("--batch", type=int, default=32),
-    )
+    p.add_argument("model")
+    p.add_argument("split")
+    p.add_argument("out")
+    p.add_argument("--data", required=True)
+    p.add_argument("--share", default="0/1")
+    p.add_argument("--batch", type=int, default=32)
     p.add_argument("--limit", type=int, default=0)
     a = p.parse_args()
     i, n = map(int, a.share.split("/"))

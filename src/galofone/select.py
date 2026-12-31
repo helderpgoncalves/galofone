@@ -53,7 +53,8 @@ def repair(text, auto, gazette):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("labels", nargs="+"), p.add_argument("--out", required=True)
+    p.add_argument("labels", nargs="+")
+    p.add_argument("--out", required=True)
     p.add_argument("--agree", type=float, default=0.2)
     p.add_argument("--hours-per-voice", type=float, default=4)
     a = p.parse_args()
@@ -83,7 +84,8 @@ def main():
                 why[reason] += 1
                 if reason != "kept":
                     continue
-                seen.add(x), swaps.update(sw)
+                seen.add(x)
+                swaps.update(sw)
                 voice[who] += r["duration"]
                 hours += r["duration"] / 3600
                 out.write(

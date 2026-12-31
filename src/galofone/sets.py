@@ -17,8 +17,11 @@ from .audio import RATE, Reader, far, rows
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--data", required=True), p.add_argument("--split", required=True), p.add_argument("--rooms", required=True)
-    p.add_argument("--out", required=True), p.add_argument("--n", type=int, default=240)
+    p.add_argument("--data", required=True)
+    p.add_argument("--split", required=True)
+    p.add_argument("--rooms", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--n", type=int, default=240)
     a = p.parse_args()
     rng, pick, read = np.random.default_rng(5), [], Reader()
     good = [r for r in rows(a.data, a.split) if r["cer"] is not None and r["cer"] <= 0.03 and 4 <= r["duration"] <= 25]

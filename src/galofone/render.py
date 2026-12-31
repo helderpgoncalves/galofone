@@ -33,12 +33,10 @@ def some(job):
 
 def main():
     p = argparse.ArgumentParser()
-    (
-        p.add_argument("chosen"),
-        p.add_argument("out"),
-        p.add_argument("--rooms", required=True),
-        p.add_argument("--sounds", required=True),
-    )
+    p.add_argument("chosen")
+    p.add_argument("out")
+    p.add_argument("--rooms", required=True)
+    p.add_argument("--sounds", required=True)
     a = p.parse_args()
     items = sorted(enumerate(map(json.loads, open(a.chosen))), key=lambda x: (x[1]["file"], x[1]["at"]))
     jobs = [items[i : i + 60] for i in range(0, len(items), 60)]
