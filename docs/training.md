@@ -21,4 +21,14 @@ python -m galofone.export   $NANO_HF nano-BF16.gguf $D/mix-0.8 galo-BF16.gguf
 `$NANO_HF` is Nano loaded and saved once with Transformers, so that its weights carry the same names as the trained ones.
 `measured.txt` and `sounds.txt` list the measured rooms and the point-source noises of OpenSLR 28, one path a line.
 
+## Making it small
+
+```bash
+python -m galofone.train --squeeze 135 --init $D/mix-0.8 --train $D/chosen.jsonl --rooms $D/rooms.npy --sounds $D/sounds.txt \
+                         --sets $D/sets/dev-clean.json $D/sets/dev-far.json --out $D/small --step-size 3e-4
+```
+
+This first measures what each matrix tolerates, which takes several minutes, and writes the choice to `bits.json`. The checkpoints hold
+the squeezed values in ordinary files: the compact file for phones does not exist yet.
+
 If training makes things worse, `python -m galofone.diagnose` compares step sizes on speech kept aside in a few minutes.

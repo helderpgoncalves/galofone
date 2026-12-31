@@ -21,6 +21,7 @@ from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
 from .audio import RATE, Reader, across, noise
 from .evaluate import transcribe
 from .score import score
+from .squeeze import Squeezed, divergence, megabytes, plan
 
 PROMPT = "<|startofcontext|><|startoftranscript|><|pnc|><|verbatim|><|pt|>"
 
@@ -102,24 +103,23 @@ class Batches(Sampler):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--init", required=True), p.add_argument("--train", required=True), p.add_argument("--out", required=True)
-    (
-        p.add_argument("--sets", nargs="+", required=True),
-        p.add_argument("--rooms", required=True),
-        p.add_argument("--sounds", default=""),
-    )
-    (
-        p.add_argument("--step-size", type=float, default=1e-4),
-        p.add_argument("--steps", type=int, default=6000),
-        p.add_argument("--warmup", type=int, default=300),
-    )
-    p.add_argument("--seconds", type=float, default=480), p.add_argument("--accumulate", type=int, default=2)
-    p.add_argument("--clean", type=float, default=0.5), p.add_argument("--every", type=int, default=500)
-    (
-        p.add_argument("--patience", type=int, default=4),
-        p.add_argument("--memory", type=float, default=0.33),
-        p.add_argument("--seed", type=int, default=1),
-    )
+    p.add_argument("--init", required=True)
+    p.add_argument("--train", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--sets", nargs="+", required=True)
+    p.add_argument("--rooms", required=True)
+    p.add_argument("--sounds", default="")
+    p.add_argument("--step-size", type=float, default=1e-4)
+    p.add_argument("--steps", type=int, default=6000)
+    p.add_argument("--warmup", type=int, default=300)
+    p.add_argument("--seconds", type=float, default=480)
+    p.add_argument("--accumulate", type=int, default=2)
+    p.add_argument("--clean", type=float, default=0.5)
+    p.add_argument("--every", type=int, default=500)
+    p.add_argument("--patience", type=int, default=4)
+    p.add_argument("--memory", type=float, default=0.33)
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--squeeze", type=float, default=0, help="learn to fit in this many megabytes, following --init")
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     torch.manual_seed(a.seed)
@@ -163,6 +163,21 @@ def main():
         )
         return sum(x["wer"] for x in r.values()) / len(r)
 
+    small = teacher = None
+    if a.squeeze:
+        teacher = copy.deepcopy(model).to(torch.bfloat16).eval().requires_grad_(False)
+        path = f"{a.out}/bits.json"
+        if not os.path.exists(path):  # judged on training speech: the development sets only choose checkpoints
+            some = random.Random(a.seed).sample(items, 48)
+            ears = Speech(some, room, sounds, a.clean)
+            x = [Collate(processor)([ears[i, i] for i in range(b, b + 16)]) for b in (0, 16, 32)]
+            x = [{k: v.to("cuda", torch.bfloat16 if v.is_floating_point() else None) for k, v in y.items()} for y in x]
+            bits, harm = plan(copy.deepcopy(teacher), x, a.squeeze)
+            json.dump(dict(bits=bits, harm=harm), open(path, "w"), indent=1)
+        small = Squeezed(model, json.load(open(path))["bits"])
+        low = sum(b == 2 for b in small.bits.values())
+        print(f"{megabytes(model, small.bits):.1f} MB, {low} of {len(small.bits)} matrices at 2 bits", flush=True)
+
     parts = groups(model, a.step_size)
     weights = [w for g in parts for w in g["params"]]
     opt = torch.optim.AdamW(parts, weight_decay=0.01, betas=(0.9, 0.98), fused=True)
@@ -172,11 +187,18 @@ def main():
     keep, first = f"{a.out}/state.pt", 1
     if os.path.exists(keep):  # stopped to give way to others: go on from there
         old = torch.load(keep, map_location="cuda", weights_only=True)
-        model.load_state_dict(old["model"]), opt.load_state_dict(old["opt"]), rate.load_state_dict(old["rate"])
+        model.load_state_dict(old["model"])
+        opt.load_state_dict(old["opt"])
+        rate.load_state_dict(old["rate"])
         first, best, bad = old["step"] + 1, old["best"], old["bad"]
+        if small:
+            small.tables = old["tables"]
+            small.press()
         del old
         print("RESUMED at", first, flush=True)
     else:
+        if small:
+            small.press()
         best, bad = test(0), 0
     # a resumed run draws other speech, instead of hearing the beginning again
     data = iter(
@@ -206,14 +228,26 @@ def main():
                     w, s = random.randint(0, 30), random.randint(0, max(f.shape[1] - 31, 0))
                     f[b, s : s + w] = 0
             with torch.autocast("cuda", torch.bfloat16):
-                loss = model(**x).loss / a.accumulate
+                y = model(**x)
+                loss = y.loss
+                if small:
+                    with torch.no_grad():
+                        sure = teacher(**x).logits
+                    loss = loss + divergence(y.logits, sure, x["labels"])
+                loss = loss / a.accumulate
             loss.backward()
             total += loss.item()
             sec += x["attention_mask"].sum().item() / 100
         norm = torch.nn.utils.clip_grad_norm_(weights, 1.0)
         if not math.isfinite(norm):
             raise SystemExit(f"broken at step {step}")
-        opt.step(), rate.step(), opt.zero_grad(set_to_none=True)
+        if small:  # the update is for the full weights, the next step runs on the squeezed ones
+            small.release()
+        opt.step()
+        rate.step()
+        opt.zero_grad(set_to_none=True)
+        if small:
+            small.press()
         if step % 50 == 0:
             print(
                 f"{step} loss {total / 50:.3f} grad {norm:.2f} rate {rate.get_last_lr()[0] / parts[0]['initial_lr']:.2f} {sec / (time.time() - t):.0f}x {torch.cuda.max_memory_allocated() / 2**30:.0f} GB",
@@ -226,11 +260,23 @@ def main():
             processor.save_pretrained(f"{a.out}/{step}")
             best, bad = (now, 0) if now < best else (best, bad + 1)
         if step % 100 == 0 or step % a.every == 0:
+            if small:
+                small.release()
             torch.save(
-                dict(model=model.state_dict(), opt=opt.state_dict(), rate=rate.state_dict(), step=step, best=best, bad=bad),
+                dict(
+                    tables=small.tables if small else {},
+                    model=model.state_dict(),
+                    opt=opt.state_dict(),
+                    rate=rate.state_dict(),
+                    step=step,
+                    best=best,
+                    bad=bad,
+                ),
                 keep + ".new",
             )
             os.replace(keep + ".new", keep)
+            if small:
+                small.press()
             if bad >= a.patience:
                 print("STOPPED: no longer improving", flush=True)
                 break

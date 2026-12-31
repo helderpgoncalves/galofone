@@ -25,6 +25,11 @@ to each weight, the same data lowers it.
 **Averaging with the original.** Mixing trained and original weights protects what the model already knew. How much to mix is
 chosen on the development voices.
 
+**Compression is learned, not applied at the end.** Sixteen rows of a matrix share a table of 4 or 8 values, and each weight becomes
+2 or 3 bits. Training runs on the squeezed weights, with the full model as a second teacher. Which matrices get 2 bits is measured:
+each is squeezed alone, and those that change the output least for the space they save go first, until the file fits the target
+size. The first target is 135 MB. This is an experiment: no result is claimed yet. See [research](research.md).
+
 **The published file is the authors' file with new numbers in it.** `galofone.export` pairs every tensor by value and replaces
 it. With the original weights the output is byte for byte the published file, and it refuses to finish if a trained weight has
 no place.
