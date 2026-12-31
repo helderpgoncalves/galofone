@@ -45,4 +45,5 @@ Word error rate in percent, lower is better, with its 95% interval over utteranc
 - Parliament references come from the official record where it already matches an independent recogniser, which favours easy speech.
 - "Forms of Brazil" counts words that Portugal spells or says in another way, from the list in `galofone.text`.
 - Common Voice may have been in the training data of the models compared, ours included through the model it starts from.
+- The read sentences are looked at during development, to see that a gain holds outside parliament. Only the parliament test voices are kept unseen until a model is finished.
 - The development sets choose checkpoints and are not reported as results.
