@@ -21,4 +21,4 @@ official record without a person checking it.
 - [ ] Written answer from the authors of FalAR
 - [ ] Model card with data, limits and results of the final test
 - [ ] Checksums of every file
-- [ ] The five release conditions in [architecture](architecture.md) met, with the transcripts in `benchmarks/`
+- [ ] The six release conditions in [architecture](architecture.md) met, with the transcripts in `benchmarks/`

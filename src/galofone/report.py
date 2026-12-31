@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .score import paired, score
+from .text import brazilian
 
 ROOT = Path(__file__).resolve().parents[2]
 SETS = {
@@ -46,8 +47,8 @@ def render(root=ROOT):
             "",
             f"`{s}`: {len(items)} utterances, {len({x['voice'] for x in items})} voices.",
             "",
-            "| Model | Error | 95% interval | Swapped | Missing | Extra | Against the starting model |",
-            "|---|---|---|---|---|---|---|",
+            "| Model | Error | 95% interval | Swapped | Missing | Extra | Forms of Brazil | Against the starting model |",
+            "|---|---|---|---|---|---|---|---|",
         ]
         for name, r in sorted(((n, r[s]) for n, r in runs.items() if s in r), key=lambda x: score(items, x[1]["hyps"])["wer"]):
             q, against = score(items, r["hyps"]), "starting model"
@@ -55,7 +56,7 @@ def render(root=ROOT):
                 p = paired(items, runs[BASE][s]["hyps"], r["hyps"])
                 against = f"{p['difference']:+.2f} [{p['low']:+.2f}, {p['high']:+.2f}], better on {p['voices_better']} of {p['voices']} voices"
             out.append(
-                f"| {name} (`{r['model']}`) | {q['wer']:.2f} | {q['low']:.2f} to {q['high']:.2f} | {q['swapped']} | {q['missing']} | {q['extra']} | {against} |"
+                f"| {name} (`{r['model']}`) | {q['wer']:.2f} | {q['low']:.2f} to {q['high']:.2f} | {q['swapped']} | {q['missing']} | {q['extra']} | {sum(len(brazilian(h)) for h in r['hyps'])} | {against} |"
             )
         out.append("")
     out += [
@@ -64,6 +65,7 @@ def render(root=ROOT):
         "- The last column compares the same utterances and resamples whole voices: a difference is real only if its interval leaves out zero.",
         '- "Across a room" is close speech played through room responses by calculation. It is not a recording of a table.',
         "- Parliament references come from the official record where it already matches an independent recogniser, which favours easy speech.",
+        '- "Forms of Brazil" counts words that Portugal spells or says in another way, from the list in `galofone.text`.',
         "- Common Voice may have been in the training data of the models compared, ours included through the model it starts from.",
         "- The development sets choose checkpoints and are not reported as results.",
         "",

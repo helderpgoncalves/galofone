@@ -15,7 +15,7 @@ import re
 
 import jiwer
 
-from .text import norm, spoken
+from .text import brazilian, european, norm, spoken
 
 SHORT = {"sr", "sra", "srs", "sras", "dr", "dra", "drs", "dras"}  # abbreviations are not mistakes
 WORD = re.compile(r"\w+(?:['’]\w+)?")
@@ -63,6 +63,7 @@ def main():
         for f in a.labels:
             for r in map(json.loads, open(f)):
                 text, sw = repair(r["text"], r["transcription"] or "", r["wrd"] or "")
+                text = european(text)
                 x, y = spoken(text), spoken(r["transcription"] or "")
                 n, who = len(x.split()), r["speaker_id"]
                 gap = jiwer.wer(y, x) if y and x else 1
@@ -75,6 +76,8 @@ def main():
                     if not 0.7 <= n / r["duration"] <= 5
                     else "disagree"
                     if gap > a.agree
+                    else "vocabulary of Brazil"
+                    if brazilian(text)
                     else "repeated"
                     if x in seen
                     else "voice"

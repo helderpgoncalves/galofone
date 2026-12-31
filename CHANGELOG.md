@@ -4,6 +4,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+### Added
+- Training texts follow the spelling of Portugal, and the benchmarks count the forms of Brazil a model writes.
+
 ## 0.1.0 - 2026-12-31
 
 Code, test sets and starting point. No model weights.

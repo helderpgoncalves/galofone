@@ -2,7 +2,7 @@ import unittest
 
 from galofone.score import paired
 from galofone.select import repair
-from galofone.text import looped, spoken
+from galofone.text import brazilian, european, looped, spoken
 
 
 class Text(unittest.TestCase):
@@ -31,6 +31,31 @@ class Text(unittest.TestCase):
     def test_loops(self):
         self.assertTrue(looped("e depois e depois e depois e depois"))
         self.assertFalse(looped("muito muito obrigado senhor presidente"))
+
+    def test_spelling_of_portugal(self):
+        for brazil, portugal in {
+            "O déficit econômico": "O défice económico",
+            "Antônio e o Comitê": "António e o Comité",
+            "o controle do gênero": "o controlo do género",
+            "o fato de não haver registro": "o facto de não haver registo",
+        }.items():
+            self.assertEqual(european(brazil), portugal)
+            self.assertTrue(brazilian(brazil))
+
+    def test_what_is_already_portuguese_stays(self):
+        for s in (
+            "Dói-me o estômago, e a fêmea também.",
+            "Dêmos um passeio junto ao Rhône.",
+            "Quero que controle a despesa, que o controle bem.",
+            "Vestiu o fato de treino, de fato e gravata.",
+            "Eles têm-no e vêm amanhã; a avó e o avô também.",
+        ):
+            self.assertEqual(european(s), s)
+            self.assertEqual(brazilian(s), [])
+
+    def test_other_words_are_counted_and_left(self):
+        self.assertEqual(european("a equipe"), "a equipe")
+        self.assertEqual(brazilian("a equipe"), ["equipe"])
 
 
 if __name__ == "__main__":

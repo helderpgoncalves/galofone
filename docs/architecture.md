@@ -40,4 +40,6 @@ no place.
 2. the error close to the microphone does not rise by more than 0.3 points;
 3. it writes nothing when nobody speaks;
 4. the compressed file loses at most 0.3 points against the full one;
-5. it is measured on the test voices once, after every choice has been made on the development voices.
+5. it writes the Portuguese of Portugal: no more forms of Brazil than the starting model on any set, and none that is only a
+   spelling on the development voices;
+6. it is measured on the test voices once, after every choice has been made on the development voices.

@@ -17,7 +17,9 @@ people. So:
 1. The teacher listens to the clean audio and writes down what was said.
 2. One of its words gives way only where the record **and** an older recogniser agree with each other against it. This turns
    *déficit* into *défice*, *controle* into *controlo* and *registro* into *registo*.
-3. An utterance stays if the teacher and the older recogniser heard nearly the same thing. Loops, repeats and impossible speaking
+3. What is left of Brazilian spelling (*econômico*, *comitê*, *porcentagem*) becomes the spelling of Portugal, by a rule checked against
+   the official record. Utterances with words that are Brazilian and not only a spelling (*equipe*, *ônibus*) are left out.
+4. An utterance stays if the teacher and the older recogniser heard nearly the same thing. Loops, repeats and impossible speaking
    rates go. No voice gets more than 4 hours.
 
 ## Keeping the tests honest
