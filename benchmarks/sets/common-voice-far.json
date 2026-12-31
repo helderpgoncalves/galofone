@@ -1,0 +1,642 @@
+[
+{
+"id": "000",
+"ref": "O velho é ser amigo das palavras.",
+"voice": "v0"
+},
+{
+"id": "001",
+"ref": "Eu não disse isso",
+"voice": "v0"
+},
+{
+"id": "002",
+"ref": "Cheguei ao dinheiro da minha pensão, por favor?",
+"voice": "v0"
+},
+{
+"id": "003",
+"ref": "Melhor primeiro na aldeia do que o último da cidade.",
+"voice": "v0"
+},
+{
+"id": "004",
+"ref": "Quantas horas a criança irá trabalhar todos os dias?",
+"voice": "v0"
+},
+{
+"id": "005",
+"ref": "Precisamos falar sobre abuso sexual",
+"voice": "v0"
+},
+{
+"id": "006",
+"ref": "Entre as causas das desgraças humanas estão o orgulho e o egoísmo",
+"voice": "v0"
+},
+{
+"id": "007",
+"ref": "Sob o cobertor não há preto ou branco.",
+"voice": "v0"
+},
+{
+"id": "008",
+"ref": "Vinha do decênio anterior.",
+"voice": "v0"
+},
+{
+"id": "009",
+"ref": "O Secretário permanente terá seu domicílio no mesmo da Comissão mista.",
+"voice": "v0"
+},
+{
+"id": "010",
+"ref": "Com um bom gole de mosto, a alma retorna ao corpo.",
+"voice": "v0"
+},
+{
+"id": "011",
+"ref": "O bebê vai ter um aniversário na próxima semana.",
+"voice": "v0"
+},
+{
+"id": "012",
+"ref": "La Neus rejeitou todas as honras.",
+"voice": "v0"
+},
+{
+"id": "013",
+"ref": "Jogue a política feliz",
+"voice": "v0"
+},
+{
+"id": "014",
+"ref": "Dos pais quando eles são velhos, não negligencie um ponto deles.",
+"voice": "v0"
+},
+{
+"id": "015",
+"ref": "Plantação de cabras, pior do que nublado.",
+"voice": "v0"
+},
+{
+"id": "016",
+"ref": "As duas línguas oficiais da comunidade autônoma são valencianas e espanholas.",
+"voice": "v0"
+},
+{
+"id": "017",
+"ref": "Modelos de bonecos infláveis",
+"voice": "v0"
+},
+{
+"id": "018",
+"ref": "Prateleiras de caça ninguém fica rico",
+"voice": "v0"
+},
+{
+"id": "019",
+"ref": "Se o dinheiro ri, o certo é chorar.",
+"voice": "v0"
+},
+{
+"id": "020",
+"ref": "Voltou a pedir ao eleitorado que se faça de tolo",
+"voice": "v0"
+},
+{
+"id": "021",
+"ref": "Eles conversaram por um longo tempo em uma atmosfera pacífica e livre.",
+"voice": "v0"
+},
+{
+"id": "022",
+"ref": "Tentará desvincular sua imagem do episódio",
+"voice": "v0"
+},
+{
+"id": "023",
+"ref": "Tenho justamente uma casa que vai vagar, e serve.",
+"voice": "v0"
+},
+{
+"id": "024",
+"ref": "A cadela ficou famosa por acenar para os clientes do supermercado",
+"voice": "v0"
+},
+{
+"id": "025",
+"ref": "Não se esqueça que foram criados juntos",
+"voice": "v0"
+},
+{
+"id": "026",
+"ref": "Abra a porta para a borda!",
+"voice": "v0"
+},
+{
+"id": "027",
+"ref": "À vista ou parcelado?",
+"voice": "v0"
+},
+{
+"id": "028",
+"ref": "Saiu apressado após a chamada",
+"voice": "v0"
+},
+{
+"id": "029",
+"ref": "Como vai o seu nome",
+"voice": "v0"
+},
+{
+"id": "030",
+"ref": "Trabalhe antes do prazer.",
+"voice": "v0"
+},
+{
+"id": "031",
+"ref": "Nos conflitos individuais de interpretação e aplicação do Acordo Coletivo, o procedimento será voluntário.",
+"voice": "v0"
+},
+{
+"id": "032",
+"ref": "Em que aeronave seremos?",
+"voice": "v0"
+},
+{
+"id": "033",
+"ref": "E é a torneira",
+"voice": "v0"
+},
+{
+"id": "034",
+"ref": "Adquire o conhecimento econômico, comercial e social que lhe permite trabalhar como profissional autônomo.",
+"voice": "v0"
+},
+{
+"id": "035",
+"ref": "Para obter a documentação, foi um processo bem burocrático",
+"voice": "v0"
+},
+{
+"id": "036",
+"ref": "Gaivota na praia, marinheiro no chão.",
+"voice": "v0"
+},
+{
+"id": "037",
+"ref": "Todo mundo pode subir para um burro baixo.",
+"voice": "v0"
+},
+{
+"id": "038",
+"ref": "O que não foi visto em resumos, as costuras fazem de você pragas.",
+"voice": "v0"
+},
+{
+"id": "039",
+"ref": "Santa Rita do Araguaia",
+"voice": "v0"
+},
+{
+"id": "040",
+"ref": "A vossa coragem e sacrifício serão lembrados para todo o sempre.",
+"voice": "v0"
+},
+{
+"id": "041",
+"ref": "Remove a maquiagem e tonifica a pele da face",
+"voice": "v0"
+},
+{
+"id": "042",
+"ref": "Tempo todo o amanhecer.",
+"voice": "v0"
+},
+{
+"id": "043",
+"ref": "Havia então um andaço de febres;",
+"voice": "v0"
+},
+{
+"id": "044",
+"ref": "A congada é uma celebração religiosa brasileira",
+"voice": "v0"
+},
+{
+"id": "045",
+"ref": "normas gerais de licitação e contratação, em todas as modalidades",
+"voice": "v1"
+},
+{
+"id": "046",
+"ref": "Engajada nas causas e lutas sociais",
+"voice": "v1"
+},
+{
+"id": "047",
+"ref": "Pouco depois foram jantar; mas o jantar não foi alegre.",
+"voice": "v1"
+},
+{
+"id": "048",
+"ref": "é livre a manifestação do pensamento, sendo vedado o anonimato;",
+"voice": "v1"
+},
+{
+"id": "049",
+"ref": "emigração e imigração, entrada, extradição e expulsão de estrangeiros;",
+"voice": "v1"
+},
+{
+"id": "050",
+"ref": "Todo belo edifício ainda não é um templo.",
+"voice": "v1"
+},
+{
+"id": "051",
+"ref": "piso salarial proporcional à extensão e à complexidade do trabalho;",
+"voice": "v1"
+},
+{
+"id": "052",
+"ref": "Deve ser melhor em alguns dias.",
+"voice": "v1"
+},
+{
+"id": "053",
+"ref": "Participou do reforço escolar",
+"voice": "v1"
+},
+{
+"id": "054",
+"ref": "Max Müller foi um linguista, orientalista e mitólogo alemão.",
+"voice": "v1"
+},
+{
+"id": "055",
+"ref": "Os invernos eram especialmente difíceis à beira do Onyar, dentro e fora.",
+"voice": "v1"
+},
+{
+"id": "056",
+"ref": "Vindo de um danado.",
+"voice": "v1"
+},
+{
+"id": "057",
+"ref": "As flores, entulhadas daquele livro de leitura, tornaram-se o que se esperava delas.",
+"voice": "v1"
+},
+{
+"id": "058",
+"ref": "Ansiavam por um novo governo que não desvalorizasse a vida humana",
+"voice": "v1"
+},
+{
+"id": "059",
+"ref": "Selecionou o zagueiro, o atacante e o goleiro",
+"voice": "v1"
+},
+{
+"id": "060",
+"ref": "A polícia agiu com truculência",
+"voice": "v1"
+},
+{
+"id": "061",
+"ref": "cooperação entre os povos para o progresso da humanidade;",
+"voice": "v1"
+},
+{
+"id": "062",
+"ref": "O trabalho elogia o mestre.",
+"voice": "v1"
+},
+{
+"id": "063",
+"ref": "destinado a assegurar o exercício dos direitos sociais e individuais",
+"voice": "v1"
+},
+{
+"id": "064",
+"ref": "O policial foi truculento em sua abordagem",
+"voice": "v1"
+},
+{
+"id": "065",
+"ref": "construir uma sociedade livre, justa e solidária;",
+"voice": "v1"
+},
+{
+"id": "066",
+"ref": "É sábio entender toda a situação.",
+"voice": "v1"
+},
+{
+"id": "067",
+"ref": "além da indenização por dano material, moral ou à imagem;",
+"voice": "v1"
+},
+{
+"id": "068",
+"ref": "Chutou o seu traseiro",
+"voice": "v1"
+},
+{
+"id": "069",
+"ref": "Fadiga mesmo aqueles que honram isso.",
+"voice": "v1"
+},
+{
+"id": "070",
+"ref": "Guimarães Rosa foi um autor e homem eminente.",
+"voice": "v1"
+},
+{
+"id": "071",
+"ref": "Maria Luísa acudiu, sorrindo:",
+"voice": "v1"
+},
+{
+"id": "072",
+"ref": "Nós viemos da Juncosa.",
+"voice": "v1"
+},
+{
+"id": "073",
+"ref": "São Raimundo das Mangabeiras",
+"voice": "v1"
+},
+{
+"id": "074",
+"ref": "Enquanto o carro vai, faz barulho.",
+"voice": "v1"
+},
+{
+"id": "075",
+"ref": "De onde você é? o menino perguntou.",
+"voice": "v1"
+},
+{
+"id": "076",
+"ref": "Brilhou no céu da Pátria nesse instante",
+"voice": "v1"
+},
+{
+"id": "077",
+"ref": "Tudo o que não é considerado importante é um engano de comércio.",
+"voice": "v1"
+},
+{
+"id": "078",
+"ref": "Meu pai está tão ocupado que não tem tempo para ler livros.",
+"voice": "v1"
+},
+{
+"id": "079",
+"ref": "cuidar da saúde e assistência pública, da proteção e garantia das pessoas com deficiência",
+"voice": "v1"
+},
+{
+"id": "080",
+"ref": "Anatomia, botânica, citologia e embriologia",
+"voice": "v1"
+},
+{
+"id": "081",
+"ref": "Todos são iguais perante a lei, sem distinção de qualquer natureza",
+"voice": "v1"
+},
+{
+"id": "082",
+"ref": "a sucessão de bens de estrangeiros situados no país será regulada pela lei brasileira",
+"voice": "v1"
+},
+{
+"id": "083",
+"ref": "Enquanto a cédula engraçada não for jogada, não continuarei a aula.",
+"voice": "v1"
+},
+{
+"id": "084",
+"ref": "zelar pela guarda da Constituição, das leis e das instituições democráticas",
+"voice": "v1"
+},
+{
+"id": "085",
+"ref": "O vinho frio e o caldo quente e, se possível, ferver.",
+"voice": "v1"
+},
+{
+"id": "086",
+"ref": "ninguém poderá ser compelido a associar-se ou a permanecer associado",
+"voice": "v1"
+},
+{
+"id": "087",
+"ref": "Você se lembra de quais são as coisas?",
+"voice": "v1"
+},
+{
+"id": "088",
+"ref": "Para as feiras de Girona, houve uma grande festa.",
+"voice": "v1"
+},
+{
+"id": "089",
+"ref": "a lei não prejudicará o direito adquirido, o ato jurídico e a coisa julgada",
+"voice": "v1"
+},
+{
+"id": "090",
+"ref": "Discord da Soberana é um coletivo marxista-leninista que tem quarenta mil usuários ativos",
+"voice": "v2"
+},
+{
+"id": "091",
+"ref": "controle de constitucionalidade concentrado ou difuso",
+"voice": "v2"
+},
+{
+"id": "092",
+"ref": "Companhia de Abastecimento Armazéns Gerais Entrepostos de Rondônia",
+"voice": "v2"
+},
+{
+"id": "093",
+"ref": "Verificação dos procedimentos normalmente adotados",
+"voice": "v3"
+},
+{
+"id": "094",
+"ref": "A verdade era verde e ele bebeu um burro.",
+"voice": "v3"
+},
+{
+"id": "095",
+"ref": "Buscaremos na sessão de autoajuda",
+"voice": "v3"
+},
+{
+"id": "096",
+"ref": "Nenhum quarto pode ser visto no país.",
+"voice": "v4"
+},
+{
+"id": "097",
+"ref": "Água, pedra e fogo, fuja se puder.",
+"voice": "v4"
+},
+{
+"id": "098",
+"ref": "Sociedade de Taiwan durante este tempo",
+"voice": "v4"
+},
+{
+"id": "099",
+"ref": "Eu devo ser tocado",
+"voice": "v4"
+},
+{
+"id": "100",
+"ref": "Inevitável, ela foi espancada novamente.",
+"voice": "v4"
+},
+{
+"id": "101",
+"ref": "Observar um máximo de dois campos de conhecimento na aplicação é meramente indicativo.",
+"voice": "v4"
+},
+{
+"id": "102",
+"ref": "Políticas que visam empresas individuais são muito eficazes, mas também podem ser distorcidas.",
+"voice": "v5"
+},
+{
+"id": "103",
+"ref": "O que está acontecendo na história com suas próprias palavras?",
+"voice": "v5"
+},
+{
+"id": "104",
+"ref": "Santo Antônio de Lisboa",
+"voice": "v5"
+},
+{
+"id": "105",
+"ref": "Santa Quitéria do Maranhão",
+"voice": "v5"
+},
+{
+"id": "106",
+"ref": "Alto Paraíso de Goiás",
+"voice": "v5"
+},
+{
+"id": "107",
+"ref": "Da dança do ventre sai.",
+"voice": "v5"
+},
+{
+"id": "108",
+"ref": "Quem está muito tempo na casa, eles batem na porta depois dos saltos.",
+"voice": "v5"
+},
+{
+"id": "109",
+"ref": "O serviço para celebrar sua vida será no Crematório de Bangor.",
+"voice": "v5"
+},
+{
+"id": "110",
+"ref": "que é possível crer",
+"voice": "v5"
+},
+{
+"id": "111",
+"ref": "Bonanza no mar e no fogo do céu, sangue e fogo.",
+"voice": "v6"
+},
+{
+"id": "112",
+"ref": "Natal na quinta-feira, cada galinha produz cem pesquisas.",
+"voice": "v6"
+},
+{
+"id": "113",
+"ref": "Eu pensei que o vi com Ahmed.",
+"voice": "v6"
+},
+{
+"id": "114",
+"ref": "Outono e inverno, para o velho tempo do inferno.",
+"voice": "v6"
+},
+{
+"id": "115",
+"ref": "Pouco a pouco o coxo vai perder.",
+"voice": "v6"
+},
+{
+"id": "116",
+"ref": "Quem não se aproxima do fogo não tem perigo de queimar.",
+"voice": "v6"
+},
+{
+"id": "117",
+"ref": "Está bem consertado, né?",
+"voice": "v6"
+},
+{
+"id": "118",
+"ref": "Quem quer o frango, quer os filhotes.",
+"voice": "v6"
+},
+{
+"id": "119",
+"ref": "É um termo que não está devidamente dicionarizado",
+"voice": "v7"
+},
+{
+"id": "120",
+"ref": "Quem quer que queira desperdiçar a fumaça livre.",
+"voice": "v7"
+},
+{
+"id": "121",
+"ref": "Você quer jogar um jogo quinta-feira?",
+"voice": "v8"
+},
+{
+"id": "122",
+"ref": "e os ministros do Superior Tribunal de Justiça, do Superior Tribunal Militar",
+"voice": "v8"
+},
+{
+"id": "123",
+"ref": "Esteve estupefata, perplexa, diante daquela irreverência",
+"voice": "v9"
+},
+{
+"id": "124",
+"ref": "Sara sabe como assediar sua irmã.",
+"voice": "v9"
+},
+{
+"id": "125",
+"ref": "Pegue a trouxa e leve consigo",
+"voice": "v9"
+},
+{
+"id": "126",
+"ref": "Em loucura e ar, dê-lhes largura.",
+"voice": "v9"
+},
+{
+"id": "127",
+"ref": "Para de cagar regra e sabotar o projeto com autoritarismo e narcisismo",
+"voice": "v10"
+}
+]
