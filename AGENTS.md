@@ -1,7 +1,7 @@
 # Galofone
 
 Speech recognition for European Portuguese (pt-PT), on the device. Non-commercial. Read `docs/architecture.md` before changing
-training, `docs/data.md` before touching data, `docs/compliance.md` before adding a source.
+training, `docs/research.md` before proposing an idea, `docs/data.md` before touching data, `docs/compliance.md` before adding a source.
 
 ## Commands
 
