@@ -1,0 +1,15 @@
+.venv/
+dist/
+__pycache__/
+.ruff_cache/
+.env*
+.claude/settings.local.json
+CLAUDE.local.md
+/data/
+/models/
+/runs/
+*.gguf
+*.safetensors
+*.parquet
+*.wav
+*.flac

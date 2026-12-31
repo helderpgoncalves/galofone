@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "galofone"
+dynamic = ["version"]
+description = "European Portuguese speech recognition that runs on the device"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "LICENSE-WEIGHTS", "NOTICE"]
+authors = [{ name = "Hélder Gonçalves" }]
+keywords = ["speech-recognition", "asr", "portuguese", "pt-PT", "on-device"]
+dependencies = ["jiwer>=4", "num2words>=0.5.14"]
+
+[project.optional-dependencies]
+train = [
+  "torch>=2.14",
+  "transformers>=5.27",
+  "accelerate",
+  "gguf",
+  "numpy",
+  "pyarrow",
+  "pyroomacoustics",
+  "safetensors",
+  "scipy",
+  "soundfile",
+]
+dev = ["ruff>=0.14"]
+
+[project.urls]
+Repository = "https://github.com/helderpgoncalves/galofone"
+Issues = "https://github.com/helderpgoncalves/galofone/issues"
+
+[tool.hatch.version]
+path = "src/galofone/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "benchmarks", "README*.md"]
+
+[tool.ruff]
+line-length = 128
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E731", "B905"]
