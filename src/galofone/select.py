@@ -88,6 +88,7 @@ def main():
     p.add_argument("labels", nargs="+")
     p.add_argument("--out", required=True)
     p.add_argument("--apart", help="folder of the corpus: leave out every voice and sitting of its dev and test splits")
+    p.add_argument("--aside", help='{"voices": [...], "sittings": [...]} of the training split, also kept for tests')
     p.add_argument("--agree", type=float, default=0.2)
     p.add_argument("--doubt", type=float, default=0.03)
     p.add_argument("--hours-per-voice", type=float, default=4)
@@ -101,6 +102,9 @@ def main():
         if not kept_apart:
             raise SystemExit(f"no dev or test split in {a.apart}")
         people, sittings = {str(r["speaker_id"]) for r in kept_apart}, {sitting(r) for r in kept_apart}
+    if a.aside:
+        more = json.load(open(a.aside))
+        people, sittings = people | set(more["voices"]), sittings | set(more["sittings"])
     with open(a.out, "w") as out:
         for f in a.labels:
             for r in map(json.loads, open(f)):

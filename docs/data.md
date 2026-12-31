@@ -30,6 +30,9 @@ people. So:
 
 - Test voices, development voices and training voices are different people. `galofone.select --apart` leaves out of training
   every voice, and every parliament sitting, found in the development or test splits.
+- Those splits have few voices. `--aside` keeps 84 more voices and 19 sittings of the training split out of training, chosen
+  before any model heard them: 50 voices to compare models during development and 34 for the final
+  test. Of these, 34 and 26 have sentences whose record matches what was said closely enough to serve as reference.
 - The rooms of the parliament tests are measured ones and never appear in training, which uses simulated rooms.
 - References never come from the teacher.
 - No private recording and no real meeting is used for training.
