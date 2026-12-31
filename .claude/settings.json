@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m unittest *)",
+      "Bash(python -m galofone.report *)",
+      "Bash(ruff check *)",
+      "Bash(ruff format --check *)",
+      "Bash(git status *)",
+      "Bash(git diff *)"
+    ],
+    "ask": ["Bash(git push *)", "Bash(gh release *)", "Bash(hf upload *)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}
