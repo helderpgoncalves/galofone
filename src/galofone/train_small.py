@@ -92,10 +92,11 @@ def main():
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     torch.manual_seed(a.seed)
+    random.seed(a.seed)
     torch.cuda.set_per_process_memory_fraction(a.memory)
     items = [json.loads(x) for x in open(a.train)]
     room = list(np.load(a.rooms, allow_pickle=True))
-    sounds = open(a.sounds).read().split("\n")[:-1] if a.sounds else []
+    sounds = open(a.sounds).read().split() if a.sounds else []
     print(len(items), "utterances", round(sum(r["duration"] for r in items) / 3600, 1), "h", flush=True)
     pieces = Pieces(json.load(open(f"{a.init}/tokens.json")))
     model = Pintainho()

@@ -1,6 +1,7 @@
 """Word error rate with its uncertainty, and the fair comparison of two models."""
 
 import collections
+import itertools
 import random
 
 import jiwer
@@ -31,7 +32,13 @@ def score(items, hyps):
     )
 
 
-def paired(items, old, new, rounds=4000):
+def paired(items, old, new, rounds=4096):
+    """Difference between two models with its 95% interval, by swapping the two models in whole voices.
+
+    With no difference between them, which one is called new should not matter. The interval holds every difference that
+    such swaps do not contradict. Tests of this kind have few voices of unequal length, where resampling voices finds
+    differences that do not exist two or three times too often.
+    """
     by = collections.defaultdict(lambda: [0, 0, 0])
     for x, a, b in zip(items, old, new, strict=True):
         r = spoken(x["ref"])
@@ -39,14 +46,29 @@ def paired(items, old, new, rounds=4000):
         for i, h in ((1, a), (2, b)):
             o = jiwer.process_words(r, spoken(h))
             by[x["voice"]][i] += o.substitutions + o.deletions + o.insertions
-    v, rng = list(by.values()), random.Random(1)
-    diff = lambda s: 100 * (sum(x[2] for x in s) - sum(x[1] for x in s)) / sum(x[0] for x in s)
-    boot = sorted(diff(rng.choices(v, k=len(v))) for _ in range(rounds))
+    v, rng = [(100 * (b - a), n) for n, a, b in by.values()], random.Random(1)
+    every = 2 ** len(v) <= rounds
+    swaps = itertools.product((1, -1), repeat=len(v)) if every else (rng.choices((1, -1), k=len(v)) for _ in range(rounds))
+    sums = [(sum(s * d for s, (d, _) in zip(q, v)), sum(s * n for s, (_, n) in zip(q, v))) for q in swaps]
+    total, words = sum(d for d, _ in v), sum(n for _, n in v)
+
+    def possible(x):
+        real = abs(total - x * words) - 1e-6
+        return sum(abs(d - x * n) >= real for d, n in sums) > 0.05 * len(sums)
+
+    def end(outside):
+        inside = total / words
+        for _ in range(30):
+            x = (inside + outside) / 2
+            inside, outside = (x, outside) if possible(x) else (inside, x)
+        return round(inside, 2) + 0.0
+
     return dict(
         voices=len(v),
-        difference=round(diff(v), 2),
-        low=round(boot[int(0.025 * rounds)], 2),
-        high=round(boot[int(0.975 * rounds)], 2),
-        voices_better=sum(x[2] < x[1] for x in v),
-        voices_worse=sum(x[2] > x[1] for x in v),
+        difference=round(total / words, 2),
+        low=end(-200),
+        high=end(200),
+        voices_better=sum(d < 0 for d, _ in v),
+        voices_worse=sum(d > 0 for d, _ in v),
+        voices_that_count=round(words**2 / sum(n * n for _, n in v), 1),
     )

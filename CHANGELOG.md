@@ -9,9 +9,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - A training text now needs a second source for nearly every word, and for its first and last one.
 - Network and trainer of Pintainho, the small model for live text (`galofone.train_small`), experimental.
 
+### Fixed
+- The filter no longer drops sentences for verbs such as "trata-se", which the older recogniser cuts to "se".
+- Parliament sittings heard in the tests can no longer be in training (`galofone.select --apart`).
+- The interval of a comparison was too narrow for few voices. It now swaps the models in whole voices.
+- Common Voice references written as in Brazil follow Portugal. The hypotheses are not touched.
+- Short noises in training were louder than intended, and "2,05" counted as "2,5".
+
 ### Changed
 - Scoring treats "aspecto" and "aspeto" as the same word, for every model. Parliament errors of the starting model go from 4.1 to
-  3.7 (close) and from 9.7 to 9.2 (across a room); part of the old figure was the spelling of older records.
+  3.6 (close) and from 9.7 to 9.2 (across a room); part of the old figure was the spelling of older records.
 
 ## 0.1.0 - 2026-12-31
 

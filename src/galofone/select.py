@@ -18,8 +18,13 @@ import jiwer
 
 from .text import brazilian, european, fluent, modern, norm, spoken
 
+PRONOUN = re.compile(r"(\w+)-(se|me|te|lhes?|nos|vos|[oa]s?|l[oa]s?|n[oa]s?)\b", re.I)
 SHORT = {"sr", "sra", "srs", "sras", "dr", "dra", "drs", "dras"}  # abbreviations are not mistakes
 WORD = re.compile(r"\w+(?:['’]\w+)?")
+
+
+def sitting(r):
+    return "_".join(r["ID"].split("_")[:3])
 
 
 def places(words, other):
@@ -52,6 +57,21 @@ def repair(text, auto, gazette):
     return "".join(out) + text[end:], swaps
 
 
+def mend(label, text, auto):
+    """Give back the verbs the older recogniser's text lost: it holds "se" where "trata-se" was said.
+
+    Only where the pronoun is there and the verb before it is the one word missing. Without this the filter would drop
+    the very sentences that sound most like Portugal.
+    """
+    verbs = {(norm(m[1]), norm(m[2])) for m in PRONOUN.finditer(label)}
+    x, y, out = text.split(), auto.split(), []
+    for tag, a, b, c, d in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
+        if tag == "delete" and b - a == 1 and b < len(x) and (x[a], x[b]) in verbs:
+            out.append(x[a])
+        out += y[c:d]
+    return " ".join(out)
+
+
 def doubt(label, *others):
     """Share of words nobody else wrote, or that both others wrote and the label lacks; and whether an end is among them."""
     x, (a, g) = label.split(), (o.split() for o in others)
@@ -67,23 +87,39 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("labels", nargs="+")
     p.add_argument("--out", required=True)
+    p.add_argument("--apart", help="folder of the corpus: leave out every voice and sitting of its dev and test splits")
     p.add_argument("--agree", type=float, default=0.2)
     p.add_argument("--doubt", type=float, default=0.03)
     p.add_argument("--hours-per-voice", type=float, default=4)
     a = p.parse_args()
     why, swaps, voice, seen, hours = collections.Counter(), collections.Counter(), collections.Counter(), set(), 0
+    people, sittings = set(), set()
+    if a.apart:
+        from .audio import rows
+
+        kept_apart = rows(a.apart, "dev") + rows(a.apart, "test")
+        if not kept_apart:
+            raise SystemExit(f"no dev or test split in {a.apart}")
+        people, sittings = {str(r["speaker_id"]) for r in kept_apart}, {sitting(r) for r in kept_apart}
     with open(a.out, "w") as out:
         for f in a.labels:
             for r in map(json.loads, open(f)):
                 text, sw = repair(r["text"], r["transcription"] or "", r["wrd"] or "")
                 text = modern(european(fluent(text)))
-                x, y = spoken(text), spoken(r["transcription"] or "")
+                x = spoken(text)
+                y = mend(text, x, spoken(r["transcription"] or ""))
                 n, who = len(x.split()), r["speaker_id"]
                 unsure, cut = doubt(x, y, spoken(r["wrd"] or ""))
                 gap = jiwer.wer(y, x) if y and x else 1
                 reason = (
-                    "empty"
+                    "voice of a test"
+                    if str(who) in people
+                    else "sitting of a test"
+                    if sitting(r) in sittings
+                    else "empty"
                     if n < 3
+                    else "long"
+                    if r["duration"] > 30
                     else "loop"
                     if r["looped"]
                     else "pace"
@@ -99,7 +135,7 @@ def main():
                     else "repeated"
                     if x in seen
                     else "voice"
-                    if who is not None and who == who and voice[who] > a.hours_per_voice * 3600
+                    if voice[who] > a.hours_per_voice * 3600
                     else "kept"
                 )
                 why[reason] += 1

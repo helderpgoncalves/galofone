@@ -31,10 +31,10 @@ Word error rate, lower is better, before any training of ours:
 <!-- benchmarks -->
 | Test | Galo's starting model | Its teacher |
 |---|---|---|
-| Parliament, close microphone | 3.7 | |
+| Parliament, close microphone | 3.6 | |
 | Parliament, across a measured room | 9.2 | |
-| Read sentences, close microphone | 6.4 | 3.2 |
-| Read sentences, simulated table | 20.8 | 11.5 |
+| Read sentences, close microphone | 6.3 | 3.5 |
+| Read sentences, simulated table | 20.7 | 11.5 |
 <!-- /benchmarks -->
 
 Intervals, error types and limits are in [docs/benchmarks.md](docs/benchmarks.md). That page is computed from the transcripts

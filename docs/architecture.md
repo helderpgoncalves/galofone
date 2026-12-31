@@ -31,7 +31,7 @@ different lengths it writes the same text as the port it comes from.
 half with the echo and noise of a room, and must produce the same text.
 
 **Each weight moves in proportion to its own size.** Nano keeps some weights near 0.002 and others near 0.15. AdamW with one
-learning rate of 2e-5 raised the far-field error on the development voices from 10.5 to 13.4 in 150 steps. With the step scaled
+learning rate of 2e-5 made the far-field error on the development voices worse within 150 steps. With the step scaled
 to each weight, the same data lowers it.
 
 **Averaging with the original.** Mixing trained and original weights protects what the model already knew. How much to mix is
@@ -48,7 +48,7 @@ no place.
 
 ## A model is released only if
 
-1. the error across the room falls, and the 95% interval of the paired difference, over voices, leaves out zero;
+1. the error across the room falls on the test voices, and the 95% interval of the difference, voice by voice, leaves out zero;
 2. the error close to the microphone does not rise by more than 0.3 points;
 3. it writes nothing when nobody speaks;
 4. the compressed file loses at most 0.3 points against the full one;

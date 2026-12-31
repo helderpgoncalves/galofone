@@ -321,7 +321,8 @@ class Pintainho(nn.Module):
         last, out = torch.zeros(n, 2, dtype=torch.long, device=features.device), []
         recalled = self.recall(last).float()
         for t in range(heard.shape[1]):
-            k = self.choose(heard[:, t], recalled).argmax(-1)
+            with torch.autocast(features.device.type, enabled=False):
+                k = self.choose(heard[:, t], recalled).argmax(-1)
             last = torch.where(k[:, None] > 0, torch.stack([last[:, 1], k], 1), last)
             recalled = self.recall(last).float()
             out.append(k)

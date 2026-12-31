@@ -1,7 +1,7 @@
 import unittest
 
 from galofone.score import paired
-from galofone.select import doubt, repair
+from galofone.select import doubt, mend, repair
 from galofone.text import brazilian, european, fluent, looped, modern, spoken
 
 
@@ -10,6 +10,10 @@ class Text(unittest.TestCase):
         self.assertEqual(spoken("28,4% em 2009"), spoken("vinte e oito vírgula quatro por cento em dois mil e nove"))
         self.assertEqual(spoken("1.165 euros"), spoken("mil cento e sessenta e cinco euros"))
         self.assertEqual(spoken("Sr. Deputado, Sras. Ministras"), "senhor deputado senhoras ministras")
+
+    def test_a_zero_after_the_comma_counts(self):
+        self.assertNotEqual(spoken("2,05"), spoken("2,5"))
+        self.assertEqual(spoken("2,05"), spoken("dois vírgula zero cinco"))
 
     def test_two_against_one_repairs_a_word(self):
         self.assertEqual(repair("O Déficit subiu.", "o défice subiu", "O défice subiu.")[0], "O Défice subiu.")
@@ -63,16 +67,29 @@ class Text(unittest.TestCase):
             "Acção directa do sector, em actos": "Ação direta do setor, em atos",
             "a concepção, a excepção e o projecto eléctrico": "a conceção, a exceção e o projeto elétrico",
             "reflectido e óptimo": "refletido e ótimo",
+            "o factor indirecto da inactividade": "o fator indireto da inatividade",
+            "contas desactualizadas, a colecta e a factura exacta": "contas desatualizadas, a coleta e a fatura exata",
+            "actores proteccionistas, susceptíveis de infracção": "atores protecionistas, suscetíveis de infração",
+            "accionistas, extracção e hidroeléctricas": "acionistas, extração e hidroelétricas",
         }.items():
             self.assertEqual(modern(old), new)
             self.assertEqual(spoken(old), spoken(new))
-        same = "O facto, o pacto, o contacto, a secção, a ficção e o carácter intelectual do espectador na Direct."
+        same = (
+            "O facto, o pacto, o contacto, o impacto intacto, a secção, a ficção, a convicção, a opção, a corrupção e o carácter "
+            "intelectual do espectador compacto na Direct."
+        )
         self.assertEqual(modern(same), same)
 
     def test_hesitation_goes_and_the_sentence_stays(self):
         self.assertEqual(fluent("Eh, o senhor, eh, disse. Eh... não."), "O senhor, disse. Não.")
         self.assertEqual(fluent("nós, eh, eh preocupa-nos"), "nós, preocupa-nos")
         self.assertEqual(fluent("O chefe tem mel."), "O chefe tem mel.")
+
+    def test_a_verb_the_older_recogniser_lost_is_not_a_doubt(self):
+        x = "trata se de um facto"
+        self.assertEqual(mend("Trata-se de um facto.", x, "se de um facto"), x)
+        self.assertEqual(mend("Trata-se de um facto.", x, "isto se de um facto"), "isto se de um facto")
+        self.assertEqual(mend("A lei trata.", "a lei trata", "a trata"), "a trata")
 
     def test_a_word_needs_a_second_source(self):
         self.assertEqual(doubt("a b c d", "a b c d", "a c d"), (0, False))

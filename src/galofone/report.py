@@ -62,10 +62,13 @@ def render(root=ROOT):
     out += [
         "## Reading these numbers",
         "",
-        "- The last column compares the same utterances and resamples whole voices: a difference is real only if its interval leaves out zero.",
+        "- The last column compares the same utterances, voice by voice: a difference is real only if its interval leaves out zero.",
         '- "Across a room" is close speech played through room responses by calculation. It is not a recording of a table.',
         "- Parliament references come from the official record where it already matches an independent recogniser, which favours easy speech.",
         '- "Forms of Brazil" counts words that Portugal spells or says in another way, from the list in `galofone.text`.',
+        "- Those references hold few verbs with a pronoun after them (*trata-se*): the recogniser they were matched with loses the verb.",
+        "- The development and the test voices are heard through the same measured rooms, which training never uses.",
+        "- Common Voice sentences written as in Brazil (*econômico*) were put in the spelling of Portugal, in the references only.",
         "- Common Voice may have been in the training data of the models compared, ours included through the model it starts from.",
         "- The read sentences are looked at during development, to see that a gain holds outside parliament. Only the parliament test"
         " voices are kept unseen until a model is finished.",

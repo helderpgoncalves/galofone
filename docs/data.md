@@ -22,11 +22,14 @@ people. So:
 4. Spelling follows the agreement in force (*aspeto*, *respetivo*), and the "eh" of somebody looking for a word goes.
 5. Every word needs a second source. An utterance goes if more than 3% of its words were written by the teacher alone, or were
    written by both others and missed by the teacher, or if this happens to its first or last word, which may be cut in half.
+   That recogniser loses the verb of forms such as *trata-se* and keeps only *se*, in 85% of the cases we counted. Such a verb is
+   not a doubt: otherwise the filter would drop the sentences that sound most like Portugal.
 6. Loops, repeats and impossible speaking rates go. No voice gets more than 4 hours.
 
 ## Keeping the tests honest
 
-- Test voices, development voices and training voices are different people. FalAR's own split does this and we checked it.
+- Test voices, development voices and training voices are different people. `galofone.select --apart` leaves out of training
+  every voice, and every parliament sitting, found in the development or test splits.
 - The rooms of the parliament tests are measured ones and never appear in training, which uses simulated rooms.
 - References never come from the teacher.
 - No private recording and no real meeting is used for training.

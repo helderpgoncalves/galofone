@@ -123,10 +123,11 @@ def main():
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     torch.manual_seed(a.seed)
+    random.seed(a.seed)
     torch.cuda.set_per_process_memory_fraction(a.memory)
     items = [json.loads(x) for x in open(a.train)]
     room = [h for h in np.load(a.rooms, allow_pickle=True)]
-    sounds = open(a.sounds).read().split("\n")[:-1] if a.sounds else []
+    sounds = open(a.sounds).read().split() if a.sounds else []
     print(
         len(items),
         "utterances",

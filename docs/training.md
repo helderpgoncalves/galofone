@@ -9,9 +9,9 @@ python -m galofone.rooms    2000 $D/rooms.npy                      # simulated m
 python -m galofone.sets     --data $D/falar/data --split dev  --rooms $D/measured.txt --out $D/sets --n 200
 python -m galofone.sets     --data $D/falar/data --split test --rooms $D/measured.txt --out $D/sets --n 200
 python -m galofone.label    $TEACHER 'train_*' $D/labels.jsonl --data $D/falar/data
-python -m galofone.select   $D/labels.jsonl --out $D/chosen.jsonl
+python -m galofone.select   $D/labels.jsonl --out $D/chosen.jsonl --apart $D/falar/data
 python -m galofone.train    --init $NANO --train $D/chosen.jsonl --rooms $D/rooms.npy --sounds $D/sounds.txt \
-                            --sets $D/sets/dev-clean.json $D/sets/dev-far.json --out $D/run --step-size 3e-4
+                            --sets $D/sets/dev-clean.json $D/sets/dev-far.json --out $D/run --step-size 3e-4 --every 200
 python -m galofone.average  $NANO_HF $D/mix $D/run/2000 $D/run/2200 $D/run/2400 --share 0.6 0.8 1
 python -m galofone.evaluate $D/mix-0.8 $D/sets/test-clean.json $D/sets/test-far.json --out $D/eval
 python -m galofone.compare  $D/eval-nano/test-far.json $D/eval/test-far.json $D/sets/test-far.json

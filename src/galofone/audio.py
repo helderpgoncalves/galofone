@@ -76,10 +76,11 @@ def across(y, room, sounds, rng):
     """The same speech from across a random room, mostly with something else making noise in it."""
     if sounds and rng.random() < 0.8:
         s = sf.read(sounds[rng.integers(len(sounds))], dtype="float32", always_2d=True)[0][:, 0]
+        s = s / np.sqrt((s**2).mean() + 1e-9)  # as loud as it is while it sounds, however short
         if len(s) > RATE:
-            s = np.resize(s, len(y))
+            s = np.resize(np.roll(s, -rng.integers(len(s))), len(y))
         else:  # a short sound happens once, somewhere
             s = np.pad(s, (rng.integers(max(len(y) - len(s), 1)), 0))[: len(y)]
             s = np.pad(s, (0, len(y) - len(s)))
-        y = y + s * np.sqrt((y**2).mean() / ((s**2).mean() + 1e-9)) * 10 ** (-rng.uniform(0, 25) / 20)
+        y = y + s * np.sqrt((y**2).mean()) * 10 ** (-rng.uniform(0, 25) / 20)
     return far(y, room[rng.integers(len(room))], rng.uniform(0, 25), rng)
