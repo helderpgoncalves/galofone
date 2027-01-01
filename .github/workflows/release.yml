@@ -1,0 +1,77 @@
+name: Release files
+# Run by hand once the release exists with Pintainho in it: builds the program and the phone libraries and adds them to it.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to add the files to
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, name: macos-arm64, target: aarch64-apple-darwin }
+          - { os: macos-latest, name: macos-x86_64, target: x86_64-apple-darwin }
+          - { os: ubuntu-22.04, name: linux-x86_64, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-22.04-arm, name: linux-arm64, target: aarch64-unknown-linux-gnu }
+          - { os: windows-latest, name: windows-x86_64, target: x86_64-pc-windows-msvc }
+          - { os: macos-latest, name: ios, target: aarch64-apple-ios }
+          - { os: ubuntu-latest, name: android, target: aarch64-linux-android }
+    defaults:
+      run:
+        working-directory: app
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      NAME: galofone-${{ inputs.tag }}-${{ matrix.name }}
+      TARGET: ${{ matrix.target }}
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+        if: startsWith(matrix.name, 'linux')
+      - run: rustup target add "$TARGET" && ./get-models.sh && mkdir "$NAME" && cp ../LICENSE ../LICENSE-WEIGHTS ../NOTICE README.md "$NAME"
+      - name: Program
+        if: matrix.name != 'ios' && matrix.name != 'android'
+        run: |
+          # No tuning to the machine that builds: it has to run on other processors.
+          export TRANSCRIBE_CMAKE_ARGS=-DGGML_NATIVE=OFF
+          cargo build --release --locked --features galo --target "$TARGET"
+          cp "target/$TARGET/release/galofone"* "$NAME/" && rm -f "$NAME"/*.d "$NAME"/*.pdb
+          [ "$TARGET" = x86_64-apple-darwin ] || "$NAME/galofone" --version
+      - name: iPhone library
+        if: matrix.name == 'ios'
+        run: |
+          rustup target add aarch64-apple-ios-sim
+          for t in aarch64-apple-ios aarch64-apple-ios-sim; do
+            # Linked later, by the app: optimising across crates here would only store the model several times.
+            CARGO_PROFILE_RELEASE_LTO=off cargo rustc --release --locked --lib --no-default-features --target $t --crate-type staticlib
+          done
+          xcodebuild -create-xcframework \
+            -library target/aarch64-apple-ios/release/libgalofone.a -headers include \
+            -library target/aarch64-apple-ios-sim/release/libgalofone.a -headers include \
+            -output "$NAME/GalofoneC.xcframework"
+          cp ios/Galofone.swift "$NAME"
+      - name: Android library
+        if: matrix.name == 'android'
+        run: |
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
+          cargo build --release --locked --lib --no-default-features --target "$TARGET"
+          mkdir -p "$NAME/jniLibs/arm64-v8a"
+          cp "target/$TARGET/release/libgalofone.so" "$NAME/jniLibs/arm64-v8a" && cp android/Galofone.kt "$NAME"
+      - run: |
+          if [ "$RUNNER_OS" = Windows ]; then 7z a "$NAME.zip" "$NAME"; else zip -qry "$NAME.zip" "$NAME"; fi
+          gh release upload "$TAG" "$NAME.zip" -R "$GITHUB_REPOSITORY" --clobber

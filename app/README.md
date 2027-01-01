@@ -24,7 +24,8 @@ With `--features galo` (needs CMake and a C++ compiler) the program can also use
 ## iPhone
 
 ```sh
-cargo build --release --lib --no-default-features --target aarch64-apple-ios
+CARGO_PROFILE_RELEASE_LTO=off \
+  cargo rustc --release --lib --no-default-features --target aarch64-apple-ios --crate-type staticlib
 ```
 
 Add `libgalofone.a`, the folder `include` and `ios/Galofone.swift` to the app. Then, with the samples of the microphone:
