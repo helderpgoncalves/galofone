@@ -14,7 +14,7 @@ resultado possa ser verificado quando chegar.
 
 O [FLEURS](https://huggingface.co/datasets/google/fleurs), um teste habitual dos modelos de voz, só tem português do Brasil, lido em voz alta. O Galofone
 é para a forma como se fala em Portugal, numa reunião, com um só computador na mesa, e sem que o áudio saia dele. É esse o
-objetivo: até agora foi medido com fala do parlamento e frases lidas, não com reuniões verdadeiras.
+objetivo: até agora foi medido com fala do parlamento, frases lidas e conversa gravada, não com reuniões verdadeiras.
 
 ## Modelos
 
@@ -28,12 +28,14 @@ Separar as vozes não depende da língua e fica a cargo de um modelo que já exi
 ## Em que ponto estamos
 
 Percentagem de palavras erradas a 1 de janeiro de 2027 (menos é melhor). **Este Galo é um modelo em desenvolvimento, não uma
-versão publicada**, e treinou com fala do parlamento, o que o favorece nas duas primeiras linhas:
+versão publicada**, e treinou com fala do parlamento, o que o favorece nas três linhas de parlamento:
 
 <!-- benchmarks -->
 | Teste | Galo, em desenvolvimento | Apple Speech | Whisper large v3 turbo | Parakeet Ultra | De onde o Galo partiu |
 |---|---|---|---|---|---|
 | Tamanho | 335 MB | vem no sistema | 886 MB | 740 MB | 528 MB |
+| Conversa real, 1970 a 1997 | 19,8 | 27,7 | 22,6 | 22,7 | **19,6** |
+| Parlamento Europeu, 2026 | **4,1** | 5,8 | 7,1 | 4,9 | 4,3 |
 | Parlamento, 34 vozes novas, perto | **4,5** | 6,1 | 4,7 | 5,4 | 5,1 |
 | Parlamento, 34 vozes novas, longe | **11,7** | 24,8 | 24,0 | 19,5 | 14,7 |
 | Frases lidas, perto | **5,9** | 6,0 | 7,1 | 9,3 | 6,0 |
@@ -43,7 +45,14 @@ versão publicada**, e treinou com fala do parlamento, o que o favorece nas duas
 <!-- /benchmarks -->
 
 Ao longe, a vantagem do Galo confirma-se contra os quatro. Ao perto, há empate com a Apple nas frases lidas e nos pedidos, e com o
-Whisper nos três testes: essas diferenças podem ser acaso.
+Whisper no parlamento, nas frases lidas e nos pedidos: essas diferenças podem ser acaso.
+
+Na conversa real erra menos do que a Apple, o Whisper e os dois Parakeet, mas essa vantagem já vinha do modelo de onde partiu: **o nosso
+treino ainda não melhorou a conversa**. Ali o erro é alto em todos os modelos, porque a referência guarda hesitações e repetições. Algumas
+das vozes do Parlamento Europeu podem estar no nosso treino.
+
+Outro rival, o GigaAM v2 (828 MB), erra menos nas frases lidas ao perto, 4,6, uma diferença que pode ser acaso. Na conversa, o Galo erra
+menos do que ele. [Os nove modelos e todos os intervalos](docs/benchmarks.md).
 
 «Longe» e «mesa» são simulados a partir de gravações ao perto. A Apple foi medida num Mac, com o `SpeechTranscriber` que o iOS 26
 também tem. O Pintainho ainda erra mais do que a Apple e entra na tabela quando o treino acabar.

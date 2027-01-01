@@ -9,14 +9,22 @@ import jiwer
 from .text import spoken
 
 
+def count(x, h):
+    """Words of a reference, and those swapped, missing and extra in a transcript. A transcript that cannot be published is already a count."""
+    if not isinstance(h, str):
+        return h
+    r = spoken(x["ref"])
+    o = jiwer.process_words(r, spoken(h))
+    return [len(r.split()), o.substitutions, o.deletions, o.insertions]
+
+
 def score(items, hyps):
     err, words, parts = [], [], [0, 0, 0]
     for x, h in zip(items, hyps):
-        r, h = spoken(x["ref"]), spoken(h)
-        o = jiwer.process_words(r, h)
-        parts = [a + b for a, b in zip(parts, (o.substitutions, o.deletions, o.insertions))]
-        err.append(o.substitutions + o.deletions + o.insertions)
-        words.append(len(r.split()))
+        n, *wrong = count(x, h)
+        parts = [a + b for a, b in zip(parts, wrong)]
+        err.append(sum(wrong))
+        words.append(n)
     rng, ix = random.Random(1), range(len(items))
     boot = sorted(
         100 * sum(err[i] for i in s) / sum(words[i] for i in s) for s in (rng.choices(ix, k=len(ix)) for _ in range(1000))
@@ -41,11 +49,9 @@ def paired(items, old, new, rounds=4096):
     """
     by = collections.defaultdict(lambda: [0, 0, 0])
     for x, a, b in zip(items, old, new, strict=True):
-        r = spoken(x["ref"])
-        by[x["voice"]][0] += len(r.split())
-        for i, h in ((1, a), (2, b)):
-            o = jiwer.process_words(r, spoken(h))
-            by[x["voice"]][i] += o.substitutions + o.deletions + o.insertions
+        (n, *first), (_, *second) = count(x, a), count(x, b)
+        for i, k in enumerate((n, sum(first), sum(second))):
+            by[x["voice"]][i] += k
     v, rng = [(100 * (b - a), n) for n, a, b in by.values()], random.Random(1)
     every = 2 ** len(v) <= rounds
     swaps = itertools.product((1, -1), repeat=len(v)) if every else (rng.choices((1, -1), k=len(v)) for _ in range(rounds))

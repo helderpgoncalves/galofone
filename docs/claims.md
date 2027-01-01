@@ -12,8 +12,11 @@ published before the test.
 |---|---|---|
 | Every error rate in the READMEs and in [benchmarks](benchmarks.md) | transcripts of every model in `benchmarks/results` | `python -m galofone.report --check`; it also runs on every change |
 | Galo in development makes fewer errors than Apple, Whisper large v3 turbo and Parakeet Ultra **from far away** | intervals that leave out zero in the three "far" and "table" tests, voice by voice | `galofone.score.paired` on those transcripts |
-| Near the microphone it beats Apple on parliament only. With Apple on the other two tests, and with Whisper on all three, it is a **tie** | the same intervals, which hold zero | the same |
-| The voices of our tests are not in our training | `galofone.select --apart` and `--aside` | `tests/`, and the utterance identifiers in `benchmarks/sets` |
+| In real conversation it makes fewer errors than Apple, Whisper, both Parakeets, Nemotron 3.5 and GigaAM v2 | intervals without zero, 30 recordings, each a different voice | `galofone.score.paired` on the counts kept in `benchmarks/results`; `benchmarks/run/open_sets.py` makes the test again |
+| Our training did **not** improve conversation | against the starting model +0.25 [-0.18, +0.68] | [benchmarks](benchmarks.md), last column |
+| With GigaAM v2 it is a **tie** on read sentences, close and at the simulated table, and on close requests | the intervals hold zero; GigaAM has the lower error on close read sentences | the same |
+| In the three close tests of parliament, read sentences and requests, it beats Apple on parliament only. With Apple on the other two, and with Whisper on all three, it is a **tie** | the same intervals, which hold zero | the same |
+| The voices of our tests are not in our training, **except** the European Parliament, where some may be | `galofone.select --apart` and `--aside` | `tests/`, and the utterance identifiers in `benchmarks/sets` |
 | The sound does not leave the device | no network library among the dependencies, no network call in the program; it transcribes with the network blocked | `cargo tree`; on macOS `sandbox-exec -p '(version 1)(allow default)(deny network*)' galofone file.wav` |
 | The program works on macOS, Linux and Windows | a real sentence and silence, on the three systems, on every change to `app/` | [the runs](https://github.com/helderpgoncalves/galofone/actions/workflows/app.yml) |
 | The sizes in the tables | the size of each file, with its exact version in `benchmarks/results` | the file lists of those repositories |
@@ -33,8 +36,8 @@ What we repeat from papers and model pages is linked where it is said, and is th
 
 ## Not proven, and not claimed
 
-- That Galofone is the best model for European Portuguese. Some rivals are still to be measured, and none of these tests is a real
-  meeting.
+- That Galofone is the best model for European Portuguese. GigaAM v2 ties with it on read sentences, two rivals did not load in our program
+  (TranscribePsy2 250M and 0.6B), and none of these tests is a real meeting.
 - That it does well with overlapping speakers, children, strong regional accents, or real recordings of a table.
 - Its speed, memory and battery use on a real phone.
 - That Pintainho beats Apple. Today it does not.

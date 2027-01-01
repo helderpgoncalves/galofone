@@ -5,10 +5,12 @@
 | [FalAR](https://huggingface.co/datasets/inesc-id/FalAR), Portuguese parliament | `2a48bad` | training, development, test | CC BY 4.0 on the dataset page |
 | [Common Voice](https://commonvoice.mozilla.org), Portuguese accents of Portugal, through [this subset](https://huggingface.co/datasets/remynd/common_voice_pt_pt) | `8e34a71` | test only | CC0; the subset page states none |
 | [Speech-MASSIVE](https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE) pt-PT, short requests read aloud: its training and validation parts | `ff792fe` | training, and 30 voices apart as a test | CC BY-NC-SA 4.0 |
+| [Português Falado](https://www.clul.ulisboa.pt/en/recurso/spoken-portuguese-geographical-and-social-varieties), CLUL and Instituto Camões, the 30 recordings of Portugal, through [this copy](https://huggingface.co/datasets/Jarbas/SpokenPortugueseGeographicalSocialVarieties) | `656c57e` | test only | **unclear**: the copy says MIT, the ELRA catalogue has its own terms. We publish only counts of errors, no text and no sound |
+| [European Parliament floor audio](https://huggingface.co/datasets/beshkenadze/europarl-floor-asr), Portuguese. © European Union, 2026 – Source: European Parliament | `7ece831` | test only | reuse with the source named; preparation by Aleksandr Beshkenadze, CC BY 4.0 |
 | [OpenSLR 28](https://www.openslr.org/28/), rooms and noise | | noise in training, measured rooms in the tests | Apache 2.0 |
 
 No audio is redistributed here. `benchmarks/sets` holds the reference texts and utterance identifiers of the tests, with the
-speakers renumbered.
+speakers renumbered. For Português Falado it holds only the title and the number of words of each recording.
 
 ## What the text is
 

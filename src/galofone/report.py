@@ -12,6 +12,8 @@ from .text import brazilian
 
 ROOT = Path(__file__).resolve().parents[2]
 SETS = {
+    "conversation": "Real conversation, 30 recordings from all over Portugal, 1970 to 1997",
+    "european-parliament": "European Parliament, January 2026",
     "parliament-test-clean": "Parliament, close microphone",
     "parliament-test-far": "Parliament, across a measured room, 0 to 10 dB",
     "parliament-new-voices-clean": "Parliament, 34 other voices, close microphone",
@@ -61,7 +63,7 @@ def render(root=ROOT):
                 p = paired(items, runs[base][s]["hyps"], r["hyps"])
                 against = f"{p['difference']:+.2f} [{p['low']:+.2f}, {p['high']:+.2f}], better on {p['voices_better']} of {p['voices']} voices"
             out.append(
-                f"| {name} (`{r['model']}`) | {r.get('size_mb') or ''} | {q['wer']:.2f} | {q['low']:.2f} to {q['high']:.2f} | {q['swapped']} | {q['missing']} | {q['extra']} | {sum(len(brazilian(h)) for h in r['hyps'])} | {against} |"
+                f"| {name} (`{r['model']}`) | {r.get('size_mb') or ''} | {q['wer']:.2f} | {q['low']:.2f} to {q['high']:.2f} | {q['swapped']} | {q['missing']} | {q['extra']} | {sum(len(brazilian(h)) for h in r['hyps']) if isinstance(r['hyps'][0], str) else ''} | {against} |"
             )
         out.append("")
     out += [
@@ -69,6 +71,15 @@ def render(root=ROOT):
         "",
         "- The last column compares the same utterances, voice by voice: a difference is real only if its interval leaves out zero.",
         '- "Across a room" is close speech played through room responses by calculation. It is not a recording of a table.',
+        "- Conversation: interviews and talk recorded where people were, from the north to the Algarve, Madeira and the Azores."
+        " References are the words written by linguists, hesitations and repeated words included. A model that tidies speech up"
+        " pays for it, so read the order of the models and not the level. Parts cut short (*q[...]*) are left out of the references. Its texts are not"
+        " copied here: `benchmarks/results` has the words, swapped, missing and extra of each recording, and `benchmarks/run/open_sets.py` makes"
+        " the test again from its source.",
+        "- European Parliament: the official report corrects what was said. Several of these members sat in the Portuguese parliament before, so"
+        " **their voices may be in the training of Galo**, though not these speeches. It does not count as a test of new voices.",
+        "- GigaAM v2 gave back nothing for 24 of the 126 close parliament recordings, and for some of the others, in the program we ran it with."
+        " Each counts as all words missing. We did not find out whether the model or the program is the cause.",
         "- Parliament references come from the official record where it already matches an independent recogniser, which favours easy speech.",
         '- "Forms of Brazil" counts words that Portugal spells or says in another way, from the list in `galofone.text`.',
         "- Those references hold few verbs with a pronoun after them (*trata-se*): the recogniser they were matched with loses the verb.",

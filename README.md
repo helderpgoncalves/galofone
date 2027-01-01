@@ -14,7 +14,7 @@ result can be checked when it comes.
 
 [FLEURS](https://huggingface.co/datasets/google/fleurs), a usual test for speech models, has only Brazilian Portuguese, read aloud. Galofone is for
 how people talk in Portugal, in a meeting, with one computer on the table, and with the audio never leaving it. That is the aim:
-so far it was measured on parliament and read speech, not on real meetings.
+so far it was measured on parliament, read speech and recorded conversation, not on real meetings.
 
 ## Models
 
@@ -28,12 +28,14 @@ Telling speakers apart does not depend on the language and is left to an existin
 ## Where it stands
 
 Word error rate on 1 January 2027, lower is better. **Galo here is a model in development, not a release**, and it trained on
-parliament speech, which favours it in the first two rows:
+parliament speech, which favours it in the three parliament rows:
 
 <!-- benchmarks -->
 | Test | Galo, in development | Apple Speech | Whisper large v3 turbo | Parakeet Ultra | Where Galo started |
 |---|---|---|---|---|---|
 | Size | 335 MB | part of the system | 886 MB | 740 MB | 528 MB |
+| Real conversation, 1970 to 1997 | 19.8 | 27.7 | 22.6 | 22.7 | **19.6** |
+| European Parliament, 2026 | **4.1** | 5.8 | 7.1 | 4.9 | 4.3 |
 | Parliament, 34 new voices, close | **4.5** | 6.1 | 4.7 | 5.4 | 5.1 |
 | Parliament, 34 new voices, across a room | **11.7** | 24.8 | 24.0 | 19.5 | 14.7 |
 | Read sentences, close | **5.9** | 6.0 | 7.1 | 9.3 | 6.0 |
@@ -43,7 +45,14 @@ parliament speech, which favours it in the first two rows:
 <!-- /benchmarks -->
 
 From far away, Galo's lead holds against all four. Close to the microphone it is a tie with Apple on read sentences and requests,
-and with Whisper on all three tests: those differences may be chance.
+and with Whisper on parliament, read sentences and requests: those differences may be chance.
+
+In real conversation it beats Apple, Whisper and both Parakeets, but that lead comes from the model it started from: **our training
+has not improved conversation yet**. The level there is high for every model because the reference keeps hesitations and repeated
+words. Some of the voices of the European Parliament may be in our training.
+
+Another rival, GigaAM v2 (828 MB), makes fewer errors on read sentences up close, 4.6, a difference that may be chance. Galo beats it in
+conversation. [All nine models and every interval](docs/benchmarks.md).
 
 "Across a room" and "table" are simulated from close recordings. Apple was run on a Mac, with the `SpeechTranscriber` that
 iOS 26 also has. Pintainho still makes more errors than Apple, and will be added when its training ends.

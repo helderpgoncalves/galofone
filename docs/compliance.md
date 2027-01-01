@@ -10,6 +10,8 @@ What was checked, what it rests on, and what is still open. This is not legal ad
 | FalAR | The [dataset page](https://huggingface.co/datasets/inesc-id/FalAR) says CC BY 4.0; the [paper](https://arxiv.org/abs/2605.27062) is under CC BY-NC-SA 4.0. Our weights follow the stricter of the two. **Open:** confirmation from its authors that the dataset licence is the one on its page |
 | OpenSLR 28 | Apache 2.0 |
 | Common Voice | CC0. Its terms ask not to identify speakers: only sentences and renumbered voices are kept here |
+| Português Falado | Its sources disagree on the licence, so it is a test only, and neither its texts nor what the models wrote are kept here |
+| European Parliament | Reuse is allowed with the source named, as in [data](data.md). Each utterance identifier leads to the public sitting |
 | Personal data | FalAR is speech by members of parliament in public sittings, published by others. Speaker numbers serve to separate tests and limit hours. They are left out here, but the utterance identifiers lead back to the public corpus |
 | Audio of users | None. Nothing here sends or collects audio |
 
