@@ -115,13 +115,31 @@ impl Galo {
 
 fn file(path: &str, a: &Args, m: &Models, galo: Option<&mut Galo>) -> Result<(), String> {
     let mut x = read_wav(path)?;
-    Level::whole(&mut x);
+    let gain = Level::whole(&mut x);
     let t = Instant::now();
     if a.files.len() > 1 {
         println!("{path}");
     }
     if let Some(g) = galo {
-        println!("{}", g.write(&x)?);
+        // Galo invents sentences where nobody speaks, so it does not get parts that are only silence.
+        let mut f = Transcription::new(m, "pt", 0)?;
+        f.push(&x);
+        f.finish();
+        let words: Vec<Word> = f.flatten().collect();
+        for (from, to) in parts(&words, x.len() as f32 / RATE as f32) {
+            let y = &x[(from * RATE as f32) as usize..((to * RATE as f32) as usize).min(x.len())];
+            let silent = y.iter().all(|v| v.abs() < 0.001 * gain);
+            if silent && !words.iter().any(|w| w.start < to && w.end > from) {
+                continue;
+            }
+            let line = g.write(y)?;
+            if !line.is_empty() {
+                println!(
+                    "{}{line}",
+                    if a.times { clock(from) } else { String::new() }
+                );
+            }
+        }
     } else {
         let mut f = Transcription::new(m, "pt", 0)?;
         let names: Vec<&str> = a.names.iter().map(String::as_str).collect();
@@ -158,6 +176,34 @@ fn file(path: &str, a: &Args, m: &Models, galo: Option<&mut Galo>) -> Result<(),
         );
     }
     Ok(())
+}
+
+/// Cuts of at most 30 s that cover all the sound, each in the longest pause between words of its second half.
+fn parts(words: &[Word], end: f32) -> Vec<(f32, f32)> {
+    const LONG: f32 = 30.0;
+    let (mut out, mut from) = (vec![], 0.0f32);
+    while end - from > LONG {
+        let (mut quiet, limit) = (from + LONG / 2.0, from + LONG);
+        let mut pause = (quiet, quiet);
+        let after = words
+            .iter()
+            .filter(|w| w.end > from + LONG / 2.0)
+            .map(|w| (w.start, w.end));
+        for (start, stop) in after.chain([(limit, limit)]) {
+            if start.min(limit) - quiet > pause.1 - pause.0 {
+                pause = (quiet, start.min(limit));
+            }
+            quiet = quiet.max(stop);
+            if quiet >= limit {
+                break;
+            }
+        }
+        let cut = (pause.0 + pause.1) / 2.0;
+        out.push((from, cut));
+        from = cut;
+    }
+    out.push((from, end));
+    out
 }
 
 fn say(words: &[Word], times: bool) {
@@ -317,5 +363,38 @@ fn main() {
     if let Err(e) = run() {
         eprintln!("{e}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parts_cover_all_the_sound_and_cut_no_word() {
+        let word = |start: f32| Word {
+            text: "x".into(),
+            start,
+            end: start + 0.3,
+            join: false,
+        };
+        let mut words: Vec<Word> = (0..200).map(|i| word(i as f32 * 0.5)).collect();
+        words.extend((0..50).map(|i| word(500.0 + i as f32 * 0.5)));
+        let p = parts(&words, 600.0);
+        assert!(
+            p[0].0 == 0.0 && p.last().unwrap().1 == 600.0 && p.windows(2).all(|w| w[0].1 == w[1].0),
+            "{p:?}"
+        );
+        assert!(p.iter().all(|(a, b)| b > a && b - a <= 30.0), "{p:?}");
+        for w in &words {
+            assert_eq!(
+                p.iter()
+                    .filter(|(a, b)| *a <= w.start && w.end <= *b)
+                    .count(),
+                1,
+                "{w:?} {p:?}"
+            );
+        }
+        assert_eq!(parts(&[], 20.0), [(0.0, 20.0)]);
     }
 }

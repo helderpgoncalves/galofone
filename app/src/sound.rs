@@ -75,11 +75,12 @@ impl Default for Level {
 }
 
 impl Level {
-    /// All the sound is known: one gain for the whole of it.
-    pub fn whole(x: &mut [f32]) {
+    /// All the sound is known: one gain for the whole of it, which is returned.
+    pub fn whole(x: &mut [f32]) -> f32 {
         let peak = x.iter().fold(0.0f32, |m, v| m.max(v.abs()));
         let gain = (LOUD / peak.max(1e-6)).min(MOST);
         x.iter_mut().for_each(|v| *v *= gain);
+        gain
     }
 
     /// Sound as it arrives: falls at once when somebody speaks up, rises slowly (half in 5 s) when voices are far.
