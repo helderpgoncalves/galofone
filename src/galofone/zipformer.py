@@ -20,6 +20,7 @@ QUERY, VALUE, PLACE, PLACES = 32, 12, 4, 48
 VOCABULARY, SHARED, OWN, LANGUAGES = 4128, 32, 1024, ("en", "es", "it", "pt")
 PT = LANGUAGES.index("pt")
 ALLOWED = [*range(SHARED), *range(SHARED + PT * OWN, SHARED + (PT + 1) * OWN)]  # what Portuguese may write; blank is first
+AT_ONCE = 2**29  # scores of the loss worked out together
 
 
 def swoosh(x, shift, c):
@@ -310,9 +311,15 @@ class Pintainho(nn.Module):
             y[i, : len(t)] = torch.tensor(t)
         heard, recalled = self.hear(features), self.recall(F.pad(y, (2, 0)).unfold(1, 2, 1))
         with torch.autocast(features.device.type, enabled=False):
-            p = self.choose(heard.float()[:, :, None], recalled.float()[:, None])
-            frames = torch.full_like(size, heard.shape[1])
-            return rnnt_loss(p, y.int(), frames, size, blank=0, reduction="sum") / size.sum().clamp(min=1)
+            # On the GPU torchaudio counts places in 32 bits and writes outside its memory beyond them: a few at a time.
+            each = heard.shape[1] * recalled.shape[1] * len(self.allowed)
+            total = 0.0
+            for i in torch.arange(len(texts), device=features.device).split(max(1, AT_ONCE // each)):
+                u = max(1, int(size[i].max()))
+                p = self.choose(heard[i].float()[:, :, None], recalled[i, : u + 1].float()[:, None])
+                frames = torch.full_like(size[i], heard.shape[1])
+                total = total + rnnt_loss(p, y[i, :u].int(), frames, size[i], blank=0, reduction="sum")
+            return total / size.sum().clamp(min=1)
 
     @torch.inference_mode()
     def write(self, features):

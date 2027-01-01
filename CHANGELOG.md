@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Distant voices are brought to a normal level, and the speech detector can be told to listen more closely.
 
 ### Fixed
+- Training Pintainho with full batches no longer breaks the GPU's memory: the loss is worked out in parts.
 - The filter no longer drops sentences for verbs such as "trata-se", which the older recogniser cuts to "se".
 - Parliament sittings heard in the tests can no longer be in training (`galofone.select --apart`).
 - The interval of a comparison was too narrow for few voices. It now swaps the models in whole voices.

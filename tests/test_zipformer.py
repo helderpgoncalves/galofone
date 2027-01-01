@@ -27,6 +27,17 @@ class Small(unittest.TestCase):
         whole = self.model.recall(torch.nn.functional.pad(y, (2, 0)).unfold(1, 2, 1))
         self.assertTrue(torch.allclose(whole[0, 2], self.model.recall(y[:, :2])[0], atol=1e-6))
 
+    def test_the_loss_in_parts_is_the_loss_of_all(self):
+        from galofone import zipformer
+
+        f, texts = self.model.sound(torch.randn(3, 24000) / 10), [[5, 40], [6, 7, 8, 9, 50], [60]]
+        whole, was = self.model.loss(f, texts), zipformer.AT_ONCE
+        zipformer.AT_ONCE = 1  # one utterance at a time
+        try:
+            self.assertAlmostEqual(float(self.model.loss(f, texts)), float(whole), places=4)
+        finally:
+            zipformer.AT_ONCE = was
+
     def test_words_go_to_pieces_and_back(self):
         own = ["<blk>", "<sos/eos>", "<unk>", "▁", ","] + ["."] * 27 + ["▁a", "ão", "▁ma", "m", "a", "n", "h", "ã"]
         pieces = [""] * 4128
