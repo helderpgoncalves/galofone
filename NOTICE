@@ -2,7 +2,7 @@ Galofone
 Copyright 2026 Hélder Gonçalves
 
 Code: PolyForm Noncommercial License 1.0.0 (LICENSE).
-Weights, when released: Creative Commons Attribution-NonCommercial 4.0 (LICENSE-WEIGHTS).
+Weights, when released: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (LICENSE-WEIGHTS).
 
 This work builds on the following, which keep their own licences:
 
@@ -23,6 +23,9 @@ This work builds on the following, which keep their own licences:
   I. Trancoso and A. Abad (INESC-ID), CC BY 4.0
   https://huggingface.co/datasets/inesc-id/FalAR
   Reference texts of the parliament tests in benchmarks/ come from it, selected and with the speakers renumbered.
+- Speech-MASSIVE, B. Lee, I. Calapodescu, M. Gaido, M. Negri and L. Besacier, CC BY-NC-SA 4.0
+  https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE
+  built on MASSIVE, Amazon, CC BY 4.0
 - Common Voice, Mozilla and its contributors, CC0 1.0
 - Room Impulse Response and Noise Database (OpenSLR 28), Apache License 2.0
 

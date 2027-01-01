@@ -10,6 +10,6 @@ disable-model-invocation: true
 2. Run the test sets once. Check the six conditions in `docs/architecture.md`. If one fails, it is not released; write that down.
 3. Test the file people will download, not the one it was made from: same audio, on a computer and on a phone, with time and memory.
 4. Go through the open boxes in `docs/compliance.md`. An open box stops the release.
-5. Write the model card: what it is for, what it is bad at, data, results copied from `docs/benchmarks.md`, licence CC BY-NC 4.0, the
+5. Write the model card: what it is for, what it is bad at, data, results copied from `docs/benchmarks.md`, licence CC BY-NC-SA 4.0, the
    notices, a citation and the checksum of each file.
 6. Show it to the maintainer and wait for a clear yes before uploading anything.

@@ -5,6 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## Unreleased
 
 ### Added
+- Speech-MASSIVE pt-PT in training, for short sentences read aloud, and 30 of its voices as a test.
 - `galofone.select --aside`: voices and sittings of the training split kept for tests. 84 voices are set apart.
 - Training texts follow the spelling of Portugal, and the benchmarks count the forms of Brazil a model writes.
 - A training text now needs a second source for nearly every word, and for its first and last one.
@@ -24,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Short noises in training were louder than intended, and "2,05" counted as "2,5".
 
 ### Changed
+- The weights will be under CC BY-NC-SA 4.0, no longer CC BY-NC 4.0, to meet the strictest licence among the data.
 - Scoring treats "aspecto" and "aspeto" as the same word, for every model. Parliament errors of the starting model go from 4.1 to
   3.6 (close) and from 9.7 to 9.2 (across a room); part of the old figure was the spelling of older records.
 

@@ -52,7 +52,7 @@ python -m galofone.report --check      # recalcula todos os números publicados
 ## Licença
 
 **Uso não comercial.** Código: [PolyForm Noncommercial 1.0.0](LICENSE). Pesos dos modelos, quando saírem:
-[CC BY-NC 4.0](LICENSE-WEIGHTS). Estudo, investigação, ensino e uso pessoal são bem-vindos; o uso comercial precisa de
+[CC BY-NC-SA 4.0](LICENSE-WEIGHTS). Estudo, investigação, ensino e uso pessoal são bem-vindos; o uso comercial precisa de
 [autorização escrita](https://github.com/helderpgoncalves/galofone/issues).
 
 Por isso o Galofone tem *código disponível*, mas não é «open source» na definição da [OSI](https://opensource.org/osd).

@@ -56,7 +56,7 @@ pip install -e ".[train]"              # Linux with an NVIDIA card
 ## Licence
 
 **Non-commercial.** Code: [PolyForm Noncommercial 1.0.0](LICENSE). Model weights, when released:
-[CC BY-NC 4.0](LICENSE-WEIGHTS). Study, research, teaching and personal use are welcome; commercial use needs
+[CC BY-NC-SA 4.0](LICENSE-WEIGHTS). Study, research, teaching and personal use are welcome; commercial use needs
 [written permission](https://github.com/helderpgoncalves/galofone/issues).
 
 This makes Galofone *source-available*, not open source as the [OSI](https://opensource.org/osd) defines it. The work it builds

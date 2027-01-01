@@ -4,6 +4,7 @@
 |---|---|---|---|
 | [FalAR](https://huggingface.co/datasets/inesc-id/FalAR), Portuguese parliament | `2a48bad` | training, development, test | CC BY 4.0 on the dataset page |
 | [Common Voice](https://commonvoice.mozilla.org), Portuguese accents of Portugal, through [this subset](https://huggingface.co/datasets/remynd/common_voice_pt_pt) | `8e34a71` | test only | CC0; the subset page states none |
+| [Speech-MASSIVE](https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE) pt-PT, short requests read aloud: its training and validation parts | `ff792fe` | training, and 30 voices apart as a test | CC BY-NC-SA 4.0 |
 | [OpenSLR 28](https://www.openslr.org/28/), rooms and noise | | noise in training, measured rooms in the tests | Apache 2.0 |
 
 No audio is redistributed here. `benchmarks/sets` holds the reference texts and utterance identifiers of the tests, with the
@@ -26,6 +27,10 @@ people. So:
    not a doubt: otherwise the filter would drop the sentences that sound most like Portugal.
 6. Loops, repeats and impossible speaking rates go. No voice gets more than 4 hours.
 
+The sentences of Speech-MASSIVE were written before they were read, so there the words are those of the corpus. The teacher gives
+only the marks and the capitals, and sentences where it heard something very different (34% of the words) go. It is 1.6 h, used
+eight times over, to balance 705 h of parliament.
+
 ## Keeping the tests honest
 
 - Test voices, development voices and training voices are different people. `galofone.select --apart` leaves out of training
@@ -35,6 +40,7 @@ people. So:
   test. Of these, 34 and 26 have sentences whose record matches what was said closely enough to serve as reference.
 - The rooms of the parliament tests are measured ones and never appear in training, which uses simulated rooms.
 - References never come from the teacher.
+- Thirty voices of Speech-MASSIVE, chosen by lot, are never in training. Common Voice is never in training at all.
 - No private recording and no real meeting is used for training.
 
 ## Known gaps
