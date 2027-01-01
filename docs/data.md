@@ -7,6 +7,8 @@
 | [Speech-MASSIVE](https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE) pt-PT, short requests read aloud: its training and validation parts | `ff792fe` | training, and 30 voices apart as a test | CC BY-NC-SA 4.0 |
 | [Português Falado](https://www.clul.ulisboa.pt/en/recurso/spoken-portuguese-geographical-and-social-varieties), CLUL and Instituto Camões, the 30 recordings of Portugal, through [this copy](https://huggingface.co/datasets/Jarbas/SpokenPortugueseGeographicalSocialVarieties) | `656c57e` | test only | **unclear**: the copy says MIT, the ELRA catalogue has its own terms. We publish only counts of errors, no text and no sound |
 | [European Parliament floor audio](https://huggingface.co/datasets/beshkenadze/europarl-floor-asr), Portuguese. © European Union, 2026 – Source: European Parliament | `7ece831` | test only | reuse with the source named; preparation by Aleksandr Beshkenadze, CC BY 4.0 |
+| [TAGARELA](https://huggingface.co/datasets/freds0/TAGARELA), podcasts | `a66648f` | training, only whole shows from Portugal | CC BY-NC-SA 4.0 |
+| [Fala Bracarense](https://sites.google.com/site/projectofalabracarense/corpus), interviews in Braga, through [this copy](https://huggingface.co/datasets/Jarbas/FalaBracarense_splits) | `61c2adf` | tests, and the timing between people (a list of pauses and overlaps in seconds), **not** in the training of a released model | CC BY-NC-ND on the copy: only counts of errors are published |
 | [OpenSLR 28](https://www.openslr.org/28/), rooms and noise | | noise in training, measured rooms in the tests | Apache 2.0 |
 
 No audio is redistributed here. `benchmarks/sets` holds the reference texts and utterance identifiers of the tests, with the
@@ -33,6 +35,14 @@ The sentences of Speech-MASSIVE were written before they were read, so there the
 only the marks and the capitals, and sentences where it heard something very different (34% of the words) go. It is 1.6 h, used
 eight times over, to balance 705 h of parliament.
 
+## Podcasts of Portugal
+
+TAGARELA marks the variety of each line by machine, and is often wrong: in shows from Brazil about 2 to 20% of the lines are marked as
+Portugal. Whole shows tell the two apart. Where at least 90% of the lines are marked as Portugal, people say *estou a fazer* in 93% of the
+cases and *estou fazendo* in 7%; where fewer than 60% are, it is 1 to 6%. A show is used only with at least 70% of lines marked and 90% of
+*estar a*: 235 shows of 4,256. In those, lines marked as Brazil or with a word of Brazil go too (33,514 lines), and no show gives more than
+6 hours. The teacher then listens again, and only what both wrote alike is kept.
+
 ## Keeping the tests honest
 
 - Test voices, development voices and training voices are different people. `galofone.select --apart` leaves out of training
@@ -49,5 +59,5 @@ eight times over, to balance 705 h of parliament.
 
 A strict choice also favours easy speech, which every source writes alike. Whether it gives a better model is measured, not assumed.
 
-Parliament is formal speech, one person at a time, near a microphone. Conversation, overlapping speakers, children and many
-regional accents are missing or rare. Expect worse results there.
+Overlapping voices are made by adding recordings, with real timing but without people reacting to each other. Podcasts were cleaned by
+their authors with a program that remakes the sound, and are not meetings. Children and many regional accents are missing or rare. Expect worse results there.

@@ -27,6 +27,12 @@ different lengths it writes the same text as the port it comes from.
 
 ## Decisions
 
+**Talk comes first.** The aim is a meeting. Training on parliament alone did not improve conversation ([benchmarks](benchmarks.md)). So the models
+also learn from podcasts of Portugal, and from small conversations made by `galofone.talk`: recordings of different people placed with the
+timing of real interviews, where one starts before the other ends or says a short word meanwhile. The text holds everybody, in the order
+they began, with the mark `<|spkchange|>` that the starting model already has in its vocabulary. Who each person is stays with the voices
+model.
+
 **The student hears a worse copy than the teacher.** The teacher writes down clean audio. The student gets half of it clean and
 half with the echo and noise of a room, and must produce the same text.
 
@@ -54,4 +60,5 @@ no place.
 4. the compressed file loses at most 0.3 points against the full one;
 5. it writes the Portuguese of Portugal: no more forms of Brazil than the starting model on any set, and none that is only a
    spelling on the development voices;
-6. it is measured on the test voices once, after every choice has been made on the development voices.
+6. in real talk of several people, Galo does not lose more of the words said while somebody else talks than its starting model;
+7. it is measured on the test voices once, after every choice has been made on the development voices.

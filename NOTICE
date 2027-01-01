@@ -27,6 +27,10 @@ This work builds on the following, which keep their own licences:
   https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE
   built on MASSIVE, Amazon, CC BY 4.0. Sentences of 30 voices are in benchmarks/, under the same licence, with the speakers
   renumbered. app/tests/fala.wav is one of its recordings, unchanged.
+- TAGARELA, podcasts in Portuguese, CC BY-NC-SA 4.0 (https://arxiv.org/abs/2603.15326)
+  https://huggingface.co/datasets/freds0/TAGARELA
+- Fala Bracarense, University of Minho: interviews used as a test. No text or sound of it is here.
+  https://sites.google.com/site/projectofalabracarense/corpus
 - Common Voice, Mozilla and its contributors, CC0 1.0
 - Room Impulse Response and Noise Database (OpenSLR 28), Apache License 2.0
 

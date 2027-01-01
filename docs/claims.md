@@ -25,6 +25,7 @@ published before the test.
 
 | Statement | What is missing |
 |---|---|
+| In real talk, 44% (Galo in development), 53% (Apple) and 64% (Pintainho) of the words said while somebody else talks are lost | the recordings, which we may not pass on. `galofone.together` is the measure |
 | Delay of the live text on an Apple M1 ([architecture](architecture.md)) | the program that measures it, and our own model in place of the one it starts from |
 | The library runs in the iPhone simulator and the Android emulator | an automatic test |
 | Errors of the development model of Galo | its file, which is not released |

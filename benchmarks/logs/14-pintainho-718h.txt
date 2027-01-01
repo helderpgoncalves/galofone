@@ -1,0 +1,183 @@
+126601 utterances 718.1 h
+TEST {"step": 0, "dev-clean": 8.34, "dev-far": 27.82, "read-clean": 15.47, "read-far": 50.68}
+50 loss 0.805 grad 3.16 168x 24 GB
+100 loss 0.707 grad 2.92 164x 24 GB
+150 loss 0.674 grad 2.83 166x 24 GB
+200 loss 0.672 grad 3.77 168x 32 GB
+250 loss 0.619 grad 3.20 168x 32 GB
+300 loss 0.613 grad 3.02 169x 32 GB
+350 loss 0.593 grad 2.63 169x 32 GB
+400 loss 0.604 grad 2.84 170x 35 GB
+450 loss 0.537 grad 2.87 170x 35 GB
+500 loss 0.555 grad 3.95 170x 35 GB
+TEST {"step": 500, "dev-clean": 6.09, "dev-far": 19.1, "read-clean": 11.26, "read-far": 41.48}
+550 loss 0.533 grad 3.78 170x 35 GB
+600 loss 0.543 grad 3.09 169x 35 GB
+650 loss 0.521 grad 2.44 168x 35 GB
+700 loss 0.498 grad 2.94 168x 35 GB
+750 loss 0.527 grad 3.16 167x 35 GB
+800 loss 0.524 grad 2.73 168x 35 GB
+850 loss 0.473 grad 2.77 167x 35 GB
+900 loss 0.506 grad 3.05 167x 35 GB
+950 loss 0.488 grad 2.91 167x 35 GB
+1000 loss 0.469 grad 2.92 167x 35 GB
+TEST {"step": 1000, "dev-clean": 5.4, "dev-far": 16.32, "read-clean": 11.75, "read-far": 38.1}
+1050 loss 0.472 grad 3.24 167x 35 GB
+1100 loss 0.489 grad 3.61 166x 35 GB
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 26 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+126601 utterances 718.1 h
+RESUMED at 1101
+1150 loss 0.618 grad 3.72 168x 27 GB
+1200 loss 0.629 grad 2.87 167x 27 GB
+1250 loss 0.591 grad 2.46 167x 27 GB
+1300 loss 0.564 grad 2.83 163x 27 GB
+1350 loss 0.570 grad 3.05 164x 27 GB
+1400 loss 0.558 grad 2.66 162x 27 GB
+1450 loss 0.554 grad 2.67 162x 27 GB
+1500 loss 0.536 grad 2.81 161x 27 GB
+TEST {"step": 1500, "dev-clean": 6.27, "dev-far": 19.42, "read-clean": 13.66, "read-far": 42.08}
+1550 loss 0.524 grad 2.67 160x 27 GB
+1600 loss 0.545 grad 2.55 159x 27 GB
+1650 loss 0.529 grad 2.73 159x 27 GB
+1700 loss 0.524 grad 3.31 160x 27 GB
+1750 loss 0.514 grad 3.25 160x 27 GB
+1800 loss 0.483 grad 2.59 160x 27 GB
+1850 loss 0.515 grad 3.42 161x 28 GB
+1900 loss 0.495 grad 3.23 162x 28 GB
+1950 loss 0.507 grad 2.78 162x 28 GB
+2000 loss 0.486 grad 2.41 163x 33 GB
+TEST {"step": 2000, "dev-clean": 5.64, "dev-far": 17.2, "read-clean": 10.44, "read-far": 39.11}
+2050 loss 0.481 grad 2.37 163x 33 GB
+2100 loss 0.457 grad 2.95 162x 33 GB
+2150 loss 0.494 grad 3.66 162x 33 GB
+2200 loss 0.455 grad 2.35 162x 33 GB
+2250 loss 0.477 grad 3.43 163x 33 GB
+2300 loss 0.460 grad 2.85 163x 33 GB
+2350 loss 0.454 grad 2.51 163x 33 GB
+2400 loss 0.465 grad 2.50 162x 33 GB
+2450 loss 0.433 grad 2.63 162x 33 GB
+2500 loss 0.442 grad 2.72 161x 33 GB
+TEST {"step": 2500, "dev-clean": 5.45, "dev-far": 15.87, "read-clean": 10.59, "read-far": 37.54}
+2550 loss 0.469 grad 2.53 161x 33 GB
+2600 loss 0.446 grad 2.36 160x 33 GB
+2650 loss 0.451 grad 2.69 160x 33 GB
+2700 loss 0.438 grad 2.91 160x 33 GB
+2750 loss 0.436 grad 2.43 160x 33 GB
+2800 loss 0.443 grad 2.43 160x 33 GB
+2850 loss 0.458 grad 2.65 161x 33 GB
+2900 loss 0.445 grad 3.95 160x 33 GB
+2950 loss 0.446 grad 3.29 160x 33 GB
+3000 loss 0.441 grad 2.78 160x 33 GB
+TEST {"step": 3000, "dev-clean": 5.17, "dev-far": 15.41, "read-clean": 9.35, "read-far": 36.71}
+3050 loss 0.449 grad 2.38 159x 33 GB
+3100 loss 0.428 grad 2.15 159x 33 GB
+3150 loss 0.404 grad 2.44 160x 33 GB
+3200 loss 0.418 grad 2.94 160x 33 GB
+3250 loss 0.435 grad 2.04 160x 33 GB
+3300 loss 0.408 grad 2.41 160x 33 GB
+3350 loss 0.420 grad 2.93 160x 33 GB
+3400 loss 0.454 grad 2.83 161x 33 GB
+3450 loss 0.410 grad 2.86 161x 33 GB
+3500 loss 0.437 grad 2.84 161x 33 GB
+TEST {"step": 3500, "dev-clean": 4.89, "dev-far": 15.24, "read-clean": 9.08, "read-far": 34.38}
+3550 loss 0.404 grad 2.91 161x 33 GB
+3600 loss 0.409 grad 4.31 161x 33 GB
+3650 loss 0.413 grad 2.46 161x 33 GB
+3700 loss 0.395 grad 3.09 161x 33 GB
+3750 loss 0.422 grad 2.35 161x 33 GB
+3800 loss 0.406 grad 2.58 161x 33 GB
+3850 loss 0.415 grad 3.11 161x 33 GB
+3900 loss 0.411 grad 2.73 161x 34 GB
+3950 loss 0.405 grad 2.84 162x 34 GB
+4000 loss 0.406 grad 2.31 162x 34 GB
+TEST {"step": 4000, "dev-clean": 4.76, "dev-far": 14.47, "read-clean": 9.16, "read-far": 34.65}
+4050 loss 0.403 grad 2.52 162x 34 GB
+4100 loss 0.400 grad 1.91 162x 34 GB
+4150 loss 0.406 grad 2.50 162x 34 GB
+4200 loss 0.395 grad 2.10 162x 34 GB
+4250 loss 0.399 grad 3.38 162x 34 GB
+4300 loss 0.398 grad 3.05 162x 34 GB
+4350 loss 0.415 grad 2.29 162x 34 GB
+4400 loss 0.395 grad 2.19 162x 34 GB
+4450 loss 0.396 grad 2.31 163x 34 GB
+4500 loss 0.413 grad 2.57 163x 34 GB
+TEST {"step": 4500, "dev-clean": 4.59, "dev-far": 13.95, "read-clean": 9.42, "read-far": 34.01}
+4550 loss 0.412 grad 2.71 163x 34 GB
+4600 loss 0.425 grad 15.33 163x 34 GB
+4650 loss 0.406 grad 2.01 163x 34 GB
+4700 loss 0.407 grad 2.50 163x 34 GB
+4750 loss 0.375 grad 2.36 163x 34 GB
+4800 loss 0.394 grad 3.38 163x 34 GB
+4850 loss 0.403 grad 3.26 163x 34 GB
+4900 loss 0.392 grad 2.57 163x 34 GB
+4950 loss 0.373 grad 1.61 163x 34 GB
+5000 loss 0.418 grad 2.82 163x 34 GB
+TEST {"step": 5000, "dev-clean": 4.52, "dev-far": 13.9, "read-clean": 8.97, "read-far": 33.56}
+5050 loss 0.382 grad 2.66 163x 34 GB
+5100 loss 0.399 grad 2.12 163x 34 GB
+5150 loss 0.382 grad 2.07 163x 34 GB
+5200 loss 0.383 grad 3.09 163x 34 GB
+5250 loss 0.385 grad 2.47 163x 34 GB
+5300 loss 0.391 grad 2.47 163x 34 GB
+5350 loss 0.360 grad 2.49 164x 34 GB
+5400 loss 0.393 grad 2.47 164x 34 GB
+5450 loss 0.402 grad 3.54 164x 34 GB
+5500 loss 0.395 grad 2.73 164x 34 GB
+TEST {"step": 5500, "dev-clean": 4.55, "dev-far": 13.51, "read-clean": 8.82, "read-far": 32.58}
+5550 loss 0.376 grad 2.56 164x 34 GB
+5600 loss 0.382 grad 2.16 164x 34 GB
+5650 loss 0.393 grad 2.50 164x 34 GB
+5700 loss 0.363 grad 2.23 164x 34 GB
+5750 loss 0.354 grad 2.26 164x 34 GB
+5800 loss 0.383 grad 2.64 164x 34 GB
+5850 loss 0.380 grad 2.42 164x 34 GB
+5900 loss 0.375 grad 3.04 164x 34 GB
+5950 loss 0.376 grad 2.97 164x 34 GB
+6000 loss 0.373 grad 2.92 164x 34 GB
+TEST {"step": 6000, "dev-clean": 4.61, "dev-far": 13.33, "read-clean": 8.11, "read-far": 33.11}
+6050 loss 0.364 grad 2.24 164x 34 GB
+6100 loss 0.376 grad 2.53 164x 34 GB
+6150 loss 0.373 grad 2.82 164x 34 GB
+6200 loss 0.391 grad 2.50 164x 34 GB
+6250 loss 0.376 grad 2.19 164x 34 GB
+6300 loss 0.348 grad 2.44 164x 34 GB
+6350 loss 0.401 grad 2.33 164x 34 GB
+6400 loss 0.392 grad 2.10 164x 34 GB
+6450 loss 0.383 grad 2.30 164x 34 GB
+6500 loss 0.382 grad 2.46 164x 34 GB
+TEST {"step": 6500, "dev-clean": 4.58, "dev-far": 13.2, "read-clean": 8.78, "read-far": 32.09}
+6550 loss 0.373 grad 2.10 164x 34 GB
+6600 loss 0.362 grad 3.44 164x 34 GB
+6650 loss 0.376 grad 2.68 164x 34 GB
+6700 loss 0.376 grad 2.46 164x 34 GB
+6750 loss 0.388 grad 2.89 164x 34 GB
+6800 loss 0.383 grad 2.48 164x 34 GB
+6850 loss 0.364 grad 2.23 164x 34 GB
+6900 loss 0.361 grad 2.34 164x 34 GB
+6950 loss 0.394 grad 2.58 164x 34 GB
+7000 loss 0.367 grad 2.49 164x 34 GB
+TEST {"step": 7000, "dev-clean": 4.43, "dev-far": 13.08, "read-clean": 8.52, "read-far": 32.21}
+7050 loss 0.375 grad 2.37 164x 34 GB
+7100 loss 0.370 grad 1.78 164x 34 GB
+7150 loss 0.390 grad 2.49 164x 34 GB
+7200 loss 0.355 grad 2.42 164x 34 GB
+7250 loss 0.368 grad 2.14 164x 34 GB
+7300 loss 0.378 grad 2.42 164x 34 GB
+7350 loss 0.394 grad 1.89 164x 34 GB
+7400 loss 0.386 grad 2.56 164x 34 GB
+7450 loss 0.370 grad 3.01 164x 34 GB
+7500 loss 0.371 grad 2.76 164x 34 GB
+TEST {"step": 7500, "dev-clean": 4.49, "dev-far": 13.29, "read-clean": 8.37, "read-far": 31.72}
+7550 loss 0.380 grad 2.42 164x 34 GB
+7600 loss 0.364 grad 2.09 164x 34 GB
+7650 loss 0.371 grad 1.90 164x 34 GB
+7700 loss 0.376 grad 3.62 164x 34 GB
+7750 loss 0.372 grad 1.97 164x 34 GB
+7800 loss 0.343 grad 2.13 164x 34 GB
+7850 loss 0.378 grad 3.19 164x 34 GB
+7900 loss 0.354 grad 2.11 164x 34 GB
+7950 loss 0.377 grad 3.17 164x 34 GB
+8000 loss 0.372 grad 2.59 164x 34 GB
+TEST {"step": 8000, "dev-clean": 4.49, "dev-far": 13.18, "read-clean": 8.56, "read-far": 32.06}
+DONE

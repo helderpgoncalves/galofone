@@ -22,6 +22,7 @@ from .audio import RATE, Reader, across, noise
 from .evaluate import transcribe
 from .score import score
 from .squeeze import Squeezed, divergence, megabytes, plan
+from .talk import hear
 
 PROMPT = "<|startofcontext|><|startoftranscript|><|pnc|><|verbatim|><|pt|>"
 
@@ -37,9 +38,10 @@ class Speech(Dataset):
         i, seed = key
         rng, self.read = np.random.default_rng(seed), self.read or Reader()
         r = self.items[i]
-        y, text = self.read(r)[: 30 * RATE], r["text"]  # the model splits anything longer
-        if rng.random() < 0.01:  # a room with nobody talking must give no text
-            y, text = noise(int(rng.uniform(2, 12) * RATE), rng) * 10 ** rng.uniform(-3, -1.3), ""
+        y, text = hear(self.read, r)[: 30 * RATE], r["text"]  # the model splits anything longer
+        if rng.random() < 0.01:  # a room with nobody talking must give no text, and no longer than the speech it replaces:
+            # everything in a batch is stretched to the longest, and short speech comes a hundred at a time
+            y, text = noise(min(int(rng.uniform(2, 12) * RATE), max(len(y), RATE)), rng) * 10 ** rng.uniform(-3, -1.3), ""
         elif rng.random() > self.clean:
             y = across(y, self.room, self.sounds, rng)
         else:

@@ -5,6 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## Unreleased
 
 ### Added
+- Talk of several people: `galofone.talk` makes it for training and `galofone.together` measures it. The protocol now has a test of it.
 - `docs/protocol.md`: how the final test will be done, published before it. `docs/experiments.md`: every training run, failures included, with
   its log in `benchmarks/logs`.
 - `docs/claims.md`: the proof of each public statement. The programs that ran the other models are in `benchmarks/run`.
