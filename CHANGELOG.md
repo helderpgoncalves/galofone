@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Training texts follow the spelling of Portugal, and the benchmarks count the forms of Brazil a model writes.
 - A training text now needs a second source for nearly every word, and for its first and last one.
 - Network and trainer of Pintainho, the small model for live text (`galofone.train_small`), experimental.
+- `app`: a program for macOS, Linux and Windows that writes what a file or the microphone says, and a library for iPhone and
+  Android. The sound stays on the device.
+- `galofone.tzf` writes trained weights into the file the engine reads, and `train_small --file` learns with that rounding.
+- Distant voices are brought to a normal level, and the speech detector can be told to listen more closely.
 
 ### Fixed
 - The filter no longer drops sentences for verbs such as "trata-se", which the older recogniser cuts to "se".

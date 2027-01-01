@@ -35,6 +35,28 @@ class Small(unittest.TestCase):
         p = Pieces(pieces)
         self.assertEqual(p.decode(p.encode("amanhã, a mamã.")), "amanhã, a mamã.")
 
+    def test_rounded_weights_are_those_of_the_file_and_the_full_ones_come_back(self):
+        import numpy as np
+
+        from galofone.tzf import File, Rounded
+
+        file = File.__new__(File)
+        file.weights = {
+            n: (tuple(w.shape), 4, 64, 1, 0) if w.dim() > 1 else (tuple(w.shape), 32, 0, 0, 0)
+            for n, w in self.model.named_parameters()
+        }
+        full = {n: w.detach().clone() for n, w in self.model.named_parameters()}
+        r = Rounded(self.model, file)
+        r.press()
+        for n, w in self.model.named_parameters():
+            if w.dim() < 2:
+                continue
+            file.raw = b"\0" * 4 + file.store(n, full[n].numpy())
+            file.weights[n] = (*file.weights[n][:4], 4)
+            self.assertTrue(np.allclose(file.load(n), w.detach().numpy(), atol=1e-6), n)
+        r.release()
+        self.assertTrue(all(torch.equal(w, full[n]) for n, w in self.model.named_parameters()))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,7 +11,11 @@ This work builds on the following, which keep their own licences:
   Galo is a modified version of Cohere Transcribe 2 Nano: its weights were trained further.
 - TinyASR, dkaraush and Telegram Messenger, Apache License 2.0
   https://huggingface.co/TelegramMessenger/TinyASR
-  Pintainho is a modified version of it: its weights are trained further.
+  Pintainho is a modified version of it: its weights are trained further. app/tinyasr holds its engine, unchanged.
+- Silero VAD, Silero Team, MIT License, inside the program and the phone libraries
+  https://github.com/snakers4/silero-vad
+- transcribe.cpp, the transcribe.cpp authors, MIT License, in programs built with Galo
+  https://github.com/handy-computer/transcribe.cpp
 - tinyasr.blood, Copyright 2026 Mahimai Raja J, Apache License 2.0
   https://github.com/mahimairaja/tinyasr.blood
   src/galofone/zipformer.py is adapted from its PyTorch port of TinyASR, with the changes stated in that file.

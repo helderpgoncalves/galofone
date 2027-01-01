@@ -1,0 +1,35 @@
+[package]
+name = "galofone"
+version = "1.0.0"
+edition = "2024"
+description = "European Portuguese speech to text on your own device"
+license-file = "../LICENSE"
+repository = "https://github.com/helderpgoncalves/galofone"
+publish = false
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[[bin]]
+name = "galofone"
+required-features = ["program"]
+
+[features]
+default = ["program"]
+program = ["dep:cpal", "dep:hound"] # the command line; phones need only the library
+galo = ["dep:transcribe-cpp"] # the large model for the final text; needs a C++ compiler and CMake
+
+[dependencies]
+cpal = { version = "0.16", optional = true }
+flate2 = "1"
+hound = { version = "3.5", optional = true }
+tinyasr = { path = "tinyasr" }
+transcribe-cpp = { version = "0.6", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

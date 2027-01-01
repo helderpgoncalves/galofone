@@ -22,6 +22,7 @@ from torch.utils.data import DataLoader
 from .audio import RATE
 from .score import score
 from .train import Batches, Speech, groups
+from .tzf import File, Rounded
 from .zipformer import Pieces, Pintainho
 
 QUIET = int(0.8 * RATE)  # the engine adds this after speech: the last word is written once it has been followed by something
@@ -89,6 +90,7 @@ def main():
     p.add_argument("--every", type=int, default=500)
     p.add_argument("--memory", type=float, default=0.33)
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--file", help="learn with the weights rounded as this .tzf file of the engine stores them")
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     torch.manual_seed(a.seed)
@@ -105,8 +107,14 @@ def main():
     held = {os.path.basename(s)[:-5]: json.load(open(s)) for s in a.sets}
     waves = {k: [sf.read(x["wav"], dtype="float32")[0] for x in v] for k, v in held.items()}
 
+    rounded = Rounded(model, File(a.file)) if a.file else None
+
     def test(step):
+        if rounded:
+            rounded.press()
         hyps = {k: transcribe(model, pieces, waves[k]) for k in held}
+        if rounded:
+            rounded.release()
         r = {k: score(v, hyps[k]) for k, v in held.items()}
         print("TEST", json.dumps(dict(step=step, **{k: x["wer"] for k, x in r.items()})), flush=True)
         return hyps
@@ -140,6 +148,8 @@ def main():
     )
     t, total, sec = time.time(), 0.0, 0.0
     for step in range(first, a.steps + 1):
+        if rounded:
+            rounded.press()
         for _ in range(a.accumulate):
             x, texts = next(data)
             f = hide(model.sound(x.to("cuda", non_blocking=True)))
@@ -148,6 +158,8 @@ def main():
             loss.backward()
             total += loss.item()
             sec += x.numel() / RATE
+        if rounded:
+            rounded.release()
         norm = torch.nn.utils.clip_grad_norm_(weights, 1.0)
         if not math.isfinite(norm):
             raise SystemExit(f"broken at step {step}")

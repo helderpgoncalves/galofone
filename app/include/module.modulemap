@@ -1,0 +1,4 @@
+module GalofoneC {
+    header "galofone.h"
+    export *
+}
