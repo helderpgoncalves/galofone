@@ -311,11 +311,16 @@ class Pintainho(nn.Module):
             y[i, : len(t)] = torch.tensor(t)
         heard, recalled = self.hear(features), self.recall(F.pad(y, (2, 0)).unfold(1, 2, 1))
         with torch.autocast(features.device.type, enabled=False):
-            # On the GPU torchaudio counts places in 32 bits and writes outside its memory beyond them: a few at a time.
+            # On the GPU torchaudio gives invalid gradients for an empty text. There the only way is to write nothing at all.
+            silent = size == 0
+            none = self.choose(heard[silent].float(), recalled[silent, :1].float()).log_softmax(-1)[..., 0].sum()
+            # It also counts places in 32 bits, and writes outside its memory beyond them: a few at a time.
             each = heard.shape[1] * recalled.shape[1] * len(self.allowed)
-            total = 0.0
-            for i in torch.arange(len(texts), device=features.device).split(max(1, AT_ONCE // each)):
-                u = max(1, int(size[i].max()))
+            total = -none
+            for i in silent.logical_not().nonzero()[:, 0].split(max(1, AT_ONCE // each)):
+                if not len(i):
+                    break
+                u = int(size[i].max())
                 p = self.choose(heard[i].float()[:, :, None], recalled[i, : u + 1].float()[:, None])
                 frames = torch.full_like(size[i], heard.shape[1])
                 total = total + rnnt_loss(p, y[i, :u].int(), frames, size[i], blank=0, reduction="sum")

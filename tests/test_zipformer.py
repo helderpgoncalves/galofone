@@ -30,13 +30,25 @@ class Small(unittest.TestCase):
     def test_the_loss_in_parts_is_the_loss_of_all(self):
         from galofone import zipformer
 
-        f, texts = self.model.sound(torch.randn(3, 24000) / 10), [[5, 40], [6, 7, 8, 9, 50], [60]]
+        f, texts = self.model.sound(torch.randn(3, 24000) / 10), [[5, 40], [6, 7, 8, 9, 50], []]
         whole, was = self.model.loss(f, texts), zipformer.AT_ONCE
         zipformer.AT_ONCE = 1  # one utterance at a time
         try:
             self.assertAlmostEqual(float(self.model.loss(f, texts)), float(whole), places=4)
         finally:
             zipformer.AT_ONCE = was
+
+    def test_silence_costs_what_the_usual_loss_says(self):
+        from torchaudio.functional import rnnt_loss
+
+        f = self.model.sound(torch.randn(1, 24000) / 10)
+        with torch.no_grad():
+            p = self.model.choose(
+                self.model.hear(f)[:, :, None], self.model.recall(torch.zeros(1, 1, 2, dtype=torch.long))[:, None]
+            )
+            n = torch.tensor([p.shape[1]], dtype=torch.int32)
+            usual = rnnt_loss(p, torch.zeros(1, 0, dtype=torch.int32), n, n * 0, blank=0, reduction="sum")
+            self.assertAlmostEqual(float(self.model.loss(f, [[]])) / float(usual), 1, places=4)
 
     def test_words_go_to_pieces_and_back(self):
         own = ["<blk>", "<sos/eos>", "<unk>", "▁", ","] + ["."] * 27 + ["▁a", "ão", "▁ma", "m", "a", "n", "h", "ã"]
