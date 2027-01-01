@@ -1,0 +1,1787 @@
+[
+{
+"id": "000",
+"ref": "podes pôr essa música novamente",
+"voice": "v00"
+},
+{
+"id": "001",
+"ref": "olly posso usar açúcar mascavado em vez de branco em bolachas de manteiga de amendoim",
+"voice": "v00"
+},
+{
+"id": "002",
+"ref": "por favor adicione às minhas listas de contactos e envie-lhes um email de lembrete",
+"voice": "v00"
+},
+{
+"id": "003",
+"ref": "desligar as luzes do meu quarto",
+"voice": "v00"
+},
+{
+"id": "004",
+"ref": "conta me uma boa anedota",
+"voice": "v00"
+},
+{
+"id": "005",
+"ref": "onde está a minha lista",
+"voice": "v00"
+},
+{
+"id": "006",
+"ref": "crie um email para tomas no gmail ponto com",
+"voice": "v00"
+},
+{
+"id": "007",
+"ref": "abre a app da uber e chama um carro para me apanhar no aeroporto",
+"voice": "v00"
+},
+{
+"id": "008",
+"ref": "que filmes bem classificados estão em exibição este fim de semana",
+"voice": "v00"
+},
+{
+"id": "009",
+"ref": "vamos jogar um partida de xadrez",
+"voice": "v00"
+},
+{
+"id": "010",
+"ref": "fala me sobre hoje",
+"voice": "v00"
+},
+{
+"id": "011",
+"ref": "olly que filmes estão em exibição perto de mim",
+"voice": "v00"
+},
+{
+"id": "012",
+"ref": "qual é a taxa de câmbio entre os estados unidos e o canadá",
+"voice": "v01"
+},
+{
+"id": "013",
+"ref": "quais são os trabalhos para hoje",
+"voice": "v01"
+},
+{
+"id": "014",
+"ref": "definir um alarme contínuo para as sete da manhã sem opção para adiar",
+"voice": "v01"
+},
+{
+"id": "015",
+"ref": "preciso de acrescentar massa e leite à lista de mercearia",
+"voice": "v01"
+},
+{
+"id": "016",
+"ref": "quantos gostos teve o meu estado de ontem",
+"voice": "v01"
+},
+{
+"id": "017",
+"ref": "acabei de mandar vir comida liga e vê se já foi entregue",
+"voice": "v01"
+},
+{
+"id": "018",
+"ref": "qual é o meu podcast mais tocado",
+"voice": "v01"
+},
+{
+"id": "019",
+"ref": "que dia é hoje",
+"voice": "v01"
+},
+{
+"id": "020",
+"ref": "mudar a cor da luz para vermelho",
+"voice": "v01"
+},
+{
+"id": "021",
+"ref": "o crime do padre amaro",
+"voice": "v01"
+},
+{
+"id": "022",
+"ref": "baixar as luzes em vinte porcento",
+"voice": "v01"
+},
+{
+"id": "023",
+"ref": "preciso de café por favor de preferência quente",
+"voice": "v01"
+},
+{
+"id": "024",
+"ref": "enviar um email para o meu gestor",
+"voice": "v02"
+},
+{
+"id": "025",
+"ref": "por favor define alarme para",
+"voice": "v02"
+},
+{
+"id": "026",
+"ref": "ok google toca música rock",
+"voice": "v02"
+},
+{
+"id": "027",
+"ref": "quantas reuniões tenho na próxima semana",
+"voice": "v02"
+},
+{
+"id": "028",
+"ref": "quão quente está no porto",
+"voice": "v02"
+},
+{
+"id": "029",
+"ref": "que horas são na índia quando é meio-dia nos estados unidos",
+"voice": "v02"
+},
+{
+"id": "030",
+"ref": "onde o centro de convenção está situado",
+"voice": "v02"
+},
+{
+"id": "031",
+"ref": "retira item da lista",
+"voice": "v02"
+},
+{
+"id": "032",
+"ref": "quanto é dois mais dois",
+"voice": "v02"
+},
+{
+"id": "033",
+"ref": "alexa está a acontecer algo de errado no teu mundo",
+"voice": "v02"
+},
+{
+"id": "034",
+"ref": "aumenta o volume",
+"voice": "v02"
+},
+{
+"id": "035",
+"ref": "dizer-me quando há notícias novas nas minhas notícias locais",
+"voice": "v02"
+},
+{
+"id": "036",
+"ref": "olly dê-me as notícias sobre marcelo rebelo de sousa",
+"voice": "v03"
+},
+{
+"id": "037",
+"ref": "remover a lista de afazeres",
+"voice": "v03"
+},
+{
+"id": "038",
+"ref": "confirma o pedido",
+"voice": "v03"
+},
+{
+"id": "039",
+"ref": "reserve um táxi",
+"voice": "v03"
+},
+{
+"id": "040",
+"ref": "que tem feito esta semana o marco paulo",
+"voice": "v03"
+},
+{
+"id": "041",
+"ref": "desligar as luzes",
+"voice": "v03"
+},
+{
+"id": "042",
+"ref": "estamos sem tinta por isso tirar a pintura da casa de banho da lista",
+"voice": "v03"
+},
+{
+"id": "043",
+"ref": "alexa adicionar erosser ao hotmail ponto com como um novo contacto de emília rosa",
+"voice": "v03"
+},
+{
+"id": "044",
+"ref": "publicar um estado no twitter dizendo",
+"voice": "v03"
+},
+{
+"id": "045",
+"ref": "diz-me o que está na minha agenda para hoje",
+"voice": "v03"
+},
+{
+"id": "046",
+"ref": "audiolivro eu tenho dois amores",
+"voice": "v03"
+},
+{
+"id": "047",
+"ref": "eu quero que jogues o meu jogo de futebol a partir do quinto nível",
+"voice": "v03"
+},
+{
+"id": "048",
+"ref": "notifica-me de todos os eventos na próxima semana",
+"voice": "v04"
+},
+{
+"id": "049",
+"ref": "o restaurante chinês mais próximo faz entrega",
+"voice": "v04"
+},
+{
+"id": "050",
+"ref": "acrescenta na agenda dia dois de maio é o aniversário da maria repete todos os anos",
+"voice": "v04"
+},
+{
+"id": "051",
+"ref": "receitas",
+"voice": "v04"
+},
+{
+"id": "052",
+"ref": "tenho algum evento hoje",
+"voice": "v04"
+},
+{
+"id": "053",
+"ref": "podes ser o inimigo no clash of clans",
+"voice": "v04"
+},
+{
+"id": "054",
+"ref": "olly aumenta o volume",
+"voice": "v04"
+},
+{
+"id": "055",
+"ref": "enviar email ao mano com a mensagem olá desce para jantar hoje à noite",
+"voice": "v04"
+},
+{
+"id": "056",
+"ref": "acrescenta algo à minha lista",
+"voice": "v04"
+},
+{
+"id": "057",
+"ref": "quantas chávenas estão num litro",
+"voice": "v04"
+},
+{
+"id": "058",
+"ref": "se são vinte horas na costa leste que horas são em lisboa",
+"voice": "v04"
+},
+{
+"id": "059",
+"ref": "quando é o meu próximo lembrete",
+"voice": "v04"
+},
+{
+"id": "060",
+"ref": "alguma boa loja de bicicleta em coimbra",
+"voice": "v05"
+},
+{
+"id": "061",
+"ref": "por favor abra o artigo sobre passeador de cães no jornal da manhã",
+"voice": "v05"
+},
+{
+"id": "062",
+"ref": "qual é a resposta para dois vezes três",
+"voice": "v05"
+},
+{
+"id": "063",
+"ref": "por favor aumenta o volume da coluna",
+"voice": "v05"
+},
+{
+"id": "064",
+"ref": "procura exemplos de equações",
+"voice": "v05"
+},
+{
+"id": "065",
+"ref": "quanto é o euro em relação ao dólar canadiano",
+"voice": "v05"
+},
+{
+"id": "066",
+"ref": "o que há de novo no itunes",
+"voice": "v05"
+},
+{
+"id": "067",
+"ref": "quais foram os números vencedores do euromilhões ontem à noite",
+"voice": "v05"
+},
+{
+"id": "068",
+"ref": "encontra a minha comida",
+"voice": "v05"
+},
+{
+"id": "069",
+"ref": "enviar esta mensagem para o grupo família a começar com",
+"voice": "v05"
+},
+{
+"id": "070",
+"ref": "ok google agenda uma reunião com o vice presidente do departamento no dia vinte e um de março de dois mil e dezassete",
+"voice": "v05"
+},
+{
+"id": "071",
+"ref": "definir um lembrete às três da tarde para pegar a jo",
+"voice": "v05"
+},
+{
+"id": "072",
+"ref": "este artigo é super fixe podes partilhar o link para o facebook para mim",
+"voice": "v06"
+},
+{
+"id": "073",
+"ref": "enviar um email com a seguinte mensagem a este contacto",
+"voice": "v06"
+},
+{
+"id": "074",
+"ref": "quero ouvir maria joão pires agora",
+"voice": "v06"
+},
+{
+"id": "075",
+"ref": "preço das acções da sonae",
+"voice": "v06"
+},
+{
+"id": "076",
+"ref": "resumir todas as coisas para mim eu poderia me tornar mais feliz",
+"voice": "v06"
+},
+{
+"id": "077",
+"ref": "podes dizer quais são os produtos da minha lista de mercearia",
+"voice": "v06"
+},
+{
+"id": "078",
+"ref": "quem são os cinco melhores marcadores de golos do campeonato português de futebol de todos os tempos",
+"voice": "v06"
+},
+{
+"id": "079",
+"ref": "como está o tempo no porto",
+"voice": "v06"
+},
+{
+"id": "080",
+"ref": "retirar a última música tocada",
+"voice": "v06"
+},
+{
+"id": "081",
+"ref": "vamos ouvir alguma música country e western que não é dos estados unidos",
+"voice": "v06"
+},
+{
+"id": "082",
+"ref": "chama-me um uber agora mesmo",
+"voice": "v06"
+},
+{
+"id": "083",
+"ref": "lê items da lista de compras",
+"voice": "v06"
+},
+{
+"id": "084",
+"ref": "enviar uma resposta ao meu amigo para a sua pergunta",
+"voice": "v07"
+},
+{
+"id": "085",
+"ref": "o que se tem passado",
+"voice": "v07"
+},
+{
+"id": "086",
+"ref": "podes ler-me as minhas listas",
+"voice": "v07"
+},
+{
+"id": "087",
+"ref": "diz-me se houver novos emails da sara",
+"voice": "v07"
+},
+{
+"id": "088",
+"ref": "por favor apagar todos os eventos do meu calendário",
+"voice": "v07"
+},
+{
+"id": "089",
+"ref": "diz me a previsão do tempo para esta semana por favor",
+"voice": "v07"
+},
+{
+"id": "090",
+"ref": "qual é o grupo data hora atual",
+"voice": "v07"
+},
+{
+"id": "091",
+"ref": "diz qual é o estado da minha memória disponível",
+"voice": "v07"
+},
+{
+"id": "092",
+"ref": "próximos eventos",
+"voice": "v07"
+},
+{
+"id": "093",
+"ref": "não falar por favor",
+"voice": "v07"
+},
+{
+"id": "094",
+"ref": "a que horas começa o jantar esta noite",
+"voice": "v07"
+},
+{
+"id": "095",
+"ref": "gostaria de ter uma lista do preço de todos os bilhetes de comboio para esta localização por favor",
+"voice": "v07"
+},
+{
+"id": "096",
+"ref": "diminuir todas as luzes",
+"voice": "v08"
+},
+{
+"id": "097",
+"ref": "abre a app da c. p. e compra um bilhete",
+"voice": "v08"
+},
+{
+"id": "098",
+"ref": "qual é a idade do ricardo pereira",
+"voice": "v08"
+},
+{
+"id": "099",
+"ref": "quais são os horários dos comboios para viseu no dia vinte e três",
+"voice": "v08"
+},
+{
+"id": "100",
+"ref": "incluir artigo a uma lista",
+"voice": "v08"
+},
+{
+"id": "101",
+"ref": "definir o modo por favor",
+"voice": "v08"
+},
+{
+"id": "102",
+"ref": "estou insatisfeita com o continente por favor me ajude",
+"voice": "v08"
+},
+{
+"id": "103",
+"ref": "como está o tempo no porto",
+"voice": "v08"
+},
+{
+"id": "104",
+"ref": "encontrar receita fácil para leite de amêndoa",
+"voice": "v08"
+},
+{
+"id": "105",
+"ref": "enviar email à helena vou enviar os ficheiros no dia seguinte",
+"voice": "v09"
+},
+{
+"id": "106",
+"ref": "adicionar o meu treino no parque da cidade no dia quatro de fevereiro às duas da tarde",
+"voice": "v09"
+},
+{
+"id": "107",
+"ref": "que foi o vigésimo quinto presidente dos estados unidos da américa",
+"voice": "v09"
+},
+{
+"id": "108",
+"ref": "chame um uber para mim",
+"voice": "v09"
+},
+{
+"id": "109",
+"ref": "quando é a minha próxima reunião",
+"voice": "v09"
+},
+{
+"id": "110",
+"ref": "podes enviar um email ao meu amigo rui a dizer que estou ocupado amanhã",
+"voice": "v09"
+},
+{
+"id": "111",
+"ref": "como está o trasito agora em porto",
+"voice": "v09"
+},
+{
+"id": "112",
+"ref": "desliga qualquer alarme da manhã depois de sexta-feira",
+"voice": "v09"
+},
+{
+"id": "113",
+"ref": "vai nevar na próxima semana",
+"voice": "v09"
+},
+{
+"id": "114",
+"ref": "faz café",
+"voice": "v09"
+},
+{
+"id": "115",
+"ref": "eu estou indo para baixa em meia hora reserve um uber para mim",
+"voice": "v09"
+},
+{
+"id": "116",
+"ref": "por favor verifica o terceiro evento dia vinte e dois de março de dois mil e dezassete",
+"voice": "v09"
+},
+{
+"id": "117",
+"ref": "gostaria que mantivesse um inventário e que me dissesse quando tiver pouco de alguma coisa",
+"voice": "v10"
+},
+{
+"id": "118",
+"ref": "reproduz programas de música no rádio",
+"voice": "v10"
+},
+{
+"id": "119",
+"ref": "quão grande é o japão",
+"voice": "v10"
+},
+{
+"id": "120",
+"ref": "liga o canal rfm",
+"voice": "v10"
+},
+{
+"id": "121",
+"ref": "abrir audiolivro lusíadas e começar onde ficou",
+"voice": "v10"
+},
+{
+"id": "122",
+"ref": "abrir a minha lista",
+"voice": "v10"
+},
+{
+"id": "123",
+"ref": "deverias saber que gosto de jazz",
+"voice": "v10"
+},
+{
+"id": "124",
+"ref": "põe a rádio rfm por favor",
+"voice": "v10"
+},
+{
+"id": "125",
+"ref": "continua o meu audiolivro",
+"voice": "v10"
+},
+{
+"id": "126",
+"ref": "enviar email para mãe assunto tempo corpo como está o tempo aí esta semana",
+"voice": "v10"
+},
+{
+"id": "127",
+"ref": "quantos rios existem no mundo",
+"voice": "v10"
+},
+{
+"id": "128",
+"ref": "compra-me um bilhete de avião",
+"voice": "v10"
+},
+{
+"id": "129",
+"ref": "ei olly como está o tempo em évora alentejo",
+"voice": "v11"
+},
+{
+"id": "130",
+"ref": "lembra-me de comprar mais sabão",
+"voice": "v11"
+},
+{
+"id": "131",
+"ref": "procurar receita de refeição",
+"voice": "v11"
+},
+{
+"id": "132",
+"ref": "compra um bilhete de comboio de hoje para aveiro",
+"voice": "v11"
+},
+{
+"id": "133",
+"ref": "o evento no calendário será falso",
+"voice": "v11"
+},
+{
+"id": "134",
+"ref": "como cozinho batata",
+"voice": "v11"
+},
+{
+"id": "135",
+"ref": "remover artigo três",
+"voice": "v11"
+},
+{
+"id": "136",
+"ref": "acorda-me às dez horas",
+"voice": "v11"
+},
+{
+"id": "137",
+"ref": "definir um lembrete de compromisso semanal",
+"voice": "v11"
+},
+{
+"id": "138",
+"ref": "ligar a tomada do dispositivo shelly",
+"voice": "v11"
+},
+{
+"id": "139",
+"ref": "por favor toque mariza melhor de mim depois",
+"voice": "v11"
+},
+{
+"id": "140",
+"ref": "checar todos os emails do eric",
+"voice": "v11"
+},
+{
+"id": "141",
+"ref": "como está ao trânsito na avenida almirante reis",
+"voice": "v12"
+},
+{
+"id": "142",
+"ref": "adicionar mantimentos a lista",
+"voice": "v12"
+},
+{
+"id": "143",
+"ref": "quero encontrar emails da helena com o assunto que contém a palavra reunião",
+"voice": "v12"
+},
+{
+"id": "144",
+"ref": "podes dizer-me onde posso encontrar o lugar mais barato que tenha carne moída",
+"voice": "v12"
+},
+{
+"id": "145",
+"ref": "diz-me a informação de contacto do meu irmão",
+"voice": "v12"
+},
+{
+"id": "146",
+"ref": "existem alguns lembretes para hoje",
+"voice": "v12"
+},
+{
+"id": "147",
+"ref": "pesquisar definição para ambulância",
+"voice": "v12"
+},
+{
+"id": "148",
+"ref": "vou precisar de levar guarda-chuva para o trabalho hoje",
+"voice": "v12"
+},
+{
+"id": "149",
+"ref": "por favor reproduza um resumo de pontos importantes",
+"voice": "v12"
+},
+{
+"id": "150",
+"ref": "edifício mais alto",
+"voice": "v12"
+},
+{
+"id": "151",
+"ref": "definir um lembrete de que preciso de acordar às cinco da manhã todas as manhãs",
+"voice": "v12"
+},
+{
+"id": "152",
+"ref": "silencia todas as respostas agora",
+"voice": "v12"
+},
+{
+"id": "153",
+"ref": "que câmbio tenho para a libra",
+"voice": "v13"
+},
+{
+"id": "154",
+"ref": "procura este no audiolivro",
+"voice": "v13"
+},
+{
+"id": "155",
+"ref": "quais são as manchetes do diário de notícias",
+"voice": "v13"
+},
+{
+"id": "156",
+"ref": "preciso de ir a leiria compra um bilhete de comboio",
+"voice": "v13"
+},
+{
+"id": "157",
+"ref": "o que se passa com o meu jantar",
+"voice": "v13"
+},
+{
+"id": "158",
+"ref": "quais as notícias sobre política",
+"voice": "v13"
+},
+{
+"id": "159",
+"ref": "quem vende os os portáteis mais baratos no porto",
+"voice": "v13"
+},
+{
+"id": "160",
+"ref": "quero ouvir soft rock",
+"voice": "v13"
+},
+{
+"id": "161",
+"ref": "olly vou precisar de usar luvas hoje",
+"voice": "v13"
+},
+{
+"id": "162",
+"ref": "por favor consulte o câmbio entre os estados unidos e o méxico",
+"voice": "v13"
+},
+{
+"id": "163",
+"ref": "guardar o email nos meu contacto",
+"voice": "v13"
+},
+{
+"id": "164",
+"ref": "abre a app uber e chama um carro por favor",
+"voice": "v13"
+},
+{
+"id": "165",
+"ref": "quero ir ao aniversário da sara no sábado às vinte e duas horas",
+"voice": "v14"
+},
+{
+"id": "166",
+"ref": "posso ver as minhas listas de trabalho",
+"voice": "v14"
+},
+{
+"id": "167",
+"ref": "qual a data de hoje",
+"voice": "v14"
+},
+{
+"id": "168",
+"ref": "abre a minha música",
+"voice": "v14"
+},
+{
+"id": "169",
+"ref": "enviar um email ao meu chefe a dizer que vou chegar atrasado",
+"voice": "v14"
+},
+{
+"id": "170",
+"ref": "quantos anos tem a jennifer lopez",
+"voice": "v14"
+},
+{
+"id": "171",
+"ref": "os ovos estão na minha lista de compras",
+"voice": "v14"
+},
+{
+"id": "172",
+"ref": "o que está a acontecer em aveiro",
+"voice": "v14"
+},
+{
+"id": "173",
+"ref": "eventos locais de hoje",
+"voice": "v14"
+},
+{
+"id": "174",
+"ref": "abrir o meu email mais recente e responder",
+"voice": "v14"
+},
+{
+"id": "175",
+"ref": "o quão grande é inglaterra",
+"voice": "v14"
+},
+{
+"id": "176",
+"ref": "compra por favor um bilhete de comboio para cascais",
+"voice": "v14"
+},
+{
+"id": "177",
+"ref": "adicionar encontros de almoço ao meio dia todos os dias desta semana",
+"voice": "v15"
+},
+{
+"id": "178",
+"ref": "limpar lista",
+"voice": "v15"
+},
+{
+"id": "179",
+"ref": "ei quias são as minhas listas",
+"voice": "v15"
+},
+{
+"id": "180",
+"ref": "como repetir a música",
+"voice": "v15"
+},
+{
+"id": "181",
+"ref": "qual é a manchete do diário de coimbra",
+"voice": "v15"
+},
+{
+"id": "182",
+"ref": "onde fica a estátua da liberdade",
+"voice": "v15"
+},
+{
+"id": "183",
+"ref": "desligar a luz do armário",
+"voice": "v15"
+},
+{
+"id": "184",
+"ref": "vai estar agradável na praia na sexta-feira",
+"voice": "v15"
+},
+{
+"id": "185",
+"ref": "previsão de terramoto",
+"voice": "v15"
+},
+{
+"id": "186",
+"ref": "comboio e tarifa",
+"voice": "v15"
+},
+{
+"id": "187",
+"ref": "bom pode publicar isto no meu facebook",
+"voice": "v15"
+},
+{
+"id": "188",
+"ref": "toque o podcast do rui moreira salvo no dispositivo",
+"voice": "v15"
+},
+{
+"id": "189",
+"ref": "que coisas não consegues fazer",
+"voice": "v16"
+},
+{
+"id": "190",
+"ref": "preciso enviar um email para susana e mencionar",
+"voice": "v16"
+},
+{
+"id": "191",
+"ref": "que listas estão disponíveis neste momento",
+"voice": "v16"
+},
+{
+"id": "192",
+"ref": "enviar tweet à united airlines estou zangado por terem perdido as minhas malas",
+"voice": "v16"
+},
+{
+"id": "193",
+"ref": "preciso de ouvir eu sou aquele dos excesso agora",
+"voice": "v16"
+},
+{
+"id": "194",
+"ref": "acrescenta vodka à minha lista de compras para a festa",
+"voice": "v16"
+},
+{
+"id": "195",
+"ref": "podes dizer-me o que aconteceu com as minhas redes sociais",
+"voice": "v16"
+},
+{
+"id": "196",
+"ref": "mandar reclamação através do twiter para o atendimento ao consumidor",
+"voice": "v16"
+},
+{
+"id": "197",
+"ref": "que horas o comboio sai de viseu",
+"voice": "v16"
+},
+{
+"id": "198",
+"ref": "ativar uma cor de luz diferente",
+"voice": "v16"
+},
+{
+"id": "199",
+"ref": "olly previsões de acumulação de neve na serra da estrela",
+"voice": "v16"
+},
+{
+"id": "200",
+"ref": "publica esta imagem no mey facebook",
+"voice": "v16"
+},
+{
+"id": "201",
+"ref": "queria um café agora",
+"voice": "v17"
+},
+{
+"id": "202",
+"ref": "qual é o tempo para hoje",
+"voice": "v17"
+},
+{
+"id": "203",
+"ref": "o que é uma bicicleta",
+"voice": "v17"
+},
+{
+"id": "204",
+"ref": "eu preciso cancelar o que tenho agendado para amanhã",
+"voice": "v17"
+},
+{
+"id": "205",
+"ref": "o restaurante o industrial entrega takeaway",
+"voice": "v17"
+},
+{
+"id": "206",
+"ref": "por favor toca esta música novamente",
+"voice": "v17"
+},
+{
+"id": "207",
+"ref": "qual é o nome deste grupo musical",
+"voice": "v17"
+},
+{
+"id": "208",
+"ref": "qual é o nome desta música",
+"voice": "v17"
+},
+{
+"id": "209",
+"ref": "criar um alarme para três da tarde",
+"voice": "v17"
+},
+{
+"id": "210",
+"ref": "o que se passa na minha zona",
+"voice": "v17"
+},
+{
+"id": "211",
+"ref": "diz-me quais as horas do alarme",
+"voice": "v17"
+},
+{
+"id": "212",
+"ref": "continua o meu audiolivro por favor",
+"voice": "v17"
+},
+{
+"id": "213",
+"ref": "a minha mãe enviou me um email",
+"voice": "v18"
+},
+{
+"id": "214",
+"ref": "curto e simples",
+"voice": "v18"
+},
+{
+"id": "215",
+"ref": "abre a internet",
+"voice": "v18"
+},
+{
+"id": "216",
+"ref": "inserir o aniversário do bernardo no dia três de junho",
+"voice": "v18"
+},
+{
+"id": "217",
+"ref": "quando chega o pedido do burger king",
+"voice": "v18"
+},
+{
+"id": "218",
+"ref": "notícias de entretenimento",
+"voice": "v18"
+},
+{
+"id": "219",
+"ref": "tuitar uma reclamação sobre o meu frigorífico para l. g.",
+"voice": "v18"
+},
+{
+"id": "220",
+"ref": "vê se a pizza hut já tem o meu pedido a caminho",
+"voice": "v18"
+},
+{
+"id": "221",
+"ref": "posso obter a previsão a dez dias para a minha área",
+"voice": "v18"
+},
+{
+"id": "222",
+"ref": "adicionar evento treino de futebol às cinco da tarde de hoje",
+"voice": "v18"
+},
+{
+"id": "223",
+"ref": "tarifas de forecast",
+"voice": "v18"
+},
+{
+"id": "224",
+"ref": "mostrar um vídeo no youtube",
+"voice": "v18"
+},
+{
+"id": "225",
+"ref": "quantos supermercados estão localizados no meu bairro",
+"voice": "v19"
+},
+{
+"id": "226",
+"ref": "como vai estar o tempo na próxima semana",
+"voice": "v19"
+},
+{
+"id": "227",
+"ref": "tira o som das colunas",
+"voice": "v19"
+},
+{
+"id": "228",
+"ref": "a que horas o comboio sai de filadélfia",
+"voice": "v19"
+},
+{
+"id": "229",
+"ref": "que idade tinha albert einstein quando criou a teoria da relatividade",
+"voice": "v19"
+},
+{
+"id": "230",
+"ref": "alexa põe rock clássico",
+"voice": "v19"
+},
+{
+"id": "231",
+"ref": "olly toca qualquer coisa da minha lista de reprodução recente",
+"voice": "v19"
+},
+{
+"id": "232",
+"ref": "diz-me as horas",
+"voice": "v19"
+},
+{
+"id": "233",
+"ref": "retirar o leite da minha lista de mercearia",
+"voice": "v19"
+},
+{
+"id": "234",
+"ref": "qual é o tempo na cidade natal",
+"voice": "v19"
+},
+{
+"id": "235",
+"ref": "quantos contactos tenho na minha lista de contactos",
+"voice": "v19"
+},
+{
+"id": "236",
+"ref": "o mcdonald's mais próximo",
+"voice": "v19"
+},
+{
+"id": "237",
+"ref": "posso usa calções hoje enquanto for às compras",
+"voice": "v20"
+},
+{
+"id": "238",
+"ref": "por favor marcar no meu calendário feriado em portugal a vinte e cinco de abril",
+"voice": "v20"
+},
+{
+"id": "239",
+"ref": "eliminar ligar ao jornal da minha lista de férias",
+"voice": "v20"
+},
+{
+"id": "240",
+"ref": "lê-me as noticias",
+"voice": "v20"
+},
+{
+"id": "241",
+"ref": "quanto é o dólar americano em rupia",
+"voice": "v20"
+},
+{
+"id": "242",
+"ref": "avisar ao receber um email da casey",
+"voice": "v20"
+},
+{
+"id": "243",
+"ref": "quais são as minhas listas",
+"voice": "v20"
+},
+{
+"id": "244",
+"ref": "desligar o dispositivo shelly",
+"voice": "v20"
+},
+{
+"id": "245",
+"ref": "responder",
+"voice": "v20"
+},
+{
+"id": "246",
+"ref": "qual é o tempo perto de mim esta semana",
+"voice": "v20"
+},
+{
+"id": "247",
+"ref": "podes baixar o tom por favor",
+"voice": "v20"
+},
+{
+"id": "248",
+"ref": "toca músicas da minha playlist",
+"voice": "v20"
+},
+{
+"id": "249",
+"ref": "o que é um computador",
+"voice": "v21"
+},
+{
+"id": "250",
+"ref": "mostrar último email do marcos",
+"voice": "v21"
+},
+{
+"id": "251",
+"ref": "começa a reprodução do audiolivro do saramago",
+"voice": "v21"
+},
+{
+"id": "252",
+"ref": "produto de preço alto",
+"voice": "v21"
+},
+{
+"id": "253",
+"ref": "como está lá fora",
+"voice": "v21"
+},
+{
+"id": "254",
+"ref": "há novos emails",
+"voice": "v21"
+},
+{
+"id": "255",
+"ref": "quero que me lembre de levar o meu impermeável porque pode chover",
+"voice": "v21"
+},
+{
+"id": "256",
+"ref": "este é o dia mais quente no porto",
+"voice": "v21"
+},
+{
+"id": "257",
+"ref": "limpar o apartamento",
+"voice": "v21"
+},
+{
+"id": "258",
+"ref": "definir um alarme para as cinco e meia",
+"voice": "v21"
+},
+{
+"id": "259",
+"ref": "tweet ao atendimento ao cliente que estou muito desapontado com a interação recente",
+"voice": "v21"
+},
+{
+"id": "260",
+"ref": "coloca em modo silêncio até eu dizer o conrário",
+"voice": "v21"
+},
+{
+"id": "261",
+"ref": "quais foram as últimas cinco listas que fiz",
+"voice": "v22"
+},
+{
+"id": "262",
+"ref": "é tom cruise filho único",
+"voice": "v22"
+},
+{
+"id": "263",
+"ref": "reproduz o podcast ouvir falar de amor",
+"voice": "v22"
+},
+{
+"id": "264",
+"ref": "diz-me a data da inauguração do negócio do meu amigo sams",
+"voice": "v22"
+},
+{
+"id": "265",
+"ref": "qual a moeda da croácia",
+"voice": "v22"
+},
+{
+"id": "266",
+"ref": "que música é esta",
+"voice": "v22"
+},
+{
+"id": "267",
+"ref": "posso pedir entrega ao domicílio deste restaurante",
+"voice": "v22"
+},
+{
+"id": "268",
+"ref": "enviar uma resposta ao meu último email",
+"voice": "v22"
+},
+{
+"id": "269",
+"ref": "qual é a taxa de câmbio entre os e. u. a. e a china",
+"voice": "v22"
+},
+{
+"id": "270",
+"ref": "jogar solitário",
+"voice": "v22"
+},
+{
+"id": "271",
+"ref": "seguir as notícias sobre o orçamento de estado no futuro",
+"voice": "v22"
+},
+{
+"id": "272",
+"ref": "abrir os meus novos emails",
+"voice": "v22"
+},
+{
+"id": "273",
+"ref": "qual é actualmente a taxa de câmbio entre o dólar e o euro",
+"voice": "v23"
+},
+{
+"id": "274",
+"ref": "por favor fale mais baixo para mim",
+"voice": "v23"
+},
+{
+"id": "275",
+"ref": "eu tenho alguma coisa na minha lista de afazeres",
+"voice": "v23"
+},
+{
+"id": "276",
+"ref": "apagar completamente o meu calendário",
+"voice": "v23"
+},
+{
+"id": "277",
+"ref": "que horas são em zimbábue",
+"voice": "v23"
+},
+{
+"id": "278",
+"ref": "existem alguns emails com respeito à minha promoção",
+"voice": "v23"
+},
+{
+"id": "279",
+"ref": "qual é o meu evento do calendário",
+"voice": "v23"
+},
+{
+"id": "280",
+"ref": "orevena voice recorder mostra a página onde guardei as músicas",
+"voice": "v23"
+},
+{
+"id": "281",
+"ref": "por favor diz me sobre as últimas notícias acerca do cenário das eleições em lisboa",
+"voice": "v23"
+},
+{
+"id": "282",
+"ref": "desligar o alarme para as seis da manhã para quarta-feira",
+"voice": "v23"
+},
+{
+"id": "283",
+"ref": "o que há para o dia vinte de novembro",
+"voice": "v23"
+},
+{
+"id": "284",
+"ref": "quais são as melhores lojas de roupa na zona",
+"voice": "v23"
+},
+{
+"id": "285",
+"ref": "hibernar",
+"voice": "v24"
+},
+{
+"id": "286",
+"ref": "classificação",
+"voice": "v24"
+},
+{
+"id": "287",
+"ref": "lembrar me da próxima reunião às quatro da manhã de hoje",
+"voice": "v24"
+},
+{
+"id": "288",
+"ref": "que horas são no porto",
+"voice": "v24"
+},
+{
+"id": "289",
+"ref": "qual é a minha agenda para catorze de junho de dois mil e dezassete",
+"voice": "v24"
+},
+{
+"id": "290",
+"ref": "olly qual é a taxa de câmbio entre o dólar americano e o dólar australiano",
+"voice": "v24"
+},
+{
+"id": "291",
+"ref": "informação social",
+"voice": "v24"
+},
+{
+"id": "292",
+"ref": "lembra-me que no dia cinco de abril há uma reunião com o chefe",
+"voice": "v24"
+},
+{
+"id": "293",
+"ref": "configurar uber",
+"voice": "v24"
+},
+{
+"id": "294",
+"ref": "dá me o preço de abertura das ações da apple",
+"voice": "v24"
+},
+{
+"id": "295",
+"ref": "desliga as luzes do quarto",
+"voice": "v24"
+},
+{
+"id": "296",
+"ref": "mostrar a receita para biscoitos",
+"voice": "v24"
+},
+{
+"id": "297",
+"ref": "que dia da semana é o dia vinte e sete de junho",
+"voice": "v25"
+},
+{
+"id": "298",
+"ref": "diz me as horas",
+"voice": "v25"
+},
+{
+"id": "299",
+"ref": "mostrar últimos emails do olly",
+"voice": "v25"
+},
+{
+"id": "300",
+"ref": "por favor me mostre novos emails de miguel",
+"voice": "v25"
+},
+{
+"id": "301",
+"ref": "põe reunião de segunda feira no calendário para todas as segundas feiras",
+"voice": "v25"
+},
+{
+"id": "302",
+"ref": "porque é que o céu é azul",
+"voice": "v25"
+},
+{
+"id": "303",
+"ref": "volta um episódio atrás",
+"voice": "v25"
+},
+{
+"id": "304",
+"ref": "mostra uma lista com entrega ao domicílio de comida chinesa com mais avaliações",
+"voice": "v25"
+},
+{
+"id": "305",
+"ref": "ligar o rowenta",
+"voice": "v25"
+},
+{
+"id": "306",
+"ref": "quero ouvir música excelente",
+"voice": "v25"
+},
+{
+"id": "307",
+"ref": "põe eu tenho dois amores",
+"voice": "v25"
+},
+{
+"id": "308",
+"ref": "responder ao email que acabei de ler",
+"voice": "v25"
+},
+{
+"id": "309",
+"ref": "toca algo romântico",
+"voice": "v26"
+},
+{
+"id": "310",
+"ref": "como está a entrega do restaurante",
+"voice": "v26"
+},
+{
+"id": "311",
+"ref": "alexa torna as luzes mais brilhantes",
+"voice": "v26"
+},
+{
+"id": "312",
+"ref": "apaga a festa de aniversário amanhã às duas da tarde",
+"voice": "v26"
+},
+{
+"id": "313",
+"ref": "como está o tempo para esta semana",
+"voice": "v26"
+},
+{
+"id": "314",
+"ref": "toca a minha segunda playlist",
+"voice": "v26"
+},
+{
+"id": "315",
+"ref": "avisa-me às cinco horas",
+"voice": "v26"
+},
+{
+"id": "316",
+"ref": "o que é que consta nesta lista específica",
+"voice": "v26"
+},
+{
+"id": "317",
+"ref": "a que horas toca o meu despertador",
+"voice": "v26"
+},
+{
+"id": "318",
+"ref": "qual é a hora marcada para o correio de lisboa chegar ao porto",
+"voice": "v26"
+},
+{
+"id": "319",
+"ref": "verificar se tenho emails não lidos da mãe",
+"voice": "v26"
+},
+{
+"id": "320",
+"ref": "começa a ler livro",
+"voice": "v26"
+},
+{
+"id": "321",
+"ref": "quais são os destaques para o jogo de futebol desta noite",
+"voice": "v27"
+},
+{
+"id": "322",
+"ref": "fazer-me um café",
+"voice": "v27"
+},
+{
+"id": "323",
+"ref": "vamos jogar ao jogo do galo",
+"voice": "v27"
+},
+{
+"id": "324",
+"ref": "mudar as cores das luzes",
+"voice": "v27"
+},
+{
+"id": "325",
+"ref": "coscuvilhar sobre celebridades",
+"voice": "v27"
+},
+{
+"id": "326",
+"ref": "aniversário de casamento do john",
+"voice": "v27"
+},
+{
+"id": "327",
+"ref": "algum novo email do chefe",
+"voice": "v27"
+},
+{
+"id": "328",
+"ref": "que horas são agora no porto",
+"voice": "v27"
+},
+{
+"id": "329",
+"ref": "o que está a acontecer nas notícias pelo mundo hoje",
+"voice": "v27"
+},
+{
+"id": "330",
+"ref": "define o fuso horário",
+"voice": "v27"
+},
+{
+"id": "331",
+"ref": "qual a tendência no twitter",
+"voice": "v27"
+},
+{
+"id": "332",
+"ref": "eu tenho que estar em algum lugar entre oito da manhã e cinco da tarde hoje",
+"voice": "v27"
+},
+{
+"id": "333",
+"ref": "como vai a acção da coca-cola hoje",
+"voice": "v28"
+},
+{
+"id": "334",
+"ref": "qual é o nome do vocalista desta banda",
+"voice": "v28"
+},
+{
+"id": "335",
+"ref": "qual é o tempo neste momento",
+"voice": "v28"
+},
+{
+"id": "336",
+"ref": "são horas diferentes em lisboa",
+"voice": "v28"
+},
+{
+"id": "337",
+"ref": "cancela o leite da lista de compras",
+"voice": "v28"
+},
+{
+"id": "338",
+"ref": "põe a minha música favorita do último ano",
+"voice": "v28"
+},
+{
+"id": "339",
+"ref": "olá que horas eu posso pegar o mais próximo comboio",
+"voice": "v28"
+},
+{
+"id": "340",
+"ref": "qual a previsão do tempo na minha área hoje",
+"voice": "v28"
+},
+{
+"id": "341",
+"ref": "tempo na terça-feira",
+"voice": "v28"
+},
+{
+"id": "342",
+"ref": "podes dizer me o que é hipertrofia por favor",
+"voice": "v28"
+},
+{
+"id": "343",
+"ref": "manhã ou tarde",
+"voice": "v28"
+},
+{
+"id": "344",
+"ref": "alexa desliga a ventoinha no quarto principal",
+"voice": "v28"
+},
+{
+"id": "345",
+"ref": "toca a música desta playlist",
+"voice": "v29"
+},
+{
+"id": "346",
+"ref": "adicionaste a reunião com o tomás amanhã às nove da noite",
+"voice": "v29"
+},
+{
+"id": "347",
+"ref": "verificar emails de joana silva",
+"voice": "v29"
+},
+{
+"id": "348",
+"ref": "qual a definição de pda",
+"voice": "v29"
+},
+{
+"id": "349",
+"ref": "adicionar ao meu calendário o aniversário da belinha no dia doze de julho",
+"voice": "v29"
+},
+{
+"id": "350",
+"ref": "quando é a minha reunião",
+"voice": "v29"
+},
+{
+"id": "351",
+"ref": "dá-me uma breve definição de evacuação",
+"voice": "v29"
+},
+{
+"id": "352",
+"ref": "reorganize essa lista",
+"voice": "v29"
+},
+{
+"id": "353",
+"ref": "verificar emails de carla",
+"voice": "v29"
+},
+{
+"id": "354",
+"ref": "listar a próxima reunião",
+"voice": "v29"
+},
+{
+"id": "355",
+"ref": "responder ao email do marco",
+"voice": "v29"
+},
+{
+"id": "356",
+"ref": "filmes com boa avaliação no tomates ranking",
+"voice": "v29"
+}
+]

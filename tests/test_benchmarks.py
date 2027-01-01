@@ -18,7 +18,7 @@ class Benchmarks(unittest.TestCase):
         for name, r in runs.items():
             for s, x in r.items():
                 self.assertEqual(len(x["hyps"]), len(sets[s]), f"{name} {s}")
-                self.assertRegex(x["revision"], r"^[0-9a-f]{40}$")
+                self.assertRegex(x["revision"], r"^([0-9a-f]{40}|[0-9a-f]{64}|macOS [\d.]+)$")
 
     def test_numbers_in_the_readmes_are_measured(self):
         sets, runs = load()

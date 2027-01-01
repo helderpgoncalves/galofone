@@ -14,10 +14,14 @@ ROOT = Path(__file__).resolve().parents[2]
 SETS = {
     "parliament-test-clean": "Parliament, close microphone",
     "parliament-test-far": "Parliament, across a measured room, 0 to 10 dB",
+    "parliament-new-voices-clean": "Parliament, 34 other voices, close microphone",
+    "parliament-new-voices-far": "Parliament, 34 other voices, across a measured room, 0 to 10 dB",
+    "short-requests-clean": "Short requests read aloud, close microphone",
+    "short-requests-far": "Short requests read aloud, across a measured room, 0 to 10 dB",
     "common-voice-clean": "Read sentences, close microphone",
     "common-voice-far": "Read sentences, simulated table",
 }
-BASE = "nano"
+BASE = "nano", "nano-q8"  # the starting model of Galo: the first that was run on a set
 
 
 def load(root=ROOT):
@@ -37,7 +41,7 @@ def render(root=ROOT):
         "",
         "Written by `python -m galofone.report` from the transcripts in `benchmarks/`; the tests fail if it is edited by hand.",
         "",
-        "Word error rate in percent, lower is better, with its 95% interval over utterances. Greedy decoding, verbatim mode.",
+        "Word error rate in percent, lower is better, with its 95% interval over utterances. Each result file says the exact model and how it was run.",
         "",
     ]
     for s, title in SETS.items():
@@ -47,16 +51,17 @@ def render(root=ROOT):
             "",
             f"`{s}`: {len(items)} utterances, {len({x['voice'] for x in items})} voices.",
             "",
-            "| Model | Error | 95% interval | Swapped | Missing | Extra | Forms of Brazil | Against the starting model |",
-            "|---|---|---|---|---|---|---|---|",
+            "| Model | MB | Error | 95% interval | Swapped | Missing | Extra | Forms of Brazil | Against the starting model |",
+            "|---|---|---|---|---|---|---|---|---|",
         ]
+        base = next(n for n in BASE if s in runs[n])
         for name, r in sorted(((n, r[s]) for n, r in runs.items() if s in r), key=lambda x: score(items, x[1]["hyps"])["wer"]):
             q, against = score(items, r["hyps"]), "starting model"
-            if name != BASE:
-                p = paired(items, runs[BASE][s]["hyps"], r["hyps"])
+            if name != base:
+                p = paired(items, runs[base][s]["hyps"], r["hyps"])
                 against = f"{p['difference']:+.2f} [{p['low']:+.2f}, {p['high']:+.2f}], better on {p['voices_better']} of {p['voices']} voices"
             out.append(
-                f"| {name} (`{r['model']}`) | {q['wer']:.2f} | {q['low']:.2f} to {q['high']:.2f} | {q['swapped']} | {q['missing']} | {q['extra']} | {sum(len(brazilian(h)) for h in r['hyps'])} | {against} |"
+                f"| {name} (`{r['model']}`) | {r.get('size_mb') or ''} | {q['wer']:.2f} | {q['low']:.2f} to {q['high']:.2f} | {q['swapped']} | {q['missing']} | {q['extra']} | {sum(len(brazilian(h)) for h in r['hyps'])} | {against} |"
             )
         out.append("")
     out += [
@@ -72,6 +77,10 @@ def render(root=ROOT):
         "- Common Voice may have been in the training data of the models compared, ours included through the model it starts from.",
         "- The read sentences are looked at during development, to see that a gain holds outside parliament. Only the parliament test"
         " voices are kept unseen until a model is finished.",
+        "- `galo-development` is a model in training, not a release. Its training speech is parliament, like the parliament tests: there it"
+        " plays at home. The read sentences and the requests are the fairer comparison with the others.",
+        "- The 34 other voices and the requests are in no training of ours, but we look at them while we work. They are not the final test.",
+        "- Apple is the `SpeechTranscriber` of macOS 26, which iOS 26 also has. It was run on a Mac, not on an iPhone.",
         "- The development sets choose checkpoints and are not reported as results.",
         "",
     ]

@@ -20,25 +20,40 @@ A maioria dos modelos de voz em português é testada com português do Brasil e
 | Modelo | Parte de | Parâmetros | Para quê | Estado |
 |---|---|---|---|---|
 | **Galo** | Cohere Transcribe 2 Nano | 456M | o texto que se guarda | em treino |
-| **Pintainho** | TinyASR en-es-it-pt | 62M | texto em direto em aparelhos pequenos | planeado |
+| **Pintainho** | TinyASR en-es-it-pt | 62M | texto em direto em telemóveis e computadores pequenos | em treino |
 
 Separar as vozes não depende da língua e fica a cargo de um modelo que já existe. Ver a [arquitetura](docs/architecture.md).
 
-## De onde partimos
+## Em que ponto estamos
 
-Percentagem de palavras erradas (menos é melhor), antes de qualquer treino nosso:
+Percentagem de palavras erradas a 1 de janeiro de 2027 (menos é melhor). **Este Galo é um modelo em desenvolvimento, não uma
+versão publicada**, e treinou com fala do parlamento, o que o favorece nas duas primeiras linhas:
 
 <!-- benchmarks -->
-| Teste | Modelo de partida do Galo | O professor dele |
-|---|---|---|
-| Parlamento, microfone perto | 3,6 | |
-| Parlamento, do outro lado de uma sala medida | 9,2 | |
-| Frases lidas, microfone perto | 6,3 | 3,5 |
-| Frases lidas, mesa simulada | 20,7 | 11,5 |
+| Teste | Galo, em desenvolvimento | Apple Speech | Whisper large v3 turbo | Parakeet Ultra | De onde o Galo partiu |
+|---|---|---|---|---|---|
+| Tamanho | 335 MB | vem no sistema | 886 MB | 740 MB | 528 MB |
+| Parlamento, 34 vozes novas, perto | **4,5** | 6,1 | 4,7 | 5,4 | 5,1 |
+| Parlamento, 34 vozes novas, longe | **11,7** | 24,8 | 24,0 | 19,5 | 14,7 |
+| Frases lidas, perto | **5,9** | 6,0 | 7,1 | 9,3 | 6,0 |
+| Frases lidas, mesa simulada | **14,4** | 24,4 | 39,2 | 26,3 | 20,8 |
+| Pedidos curtos, perto | **8,9** | 9,0 | 9,8 | 11,7 | 10,0 |
+| Pedidos curtos, longe | **30,4** | 36,0 | 57,1 | 47,7 | 38,9 |
 <!-- /benchmarks -->
+
+Ao longe, a vantagem do Galo confirma-se contra os quatro. Ao perto, há empate com a Apple nas frases lidas e nos pedidos, e com o
+Whisper nos três testes: essas diferenças podem ser acaso.
+
+«Longe» e «mesa» são simulados a partir de gravações ao perto. A Apple foi medida num Mac, com o `SpeechTranscriber` que o iOS 26
+também tem. O Pintainho ainda erra mais do que a Apple e entra na tabela quando o treino acabar.
 
 Os intervalos, os tipos de erro e os limites estão em [docs/benchmarks.md](docs/benchmarks.md) (em inglês). Essa página é
 calculada a partir das transcrições em [`benchmarks/`](benchmarks), e os testes falham se um número não resultar delas.
+
+## Experimentar o programa
+
+Em [`app/`](app/README.md) há um programa para macOS, Linux e Windows, e uma biblioteca para iPhone e Android, que até agora só
+correu nos simuladores. Enquanto os nossos modelos não saem, é feito com o modelo de onde o Pintainho parte.
 
 ## Usar o código
 

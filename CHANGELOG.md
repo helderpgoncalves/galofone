@@ -5,6 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## Unreleased
 
 ### Added
+- Benchmarks against Apple Speech, Whisper large v3 turbo and two Parakeet models, and two new pairs of test sets.
 - Speech-MASSIVE pt-PT in training, for short sentences read aloud, and 30 of its voices as a test.
 - `galofone.select --aside`: voices and sittings of the training split kept for tests. 84 voices are set apart.
 - Training texts follow the spelling of Portugal, and the benchmarks count the forms of Brazil a model writes.

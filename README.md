@@ -20,25 +20,40 @@ how people talk in Portugal, in a meeting, with one computer on the table, and w
 | Model | Starts from | Parameters | For | State |
 |---|---|---|---|---|
 | **Galo** | Cohere Transcribe 2 Nano | 456M | the text you keep | training |
-| **Pintainho** (chick) | TinyASR en-es-it-pt | 62M | live text on small devices | planned |
+| **Pintainho** (chick) | TinyASR en-es-it-pt | 62M | live text on phones and small computers | training |
 
 Telling speakers apart does not depend on the language and is left to an existing model. See [architecture](docs/architecture.md).
 
-## Where it starts
+## Where it stands
 
-Word error rate, lower is better, before any training of ours:
+Word error rate on 1 January 2027, lower is better. **Galo here is a model in development, not a release**, and it trained on
+parliament speech, which favours it in the first two rows:
 
 <!-- benchmarks -->
-| Test | Galo's starting model | Its teacher |
-|---|---|---|
-| Parliament, close microphone | 3.6 | |
-| Parliament, across a measured room | 9.2 | |
-| Read sentences, close microphone | 6.3 | 3.5 |
-| Read sentences, simulated table | 20.7 | 11.5 |
+| Test | Galo, in development | Apple Speech | Whisper large v3 turbo | Parakeet Ultra | Where Galo started |
+|---|---|---|---|---|---|
+| Size | 335 MB | part of the system | 886 MB | 740 MB | 528 MB |
+| Parliament, 34 new voices, close | **4.5** | 6.1 | 4.7 | 5.4 | 5.1 |
+| Parliament, 34 new voices, across a room | **11.7** | 24.8 | 24.0 | 19.5 | 14.7 |
+| Read sentences, close | **5.9** | 6.0 | 7.1 | 9.3 | 6.0 |
+| Read sentences, simulated table | **14.4** | 24.4 | 39.2 | 26.3 | 20.8 |
+| Short requests, close | **8.9** | 9.0 | 9.8 | 11.7 | 10.0 |
+| Short requests, across a room | **30.4** | 36.0 | 57.1 | 47.7 | 38.9 |
 <!-- /benchmarks -->
+
+From far away, Galo's lead holds against all four. Close to the microphone it is a tie with Apple on read sentences and requests,
+and with Whisper on all three tests: those differences may be chance.
+
+"Across a room" and "table" are simulated from close recordings. Apple was run on a Mac, with the `SpeechTranscriber` that
+iOS 26 also has. Pintainho still makes more errors than Apple, and will be added when its training ends.
 
 Intervals, error types and limits are in [docs/benchmarks.md](docs/benchmarks.md). That page is computed from the transcripts
 in [`benchmarks/`](benchmarks), and the tests fail if a number does not follow from them.
+
+## Try the program
+
+[`app/`](app/README.md) has a program for macOS, Linux and Windows, and a library for iPhone and Android, which so far has run only
+in their simulators. Until our models are released it is built with the model Pintainho starts from.
 
 ## Use the code
 

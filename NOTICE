@@ -25,7 +25,8 @@ This work builds on the following, which keep their own licences:
   Reference texts of the parliament tests in benchmarks/ come from it, selected and with the speakers renumbered.
 - Speech-MASSIVE, B. Lee, I. Calapodescu, M. Gaido, M. Negri and L. Besacier, CC BY-NC-SA 4.0
   https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE
-  built on MASSIVE, Amazon, CC BY 4.0
+  built on MASSIVE, Amazon, CC BY 4.0. Sentences of 30 voices are in benchmarks/, under the same licence, with the speakers
+  renumbered.
 - Common Voice, Mozilla and its contributors, CC0 1.0
 - Room Impulse Response and Noise Database (OpenSLR 28), Apache License 2.0
 
