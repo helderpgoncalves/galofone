@@ -1,0 +1,30 @@
+12689 utterances 78.4 h 2000 rooms 843 sounds
+TEST {"step": 0, "mean": 7.22, "dev-clean": 3.93, "dev-far": 10.51, "extra": {"dev-clean": 91, "dev-far": 145}}
+50 loss 0.178 grad 9.95 rate 0.83 302x 25 GB
+100 loss 0.156 grad 8.48 rate 0.91 307x 25 GB
+TEST {"step": 125, "mean": 6.37, "dev-clean": 3.77, "dev-far": 8.97, "extra": {"dev-clean": 91, "dev-far": 125}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.86s/it]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.86s/it]
+150 loss 0.162 grad 8.28 rate 0.80 286x 25 GB
+200 loss 0.152 grad 8.84 rate 0.67 295x 26 GB
+250 loss 0.147 grad 8.58 rate 0.53 300x 26 GB
+TEST {"step": 250, "mean": 6.385, "dev-clean": 3.61, "dev-far": 9.16, "extra": {"dev-clean": 86, "dev-far": 143}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.95s/it]
+Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.95s/it]
+300 loss 0.148 grad 8.52 rate 0.38 298x 26 GB
+350 loss 0.132 grad 6.94 rate 0.25 301x 26 GB
+TEST {"step": 375, "mean": 6.155, "dev-clean": 3.52, "dev-far": 8.79, "extra": {"dev-clean": 81, "dev-far": 132}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.06s/it]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.06s/it]
+400 loss 0.146 grad 6.41 rate 0.14 299x 27 GB
+450 loss 0.132 grad 8.50 rate 0.07 299x 30 GB
+500 loss 0.134 grad 7.26 rate 0.05 301x 30 GB
+TEST {"step": 500, "mean": 6.16, "dev-clean": 3.54, "dev-far": 8.78, "extra": {"dev-clean": 84, "dev-far": 136}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.65s/it]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.65s/it]
+DONE
+touch: cannot touch 'done/pilot2': Permission denied

@@ -1,0 +1,38 @@
+# Experiments
+
+Every training run that led to a decision, those that failed included. The complete output of each is in
+[`benchmarks/logs`](../benchmarks/logs); paths and progress bars were taken out, nothing else.
+
+Machine: one NVIDIA GB10 with 121 GB shared by processor and graphics. PyTorch 2.14.1, torchaudio 2.11.0, Transformers 5.27.1, CUDA 13.0,
+driver 580.178.04. Seed 1 from run 10 on; the earlier ones did not fix every source of chance, so they will not repeat exactly. Errors below are on the development voices, close / far, in percent.
+
+Scoring changed on 31 December 2026 (*aspecto* = *aspeto*, and similar). The starting model went from 3.93 / 10.51 to 3.63 / 10.22 with no change
+to the model. **Compare numbers only inside one row.**
+
+| # | Question | What was done | Result | Decision |
+|---|---|---|---|---|
+| 01 | Does ordinary fine-tuning work? | 36.6 h, one learning rate | 3.93 / 10.51 → 4.42 / 13.36 after 150 steps: **worse** | stop, find out why |
+| 02 | And if each weight moves in proportion to its size? | 78.4 h, 500 steps | 3.93 / 10.51 → 3.54 / 8.78 | keep |
+| 03 | Can Galo take 135 MB? | 2 and 3 bits learned, 600 steps, from 02 | 3.54 / 8.78 → 4.21 / 11.02 | too much loss |
+| 04 | And 170 MB? | the same with more 3-bit weights | 3.54 / 8.78 → 3.68 / 9.41 | close passes the 0.3 limit, far fails. Later, with far more steps |
+| 05 | Which data? | first part of the corpus, filter of that day | 263.0 h, 679 voices | use |
+| 06 | Does more data help? | 263.0 h, 2400 steps | 3.93 / 10.51 → 3.39 / 7.30 | keep; it stops improving near step 2000 |
+| 07 | Does it hold for other people? | 06 averaged, on 34 voices of no training | 5.11 / 14.58 → 4.45 / 11.14, both intervals without zero; no text in 92 silent clips | holds |
+| 08 | The whole corpus | 223,009 utterances, 1368.5 h, 1009 voices examined | 114,689 kept: 705.1 h, 916 voices | use for the release |
+| 09 | Read sentences | Speech-MASSIVE, human words | 1,489 kept of 1,584: 1.62 h. The teacher misses 7.2% of its words | use, eight times over |
+| 10 | Pintainho on 705.1 h | full batches | **crash**: the torchaudio loss counts places in 32 bits on the GPU | loss in parts |
+| 11 | Again | the same | **invalid gradients** at step 16: torchaudio on the GPU with an empty text | silence has its own formula |
+| 12 | Again, with 09 | 1000 steps | 8.34 / 27.82 → 5.40 / 16.32 in full precision | but see 13 |
+| 13 | Does it survive its 4-bit file? | step 1000 of 12, rounded | 7.40 / 23.03: **most of the gain is lost**. Before training the file cost almost nothing | from step 1101 it learns with rounded weights. Running |
+
+Two changes that are not training, on the program with the model Pintainho starts from, development voices, far: bringing the sound to a normal
+level takes the error from 33.0 to 30.3, and a speech detector that needs less certainty (0.15 to start, 0.08 to go on) to 28.1. Close, nothing changes
+(8.46 and 8.47).
+
+## For who writes about this
+
+- Choices were made on the development sets, so results there are optimistic. The evidence is the [final test](protocol.md).
+- Each row is one run with one seed. None was repeated.
+- 01 to 06 came before the rule that keeps parliament sittings of the tests out of training; no voice was shared.
+- Rows 07 and 13 were measured apart from training. The transcripts of 07 are not in the repository; those of its compressed file are, as
+  `galo-development`.

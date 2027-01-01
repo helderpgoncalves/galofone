@@ -1,0 +1,14 @@
+AREA massive {'kept': 1489, 'apart': 95} hours 1.62 voices 115 panel 551 teacher apart 7.2
+EX | quero ouvir eu tenho dois amores do marco paulo novamente | Quero ouvir Eu Tenho Dois Amores de Marco Polo novamente | Quero ouvir Eu Tenho Dois Amores do Marco paulo novamente
+EX | qual o email que recebi da minha namorada | Qual o e-mail que recebi da minha namorada? | Qual o email que recebi da minha namorada?
+EX | olly recomenda uma comédia romântica na minha área | Holly, recomenda uma comédia romântica na minha área. | Olly recomenda uma comédia romântica na minha área.
+EX | define a ocorrência do evento todas as semanas | Defina a ocorrência do evento todas as semanas. | Define a ocorrência do evento todas as semanas.
+EX | ligar as luzes da minha casa | Tirar as luzes da minha casa. | Ligar as luzes da minha casa.
+EX | essa música de fundo é irritante | A música de fundo é irritante. | Essa música de fundo é irritante.
+EX | olly recebi algum e-mail da mãe ultimamente | Olhe, recebi algum e-mail da mãe ultimamente. | Olly recebi algum e-mail da mãe ultimamente.
+EX | cria um email que precisa de ser enviado à minha família | Crie um e-mail que precisa de ser enviado à minha família. | Cria um email que precisa de ser enviado à minha família.
+EX | actualizar caixa de entrada do email | Atualizar caixa de entrada do e-mail | Atualizar caixa de entrada do email
+EX | que alarmes estão definidos para a manhã | Que alarmes estão definidos para amanhã? | Que alarmes estão definidos para a manhã
+EX | lembrar me de pagar a renda todos os meses | Lembra-me de pagar a renda todos os meses. | Lembrar me de pagar a renda todos os meses.
+EX | ligar à mãe | Ligar a mãe | Ligar à mãe
+panel used 357 DONE

@@ -1,0 +1,32 @@
+12689 utterances 78.4 h 2000 rooms 843 sounds
+167.7 MB, 0 of 335 matrices at 2 bits
+TEST {"step": 0, "mean": 31.745, "dev-clean": 14.11, "dev-far": 49.38, "extra": {"dev-clean": 614, "dev-far": 2198}}
+50 loss 0.371 grad 25.55 rate 0.84 216x 29 GB
+100 loss 0.238 grad 16.69 rate 0.94 235x 29 GB
+150 loss 0.234 grad 12.66 rate 0.86 239x 29 GB
+TEST {"step": 150, "mean": 6.945, "dev-clean": 3.83, "dev-far": 10.06, "extra": {"dev-clean": 82, "dev-far": 145}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.46s/it]
+Writing model shards: 100%|██████████| 1/1 [00:04<00:00,  4.46s/it]
+200 loss 0.217 grad 17.36 rate 0.76 236x 31 GB
+250 loss 0.198 grad 13.47 rate 0.65 238x 31 GB
+300 loss 0.203 grad 13.70 rate 0.53 241x 31 GB
+TEST {"step": 300, "mean": 6.855, "dev-clean": 3.71, "dev-far": 10.0, "extra": {"dev-clean": 81, "dev-far": 158}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.44s/it]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.44s/it]
+350 loss 0.183 grad 10.38 rate 0.40 239x 31 GB
+400 loss 0.199 grad 11.04 rate 0.29 241x 32 GB
+450 loss 0.188 grad 11.65 rate 0.19 241x 35 GB
+TEST {"step": 450, "mean": 6.765, "dev-clean": 3.67, "dev-far": 9.86, "extra": {"dev-clean": 79, "dev-far": 151}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.56s/it]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.56s/it]
+500 loss 0.185 grad 11.61 rate 0.11 240x 35 GB
+550 loss 0.190 grad 13.29 rate 0.07 241x 35 GB
+600 loss 0.191 grad 13.77 rate 0.05 242x 35 GB
+TEST {"step": 600, "mean": 6.545, "dev-clean": 3.68, "dev-far": 9.41, "extra": {"dev-clean": 80, "dev-far": 141}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.50s/it]
+Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.50s/it]
+DONE

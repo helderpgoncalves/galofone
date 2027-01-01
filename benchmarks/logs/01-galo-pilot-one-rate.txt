@@ -1,0 +1,9 @@
+5911 utterances 36.6 h 2000 rooms 843 sounds
+TEST {"step": 0, "mean": 7.22, "dev-clean": 3.93, "dev-far": 10.51, "extra": {"dev-clean": 91, "dev-far": 145}}
+50 loss 0.177 grad 7.49 lr 1.3e-05 181x 25 GB
+100 loss 0.234 grad 11.61 lr 1.9e-05 185x 25 GB
+150 loss 0.216 grad 7.96 lr 1.7e-05 184x 25 GB
+TEST {"step": 150, "mean": 8.89, "dev-clean": 4.42, "dev-far": 13.36, "extra": {"dev-clean": 96, "dev-far": 210}}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:08<00:00,  8.64s/it]
+Writing model shards: 100%|██████████| 1/1 [00:08<00:00,  8.64s/it]

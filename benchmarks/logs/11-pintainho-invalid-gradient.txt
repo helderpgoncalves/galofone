@@ -1,0 +1,3 @@
+126601 utterances 718.1 h
+TEST {"step": 0, "dev-clean": 8.34, "dev-far": 27.82, "read-clean": 15.47, "read-far": 50.68}
+broken at step 16

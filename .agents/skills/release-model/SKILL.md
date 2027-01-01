@@ -13,3 +13,6 @@ disable-model-invocation: true
 5. Write the model card: what it is for, what it is bad at, data, results copied from `docs/benchmarks.md`, licence CC BY-NC-SA 4.0, the
    notices, a citation and the checksum of each file.
 6. Show it to the maintainer and wait for a clear yes before uploading anything.
+
+Follow `docs/protocol.md` for the final test and never edit what it says above its list of deviations. Every public statement needs a row in
+`docs/claims.md`, and every training run a row in `docs/experiments.md` with its log.

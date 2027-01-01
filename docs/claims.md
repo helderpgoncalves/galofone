@@ -3,6 +3,9 @@
 A statement of ours is here with its proof, or it is marked as not proven. Found one that is missing or wrong?
 [Open an issue](https://github.com/helderpgoncalves/galofone/issues).
 
+The [register of experiments](experiments.md) has every training run, with its original log. The [protocol](protocol.md) of the final test was
+published before the test.
+
 ## Proven
 
 | Statement | Proof | Check it yourself |
@@ -22,6 +25,11 @@ A statement of ours is here with its proof, or it is marked as not proven. Found
 | Delay of the live text on an Apple M1 ([architecture](architecture.md)) | the program that measures it, and our own model in place of the one it starts from |
 | The library runs in the iPhone simulator and the Android emulator | an automatic test |
 | Errors of the development model of Galo | its file, which is not released |
+
+## Said by others
+
+What we repeat from papers and model pages is linked where it is said, and is the authors' own figure: see the
+[research log](research.md). We reproduced none of it unless it says so.
 
 ## Not proven, and not claimed
 

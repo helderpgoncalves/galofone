@@ -1,0 +1,6 @@
+AREA nano {'panel-clean': 5.11, 'panel-far': 14.58, 'panel-verbs-clean': 13.02, 'panel-verbs-far': 21.83} wrote on silence 0 of 92 []
+AREA galo263 {'panel-clean': 4.45, 'panel-far': 11.14, 'panel-verbs-clean': 12.16, 'panel-verbs-far': 19.49} wrote on silence 0 of 92 []
+AREA verbs written clean {'nano': '88.7% of 53', 'galo263': '90.6% of 53'} voices better/worse 2 1
+AREA verbs written far {'nano': '67.9% of 53', 'galo263': '73.6% of 53'} voices better/worse 4 1
+AREA panel-clean {'voices': 34, 'difference': -0.66, 'low': -1.04, 'high': -0.29, 'voices_better': 14, 'voices_worse': 3, 'voices_that_count': 17.5}
+AREA panel-far {'voices': 34, 'difference': -3.44, 'low': -4.72, 'high': -2.2, 'voices_better': 24, 'voices_worse': 2, 'voices_that_count': 17.5}
