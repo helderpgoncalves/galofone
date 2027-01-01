@@ -74,7 +74,17 @@ def paired(items, old, new, rounds=4096):
         difference=round(total / words, 2),
         low=end(-200),
         high=end(200),
+        p=round((sum(abs(d) >= abs(total) - 1e-6 for d, _ in sums) + (not every)) / (len(sums) + (not every)), 5),
         voices_better=sum(d < 0 for d, _ in v),
         voices_worse=sum(d > 0 for d, _ in v),
         voices_that_count=round(words**2 / sum(n * n for _, n in v), 1),
     )
+
+
+def holm(ps):
+    """The p-values of several questions asked together, corrected by Holm's method, in the order given."""
+    out, worst = [0.0] * len(ps), 0.0
+    for rank, i in enumerate(sorted(range(len(ps)), key=ps.__getitem__)):
+        worst = max(worst, min(1.0, (len(ps) - rank) * ps[i]))
+        out[i] = worst
+    return out

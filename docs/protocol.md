@@ -49,7 +49,7 @@ The files that people will download, run by the program they will run:
 - Word error rate over all words of a set, with `galofone.score` as it is at the commit of the release. The same rules for all models.
 - Difference between two models by swapping them in whole voices, 4096 times at random; 95% interval as in `galofone.score.paired`.
 - The main question has four comparisons (two models, close and far) on `parliament-test` and `parliament-final` joined. Their p-values are
-  corrected by Holm's method. The secondary comparisons are reported with intervals and called exploratory.
+  corrected by Holm's method (`galofone.score.holm`). The secondary comparisons are reported with intervals and called exploratory.
 - Forms of Brazil and text written in silence are counted for every model.
 - The `verbs` sets hold sentences with a verb and a pronoun (*trata-se*), chosen for that. They are reported apart and never joined.
 
