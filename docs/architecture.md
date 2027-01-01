@@ -8,10 +8,10 @@ microphone ─┬─ Pintainho   live text while people talk     small devices
 
 | Part | Starts from | Why this one |
 |---|---|---|
-| Galo | [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), Apache 2.0 | lowest Portuguese error we found at its size; shares its vocabulary with the teacher |
+| Galo | [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), Apache 2.0 | lowest Portuguese error we found at its size, by the figures each author publishes; shares its vocabulary with the teacher |
 | Teacher | [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), 2.1B, Apache 2.0 | about half the error of Nano on our read sentences |
 | Pintainho | [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), Apache 2.0 | streams, and publishes training code and full-precision weights |
-| Voices | [Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization), OpenMDW 1.1 | up to 8 people, runs on every platform we target |
+| Voices | [Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization), OpenMDW 1.1 | up to 8 people, by its authors' account; not tested here yet |
 
 ## Live text
 
@@ -19,10 +19,10 @@ The live model listens again to the open sentence every 0.32 s and at each pause
 sentence. Before any training of ours, with the original TinyASR engine and weights on one core of an Apple M1 (20 read sentences
 in Portuguese, 155 words, beam 4), a word of the final text first shows 0.3 s after it was said (median; 90% within 0.7 s) and
 the sentence is fixed after 1.9 s, using 11% of that core. Phones have not been measured.
+This is one measurement of ours, and its program is not published yet.
 
 The network also learns with plain PyTorch and the transducer loss of torchaudio, through the port in
-[tinyasr.blood](https://github.com/mahimairaja/tinyasr.blood) (Apache 2.0), so its training needs neither k2 nor icefall. So far
-this was checked only on six utterances. `galofone.zipformer` is that network for whole batches; on 12 clips of
+[tinyasr.blood](https://github.com/mahimairaja/tinyasr.blood) (Apache 2.0), so its training needs neither k2 nor icefall. `galofone.zipformer` is that network for whole batches; on 12 clips of
 different lengths it writes the same text as the port it comes from.
 
 ## Decisions

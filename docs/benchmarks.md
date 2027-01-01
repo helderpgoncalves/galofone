@@ -115,5 +115,6 @@ Word error rate in percent, lower is better, with its 95% interval over utteranc
 - The read sentences are looked at during development, to see that a gain holds outside parliament. Only the parliament test voices are kept unseen until a model is finished.
 - `galo-development` is a model in training, not a release. Its training speech is parliament, like the parliament tests: there it plays at home. The read sentences and the requests are the fairer comparison with the others.
 - The 34 other voices and the requests are in no training of ours, but we look at them while we work. They are not the final test.
+- Recordings whose reference did not match what an independent recogniser heard were left out of the 34 other voices. Those where our teacher missed more than 70% of the words were left out of the requests. Both make the tests somewhat easier, for every model.
 - Apple is the `SpeechTranscriber` of macOS 26, which iOS 26 also has. It was run on a Mac, not on an iPhone.
 - The development sets choose checkpoints and are not reported as results.

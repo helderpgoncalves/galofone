@@ -182,6 +182,26 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_phone_writes_what_was_said() {
+        let wav = include_bytes!("../tests/fala.wav");
+        let x: Vec<f32> = wav[44..]
+            .chunks_exact(2)
+            .map(|b| i16::from_le_bytes([b[0], b[1]]) as f32 / 32768.0)
+            .collect();
+        let mut l = Listener::new(16_000).unwrap();
+        let mut said = String::new();
+        for part in x.chunks(1600) {
+            said += l.push(part).lines().next().unwrap_or("");
+        }
+        said += l.finish().lines().next().unwrap_or("");
+        let said = said.to_lowercase();
+        assert_eq!(
+            said.trim_end_matches(['.', '?', '!']),
+            "vamos jogar ao jogo do galo"
+        );
+    }
+
+    #[test]
     fn a_phone_hears_nothing_in_silence_and_can_start_again() {
         for rate in [16_000, 48_000] {
             let l = galofone_new(rate);

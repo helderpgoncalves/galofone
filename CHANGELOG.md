@@ -5,6 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## Unreleased
 
 ### Added
+- `docs/claims.md`: the proof of each public statement. The programs that ran the other models are in `benchmarks/run`.
 - Benchmarks against Apple Speech, Whisper large v3 turbo and two Parakeet models, and two new pairs of test sets.
 - Speech-MASSIVE pt-PT in training, for short sentences read aloud, and 30 of its voices as a test.
 - `galofone.select --aside`: voices and sittings of the training split kept for tests. 84 voices are set apart.

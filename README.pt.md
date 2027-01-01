@@ -12,8 +12,9 @@ resultado possa ser verificado quando chegar.
 
 ## Porquê
 
-A maioria dos modelos de voz em português é testada com português do Brasil e com pessoas a falar junto ao microfone. O Galofone
-é para a forma como se fala em Portugal, numa reunião, com um só computador na mesa, e sem que o áudio saia dele.
+O [FLEURS](https://huggingface.co/datasets/google/fleurs), um teste habitual dos modelos de voz, só tem português do Brasil, lido em voz alta. O Galofone
+é para a forma como se fala em Portugal, numa reunião, com um só computador na mesa, e sem que o áudio saia dele. É esse o
+objetivo: até agora foi medido com fala do parlamento e frases lidas, não com reuniões verdadeiras.
 
 ## Modelos
 
@@ -47,7 +48,7 @@ Whisper nos três testes: essas diferenças podem ser acaso.
 «Longe» e «mesa» são simulados a partir de gravações ao perto. A Apple foi medida num Mac, com o `SpeechTranscriber` que o iOS 26
 também tem. O Pintainho ainda erra mais do que a Apple e entra na tabela quando o treino acabar.
 
-Os intervalos, os tipos de erro e os limites estão em [docs/benchmarks.md](docs/benchmarks.md) (em inglês). Essa página é
+[O que afirmamos e como se confirma](docs/claims.md) (em inglês) traz a prova de cada afirmação. Os intervalos, os tipos de erro e os limites estão em [docs/benchmarks.md](docs/benchmarks.md) (em inglês). Essa página é
 calculada a partir das transcrições em [`benchmarks/`](benchmarks), e os testes falham se um número não resultar delas.
 
 ## Experimentar o programa

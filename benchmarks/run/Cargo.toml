@@ -1,0 +1,13 @@
+[package]
+name = "run"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+hound = "3.5"
+transcribe-cpp = "=0.6.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

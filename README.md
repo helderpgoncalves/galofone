@@ -12,8 +12,9 @@ result can be checked when it comes.
 
 ## Why
 
-Most Portuguese speech models are tested on Brazilian Portuguese and on people speaking into a microphone. Galofone is for
-how people talk in Portugal, in a meeting, with one computer on the table, and with the audio never leaving it.
+[FLEURS](https://huggingface.co/datasets/google/fleurs), a usual test for speech models, has only Brazilian Portuguese, read aloud. Galofone is for
+how people talk in Portugal, in a meeting, with one computer on the table, and with the audio never leaving it. That is the aim:
+so far it was measured on parliament and read speech, not on real meetings.
 
 ## Models
 
@@ -47,7 +48,7 @@ and with Whisper on all three tests: those differences may be chance.
 "Across a room" and "table" are simulated from close recordings. Apple was run on a Mac, with the `SpeechTranscriber` that
 iOS 26 also has. Pintainho still makes more errors than Apple, and will be added when its training ends.
 
-Intervals, error types and limits are in [docs/benchmarks.md](docs/benchmarks.md). That page is computed from the transcripts
+[What we claim and how to check it](docs/claims.md) lists the proof of each statement. Intervals, error types and limits are in [docs/benchmarks.md](docs/benchmarks.md). That page is computed from the transcripts
 in [`benchmarks/`](benchmarks), and the tests fail if a number does not follow from them.
 
 ## Try the program
