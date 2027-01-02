@@ -31,5 +31,6 @@ jobs:
       - run: ./get-models.sh start
       - run: cargo fmt -p galofone --check && cargo clippy --release --locked -p galofone -- -D warnings
         if: runner.os == 'Linux'
+      - run: node --test web/test.mjs
       - run: cargo test --release --locked -p galofone
       - run: cargo build --release --locked && cargo run --release --locked -- --version

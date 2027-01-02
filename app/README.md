@@ -20,6 +20,19 @@ Files must be WAV, from 8 kHz up. For others: `ffmpeg -i meeting.m4a meeting.wav
 With `--features galo` (needs CMake and a C++ compiler) the program can also use Galo, the large model, for the final text:
 `galofone meeting.wav --galo galo.gguf`. Pintainho finds the pauses, and Galo writes each stretch of up to 30 s.
 
+## Browser
+
+`web/` is a page that does the same in a browser, on a computer or a phone, with nothing to install. The sound stays in the page.
+
+```sh
+./get-models.sh start
+mkdir -p dist && cp web/*.js web/index.html models/*.wasm models/*.gz dist
+python3 -m http.server -d dist        # then open http://localhost:8000
+```
+
+The engine is the WebAssembly build that the authors of TinyASR publish. Its error is within 0.2 points of the program's (see
+[experiments](../docs/experiments.md), 19).
+
 ## iPhone
 
 ```sh
@@ -48,6 +61,9 @@ Put `libgalofone.so` in `jniLibs/arm64-v8a` and `android/Galofone.kt` in the sou
 `pending`.
 
 ## What was tested
+
+The page was tried in Chromium and WebKit, also at the size of a phone, with a file and, in Chromium, with a recording in the place of the
+microphone. On one core of an Apple M1 a file takes about a twelfth of its length, and live text about half of the core.
 
 The library runs, through its Swift and Kotlin wrappers, in the iPhone simulator (iOS 27.2) and the Android emulator (16 KB
 pages). **It was not yet tested on a real phone**, and the speed of a simulator says nothing about one.

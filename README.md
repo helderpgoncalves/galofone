@@ -55,14 +55,14 @@ Another rival, GigaAM v2 (828 MB), makes fewer errors on read sentences up close
 conversation. [All nine models and every interval](docs/benchmarks.md).
 
 "Across a room" and "table" are simulated from close recordings. Apple was run on a Mac, with the `SpeechTranscriber` that
-iOS 26 also has. Pintainho still makes more errors than Apple, and will be added when its training ends.
+iOS 26 also has. Pintainho will be added when its training ends.
 
 [What we claim and how to check it](docs/claims.md) lists the proof of each statement. Intervals, error types and limits are in [docs/benchmarks.md](docs/benchmarks.md). That page is computed from the transcripts
 in [`benchmarks/`](benchmarks), and the tests fail if a number does not follow from them.
 
 ## Try the program
 
-[`app/`](app/README.md) has a program for macOS, Linux and Windows, and a library for iPhone and Android, which so far has run only
+[`app/`](app/README.md) has a program for macOS, Linux and Windows, a page that runs in a browser, and a library for iPhone and Android, which so far has run only
 in their simulators. Until our models are released it is built with the model Pintainho starts from.
 
 ## Use the code

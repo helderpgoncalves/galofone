@@ -55,14 +55,14 @@ Outro rival, o GigaAM v2 (828 MB), erra menos nas frases lidas ao perto, 4,6, um
 menos do que ele. [Os nove modelos e todos os intervalos](docs/benchmarks.md).
 
 «Longe» e «mesa» são simulados a partir de gravações ao perto. A Apple foi medida num Mac, com o `SpeechTranscriber` que o iOS 26
-também tem. O Pintainho ainda erra mais do que a Apple e entra na tabela quando o treino acabar.
+também tem. O Pintainho entra na tabela quando o treino acabar.
 
 [O que afirmamos e como se confirma](docs/claims.md) (em inglês) traz a prova de cada afirmação. Os intervalos, os tipos de erro e os limites estão em [docs/benchmarks.md](docs/benchmarks.md) (em inglês). Essa página é
 calculada a partir das transcrições em [`benchmarks/`](benchmarks), e os testes falham se um número não resultar delas.
 
 ## Experimentar o programa
 
-Em [`app/`](app/README.md) há um programa para macOS, Linux e Windows, e uma biblioteca para iPhone e Android, que até agora só
+Em [`app/`](app/README.md) há um programa para macOS, Linux e Windows, uma página que corre no navegador, e uma biblioteca para iPhone e Android, que até agora só
 correu nos simuladores. Enquanto os nossos modelos não saem, é feito com o modelo de onde o Pintainho parte.
 
 ## Usar o código

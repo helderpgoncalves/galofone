@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'">
+<title>Galofone: fala para texto em português de Portugal</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d9d2, #3b413a); --strong: light-dark(#a3271c, #ff8f80); }
+  body { font: 1.0625rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; background: light-dark(#fbfcf9, #171a17); color: light-dark(#1d211c, #e8ebe5); }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .25rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 .75rem; }
+  button, .file { font: inherit; padding: .6rem 1.1rem; border: 1px solid var(--line); border-radius: .5rem; background: none; color: inherit; cursor: pointer; }
+  #talk { background: #a3271c; border-color: #a3271c; color: #fff; }
+  button:disabled, .file:has(:disabled) { opacity: .5; cursor: default; }
+  :is(button, .file):is(:focus-visible, :focus-within) { outline: 3px solid var(--strong); outline-offset: 2px; }
+  .file input { position: absolute; opacity: 0; width: 1px; }
+  #state { min-height: 1.6em; margin: 0; }
+  #text { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; min-height: 10rem; }
+  #text p { margin: 0 0 .6rem; }
+  #open { opacity: .65; }
+  footer { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .9375rem; }
+  a { color: var(--strong); }
+</style>
+</head>
+<body>
+<h1>Galofone</h1>
+<p>Fala para texto em português de Portugal, neste navegador. O som nunca sai do aparelho.</p>
+<div class="controls">
+  <button id="talk" disabled>Falar</button>
+  <label class="file">Abrir gravação<input id="file" type="file" accept="audio/*,video/*" disabled></label>
+  <button id="copy" disabled>Copiar texto</button>
+</div>
+<p id="state" role="status">A descarregar o modelo…</p>
+<main id="text"><div id="done" aria-live="polite"></div><p id="open"></p></main>
+<footer>Pintainho, 32 MB. Pode enganar-se: confirme o que for importante. Uso não comercial.
+  <a href="https://github.com/helderpgoncalves/galofone">Código, dados e resultados</a></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

@@ -41,5 +41,6 @@ What we repeat from papers and model pages is linked where it is said, and is th
   (TranscribePsy2 250M and 0.6B), and none of these tests is a real meeting.
 - That it does well with overlapping speakers, children, strong regional accents, or real recordings of a table.
 - Its speed, memory and battery use on a real phone.
-- That Pintainho beats Apple. Today it does not.
+- That Pintainho beats Apple. In development it makes fewer errors across a room in parliament and in read requests, and more in conversation and
+  on Common Voice.
 - That Common Voice was not in the training data of the models compared, ours included through the model it starts from.

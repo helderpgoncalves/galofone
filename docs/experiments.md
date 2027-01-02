@@ -24,11 +24,13 @@ to the model. **Compare numbers only inside one row.**
 | 11 | Again | the same | **invalid gradients** at step 16: torchaudio on the GPU with an empty text | silence has its own formula |
 | 12 | Again, with 09 | 1000 steps | 8.34 / 27.82 → 5.40 / 16.32 in full precision | but see 13 |
 | 13 | Does it survive its 4-bit file? | step 1000 of 12, rounded | 7.40 / 23.03: **most of the gain is lost**. Before training the file cost almost nothing | from step 1101 it learns with rounded weights |
-| 14 | 13 to the end | 8000 steps, rounded from 1101 on | 4.49 / 13.18 in training; its real file 4.59 / 13.84 (steps 7000, 7500 and 8000 averaged) | keep. The authors' detector of the end of a sentence costs 0.4 points far away, because we did not train it: without it 4.61 / 13.48 |
+| 14 | 13 to the end | 8000 steps, rounded from 1101 on | 4.49 / 13.18 in training; its real file 4.21 / 12.89 (steps 7000, 7500 and 8000 averaged) | keep. The authors' detector of the end of a sentence, which we did not train, costs up to 0.4 points: without it 4.13 / 12.45 |
 | 15 | Galo on 718.1 h | twice | **out of memory**: a silence of up to 12 s among a hundred short sentences stretches all of them | a silence lasts no longer than the speech it replaces |
 | 16 | Again | planned for 8000 steps | 3.63 / 10.22 → 2.97 / 7.22 after 1000 steps | stopped on purpose, to go on with conversation |
-| 17 | Real talk, where people overlap | Galo of 06, Pintainho of 14 and Apple on 10 interviews | error 22.1, 38.7 and 29.1%; of the words said while somebody else talked, 44, 64 and 53% lost | this is where the error is: learn from talk |
-| 18 | Podcasts of Portugal | TAGARELA: 4,256 shows, chosen whole, by the variety marked and by how people speak (*estou a fazer*, not *estou fazendo*) | 235 shows, 367 h before the second listener | running |
+| 17 | Real talk, where people overlap | Galo of 06, Pintainho of 14 and Apple on 10 interviews | error 22.1, 38.8 and 29.1%; of the words said while somebody else talked, 44, 64 and 53% lost | this is where the error is: learn from talk |
+| 18 | Podcasts of Portugal | TAGARELA: 4,256 shows, chosen whole, by the variety marked and by how people speak (*estou a fazer*, not *estou fazendo*) | 235 shows, 365.7 h. The teacher heard 187 h of them, in an order drawn by lot: 102.5 h kept, from 224 shows; 58 h go because the two texts disagree | use |
+| 19 | Why does the same Pintainho make fewer errors in a browser? | same file, same sound | program 4.59 / 13.84, browser 4.23 / 12.74: **our program asked for a beam of 0, which the browser takes as 4 and the program as 1** | program corrected: 4.21 / 12.89. Row 14 and 17 were measured again |
+| 20 | Galo learns from talk | from step 1200 of 16: 300 h of parliament, the podcasts twice and 500 h of made conversations, 8000 steps | | running |
 
 Two changes that are not training, on the program with the model Pintainho starts from, development voices, far: bringing the sound to a normal
 level takes the error from 33.0 to 30.3, and a speech detector that needs less certainty (0.15 to start, 0.08 to go on) to 28.1. Close, nothing changes

@@ -122,7 +122,7 @@ fn file(path: &str, a: &Args, m: &Models, galo: Option<&mut Galo>) -> Result<(),
     }
     if let Some(g) = galo {
         // Galo invents sentences where nobody speaks, so it does not get parts that are only silence.
-        let mut f = Transcription::new(m, "pt", 0)?;
+        let mut f = Transcription::new(m, "pt", tinyasr::DEFAULT_BEAM)?;
         f.push(&x);
         f.finish();
         let words: Vec<Word> = f.flatten().collect();
@@ -141,7 +141,7 @@ fn file(path: &str, a: &Args, m: &Models, galo: Option<&mut Galo>) -> Result<(),
             }
         }
     } else {
-        let mut f = Transcription::new(m, "pt", 0)?;
+        let mut f = Transcription::new(m, "pt", tinyasr::DEFAULT_BEAM)?;
         let names: Vec<&str> = a.names.iter().map(String::as_str).collect();
         f.set_context_phrases(&names, 1.5);
         let mut line: Vec<Word> = vec![];

@@ -75,3 +75,27 @@ jobs:
       - run: |
           if [ "$RUNNER_OS" = Windows ]; then 7z a "$NAME.zip" "$NAME"; else zip -qry "$NAME.zip" "$NAME"; fi
           gh release upload "$TAG" "$NAME.zip" -R "$GITHUB_REPOSITORY" --clobber
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+      - run: |
+          ./get-models.sh && node --test web/test.mjs
+          mkdir dist && cp web/*.js web/index.html models/*.wasm models/*.gz ../LICENSE-WEIGHTS ../NOTICE dist
+        working-directory: app
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: app/dist
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy

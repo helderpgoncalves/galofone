@@ -5,6 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## Unreleased
 
 ### Added
+- A page that runs Pintainho in a browser, from a file or the microphone (`app/web`).
 - `galofone.score` gives the p-value of a comparison, and corrects several of them by Holm's method, as the protocol asks.
 - Talk of several people: `galofone.talk` makes it for training and `galofone.together` measures it. The protocol now has a test of it.
 - `docs/protocol.md`: how the final test will be done, published before it. `docs/experiments.md`: every training run, failures included, with
@@ -23,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Distant voices are brought to a normal level, and the speech detector can be told to listen more closely.
 
 ### Fixed
+- The program reads files with a beam of 4, as the engine recommends, and not 1. Pintainho in development: 13.8 to 12.9% far, 4.6 to 4.2% near.
 - Training Pintainho with full batches no longer breaks the GPU's memory: the loss is worked out in parts.
 - Silence, which teaches Pintainho to write nothing, no longer gives invalid gradients on the GPU.
 - The filter no longer drops sentences for verbs such as "trata-se", which the older recogniser cuts to "se".
