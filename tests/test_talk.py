@@ -1,3 +1,4 @@
+import itertools
 import random
 import unittest
 
@@ -14,18 +15,30 @@ class Talk(unittest.TestCase):
     def setUp(self):
         rng = random.Random(0)
         self.items = [
-            dict(ID=f"{i}", at=i, duration=rng.uniform(1, 14), speaker_id=i % 20, text=f"Frase {i}.") for i in range(400)
+            dict(ID=f"{i}", at=i, duration=min(0.9 + rng.expovariate(0.3), 14), speaker_id=i % 20, text=f"Frase {i}.")
+            for i in range(400)
         ]
         self.made = list(conversations(self.items, 1, [-1.2, -0.4, 0.0, 0.3, 0.9]))
 
     def test_everybody_is_in_the_text_in_the_order_they_began(self):
         self.assertGreater(len(self.made), 100)
         for r in self.made:
-            said = [r["text"].split(CHANGE)[0], *(p["text"] for p in r["with"])]
-            self.assertEqual(r["text"], CHANGE.join(said))
-            self.assertEqual([p["start"] for p in r["with"]], sorted(p["start"] for p in r["with"]))
             who = [r["speaker_id"], *(p["speaker_id"] for p in r["with"])]
-            self.assertEqual(len(who), len(set(who)))
+            self.assertEqual(r["text"].count(CHANGE), sum(a != b for a, b in itertools.pairwise(who)))
+            self.assertEqual(r["text"].replace(CHANGE, " ").count("Frase"), len(who))
+            self.assertEqual([p["start"] for p in r["with"]], sorted(p["start"] for p in r["with"]))
+
+    def test_people_take_turns_and_come_back(self):
+        who = [[r["speaker_id"], *(p["speaker_id"] for p in r["with"])] for r in self.made]
+        self.assertTrue(all(2 <= len(set(w)) <= 3 for w in who))
+        self.assertGreater(sum(len(w) > len(set(w)) for w in who) / len(who), 0.7)
+
+    def test_nobody_talks_over_themselves(self):
+        for r in self.made:
+            end = {r["speaker_id"]: self.items[int(r["ID"].split("+")[0])]["duration"]}
+            for p in r["with"]:
+                self.assertGreaterEqual(p["start"], end.get(p["speaker_id"], 0))
+                end[p["speaker_id"]] = p["start"] + p["duration"]
 
     def test_nobody_is_cut(self):
         for r in self.made:
