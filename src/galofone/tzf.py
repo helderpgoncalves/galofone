@@ -1,8 +1,9 @@
 """Put trained weights in the file TinyASR's engine reads: the authors' file with new numbers in it.
 
-python -m galofone.tzf AUTHORS.tzf.gz TRAINED_DIR OUT.tzf.gz [--ear ON OFF]
+python -m galofone.tzf AUTHORS.tzf.gz TRAINED_DIR OUT.tzf.gz [--ear ON OFF] [--no-end]
 
-Every setting, the tokens and the detector of the end of a turn stay as they are. A weight is stored as the authors stored it:
+Every setting, the tokens and the detector of the end of a turn stay as they are. That detector reads the encoder, so it no longer
+fits one that has learned more: `--no-end` takes it out, and the engine then ends a sentence by the silence alone. A weight is stored as the authors stored it:
 4 bits with a scale for every 64 weights in the encoder, 8 bits with a scale a row elsewhere. A trained weight with no place in
 the file stops the export. The layout is the one of TinyASR's `export_tzf2.py` (Apache License 2.0).
 """
@@ -100,12 +101,18 @@ class File:
             codes = u[0::2] | (u[1::2] << 4)
         return codes.tobytes() + b"\0" * (-codes.size % 4) + scales.tobytes()
 
-    def save(self, path, new, ear=None):
+    def save(self, path, new, ear=None, end=True):
         """`ear`: how sure the speech detector must be to start and to go on listening. Far voices need less than the usual."""
         out = bytearray(self.raw)
         for name, x in new.items():
             data, at = self.store(name, x), self.weights[name][-1]
             out[at : at + len(data)] = data
+        if not end:  # under a name the engine does not look for, and blank, so that nothing else in the file moves
+            for name in [n for n in self.weights if n.startswith("eou_head.")]:
+                data, at = self.store(name, np.zeros(self.weights[name][0])), self.weights[name][-1]
+                out[at : at + len(data)] = data
+                at = self.raw.index(struct.pack("<H", len(name)) + name.encode(), self.words_at) + 2
+                out[at : at + 3] = b"off"
         if ear:
             if "vad_on" in self.words:
                 raise ValueError("the file already says how to listen")
@@ -157,13 +164,14 @@ def main():
     p.add_argument("trained")
     p.add_argument("out")
     p.add_argument("--ear", type=float, nargs=2)
+    p.add_argument("--no-end", action="store_true")
     a = p.parse_args()
     authors, trained, out = a.authors, a.trained, a.out
     file, new = File(authors), load_file(f"{trained}/model.safetensors")
     lost = sorted(set(new) - set(file.weights))
     if lost:
         raise SystemExit(f"trained, but with no place in the file: {lost}")
-    file.save(out, new, a.ear)
+    file.save(out, new, a.ear, not a.no_end)
     kept = sorted(set(file.weights) - set(new))
     print(f"{len(new)} weights written, {len(kept)} left as they were: {kept}")
 

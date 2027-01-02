@@ -1,0 +1,210 @@
+197856 utterances 720.0 h
+TEST {"step": 0, "dev-clean": 4.4, "dev-far": 13.17, "read-clean": 8.41, "read-far": 31.94, "talk30": 39.7}
+50 loss 0.876 grad 3.28 80x 23 GB
+100 loss 0.854 grad 2.84 115x 23 GB
+150 loss 0.861 grad 3.04 133x 24 GB
+200 loss 0.804 grad 2.93 145x 24 GB
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 201
+197856 utterances 720.0 h
+RESUMED at 201
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 201
+197856 utterances 720.0 h
+RESUMED at 201
+250 loss 0.832 grad 2.74 196x 24 GB
+    loss = model.loss(f, texts) / a.accumulate
+197856 utterances 720.0 h
+RESUMED at 201
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 201
+250 loss 0.825 grad 3.59 166x 12 GB
+300 loss 0.800 grad 3.20 141x 12 GB
+350 loss 0.796 grad 3.10 139x 12 GB
+400 loss 0.778 grad 3.47 149x 12 GB
+450 loss 0.772 grad 3.29 156x 12 GB
+500 loss 0.789 grad 3.23 161x 12 GB
+TEST {"step": 500, "dev-clean": 4.68, "dev-far": 13.89, "read-clean": 9.05, "read-far": 32.85, "talk30": 36.46}
+550 loss 0.757 grad 3.69 163x 12 GB
+600 loss 0.772 grad 3.13 167x 12 GB
+650 loss 0.808 grad 3.74 170x 12 GB
+700 loss 0.741 grad 3.46 172x 12 GB
+750 loss 0.798 grad 3.56 174x 12 GB
+800 loss 0.750 grad 2.15 176x 12 GB
+850 loss 0.747 grad 3.21 177x 12 GB
+900 loss 0.749 grad 3.61 179x 12 GB
+950 loss 0.745 grad 3.30 180x 12 GB
+1000 loss 0.737 grad 3.38 181x 12 GB
+TEST {"step": 1000, "dev-clean": 4.77, "dev-far": 13.92, "read-clean": 9.5, "read-far": 32.47, "talk30": 35.23}
+1050 loss 0.760 grad 3.52 182x 12 GB
+1100 loss 0.748 grad 3.40 182x 12 GB
+1150 loss 0.737 grad 2.83 183x 12 GB
+1200 loss 0.751 grad 2.95 184x 12 GB
+1250 loss 0.757 grad 2.87 185x 12 GB
+1300 loss 0.754 grad 2.94 185x 12 GB
+1350 loss 0.761 grad 3.40 186x 12 GB
+1400 loss 0.705 grad 3.32 187x 12 GB
+1450 loss 0.723 grad 2.79 187x 12 GB
+1500 loss 0.761 grad 3.13 187x 12 GB
+TEST {"step": 1500, "dev-clean": 4.7, "dev-far": 13.9, "read-clean": 9.05, "read-far": 32.24, "talk30": 33.89}
+1550 loss 0.720 grad 3.55 187x 12 GB
+1600 loss 0.735 grad 3.73 188x 12 GB
+1650 loss 0.692 grad 3.53 188x 12 GB
+1700 loss 0.690 grad 3.16 188x 12 GB
+1750 loss 0.701 grad 3.30 189x 12 GB
+1800 loss 0.720 grad 3.00 189x 12 GB
+1850 loss 0.702 grad 3.30 189x 12 GB
+1900 loss 0.690 grad 3.11 190x 12 GB
+1950 loss 0.723 grad 2.95 190x 12 GB
+2000 loss 0.718 grad 3.19 190x 12 GB
+TEST {"step": 2000, "dev-clean": 4.83, "dev-far": 14.08, "read-clean": 9.27, "read-far": 31.04, "talk30": 35.19}
+2050 loss 0.712 grad 3.21 185x 12 GB
+197856 utterances 720.0 h
+RESUMED at 2051
+197856 utterances 720.0 h
+RESUMED at 2051
+197856 utterances 720.0 h
+RESUMED at 2076
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 2076
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 2076
+197856 utterances 720.0 h
+RESUMED at 2076
+2100 loss 0.361 grad 3.39 142x 12 GB
+197856 utterances 720.0 h
+RESUMED at 2101
+2150 loss 0.711 grad 2.92 190x 12 GB
+197856 utterances 720.0 h
+RESUMED at 2151
+2200 loss 0.700 grad 3.03 195x 12 GB
+2250 loss 0.713 grad 2.94 194x 12 GB
+2300 loss 0.722 grad 3.73 196x 12 GB
+2350 loss 0.682 grad 3.23 196x 12 GB
+2400 loss 0.686 grad 2.82 186x 12 GB
+2450 loss 0.732 grad 3.11 151x 12 GB
+2500 loss 0.676 grad 3.41 138x 12 GB
+TEST {"step": 2500, "dev-clean": 4.82, "dev-far": 14.12, "read-clean": 9.05, "read-far": 30.29, "talk30": 34.46}
+2550 loss 0.702 grad 3.09 136x 12 GB
+2600 loss 0.695 grad 2.77 123x 12 GB
+2650 loss 0.676 grad 3.23 118x 12 GB
+2700 loss 0.696 grad 3.09 122x 12 GB
+197856 utterances 720.0 h
+RESUMED at 2726
+197856 utterances 720.0 h
+RESUMED at 2726
+197856 utterances 720.0 h
+RESUMED at 2726
+197856 utterances 720.0 h
+RESUMED at 2726
+2750 loss 0.334 grad 3.10 189x 12 GB
+197856 utterances 720.0 h
+RESUMED at 2751
+2800 loss 0.673 grad 3.05 123x 12 GB
+197856 utterances 720.0 h
+RESUMED at 2801
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 2801
+197856 utterances 720.0 h
+RESUMED at 2801
+197856 utterances 720.0 h
+RESUMED at 2801
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 2801
+2850 loss 0.692 grad 3.31 156x 12 GB
+2900 loss 0.672 grad 3.10 168x 12 GB
+2950 loss 0.712 grad 3.58 172x 12 GB
+3000 loss 0.685 grad 4.05 178x 12 GB
+TEST {"step": 3000, "dev-clean": 4.92, "dev-far": 13.73, "read-clean": 8.22, "read-far": 31.16, "talk30": 34.41}
+3050 loss 0.668 grad 2.83 178x 12 GB
+3100 loss 0.741 grad 3.25 183x 12 GB
+3150 loss 0.682 grad 2.54 185x 12 GB
+3200 loss 0.690 grad 3.09 186x 12 GB
+3250 loss 0.671 grad 3.87 187x 12 GB
+3300 loss 0.707 grad 3.53 189x 12 GB
+3350 loss 0.687 grad 3.51 190x 12 GB
+3400 loss 0.703 grad 3.30 190x 12 GB
+3450 loss 0.716 grad 3.33 190x 12 GB
+3500 loss 0.736 grad 3.28 190x 12 GB
+TEST {"step": 3500, "dev-clean": 4.74, "dev-far": 13.67, "read-clean": 8.78, "read-far": 30.71, "talk30": 34.19}
+3550 loss 0.689 grad 3.31 189x 12 GB
+3600 loss 0.694 grad 3.06 189x 12 GB
+3650 loss 0.687 grad 3.17 181x 12 GB
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 3651
+197856 utterances 720.0 h
+RESUMED at 3651
+197856 utterances 720.0 h
+197856 utterances 720.0 h
+RESUMED at 3651
+3700 loss 0.665 grad 4.44 175x 7 GB
+3750 loss 0.706 grad 4.06 176x 7 GB
+3800 loss 0.675 grad 2.86 177x 7 GB
+3850 loss 0.659 grad 3.75 176x 7 GB
+3900 loss 0.695 grad 3.23 177x 7 GB
+3950 loss 0.649 grad 2.48 177x 7 GB
+4000 loss 0.680 grad 3.26 177x 7 GB
+TEST {"step": 4000, "dev-clean": 4.73, "dev-far": 13.61, "read-clean": 8.75, "read-far": 30.44, "talk30": 33.71}
+4050 loss 0.656 grad 3.02 176x 7 GB
+4100 loss 0.669 grad 3.16 176x 7 GB
+4150 loss 0.662 grad 3.19 177x 7 GB
+4200 loss 0.685 grad 3.78 177x 7 GB
+4250 loss 0.675 grad 3.77 177x 8 GB
+4300 loss 0.678 grad 4.07 177x 8 GB
+4350 loss 0.688 grad 3.22 178x 8 GB
+4400 loss 0.690 grad 3.09 178x 8 GB
+4450 loss 0.660 grad 3.46 178x 8 GB
+4500 loss 0.690 grad 3.54 179x 8 GB
+TEST {"step": 4500, "dev-clean": 4.8, "dev-far": 13.49, "read-clean": 8.3, "read-far": 30.33, "talk30": 34.13}
+4550 loss 0.635 grad 3.57 178x 8 GB
+4600 loss 0.652 grad 3.55 178x 8 GB
+4650 loss 0.658 grad 3.56 177x 8 GB
+4700 loss 0.670 grad 3.27 177x 8 GB
+4750 loss 0.671 grad 3.21 177x 8 GB
+4800 loss 0.690 grad 3.47 177x 8 GB
+4850 loss 0.672 grad 2.61 177x 8 GB
+4900 loss 0.660 grad 3.11 177x 8 GB
+4950 loss 0.637 grad 4.27 177x 8 GB
+5000 loss 0.689 grad 2.86 177x 8 GB
+TEST {"step": 5000, "dev-clean": 4.8, "dev-far": 13.34, "read-clean": 8.41, "read-far": 30.52, "talk30": 33.96}
+5050 loss 0.692 grad 3.64 176x 8 GB
+5100 loss 0.663 grad 3.83 176x 8 GB
+5150 loss 0.644 grad 3.14 176x 8 GB
+5200 loss 0.641 grad 3.17 176x 8 GB
+5250 loss 0.673 grad 3.11 177x 8 GB
+5300 loss 0.672 grad 3.75 177x 8 GB
+5350 loss 0.677 grad 2.93 177x 8 GB
+5400 loss 0.692 grad 3.57 177x 8 GB
+5450 loss 0.653 grad 3.10 177x 8 GB
+5500 loss 0.676 grad 2.80 177x 8 GB
+TEST {"step": 5500, "dev-clean": 4.8, "dev-far": 13.26, "read-clean": 8.26, "read-far": 30.56, "talk30": 33.82}
+5550 loss 0.693 grad 2.94 176x 8 GB
+5600 loss 0.673 grad 2.71 176x 8 GB
+5650 loss 0.665 grad 2.96 176x 8 GB
+5700 loss 0.695 grad 3.81 176x 8 GB
+5750 loss 0.651 grad 3.70 176x 8 GB
+5800 loss 0.645 grad 4.00 176x 8 GB
+5850 loss 0.669 grad 2.80 176x 8 GB
+5900 loss 0.670 grad 3.90 176x 8 GB
+5950 loss 0.634 grad 3.16 176x 8 GB
+6000 loss 0.708 grad 2.91 176x 8 GB
+TEST {"step": 6000, "dev-clean": 4.79, "dev-far": 13.51, "read-clean": 8.37, "read-far": 30.41, "talk30": 33.91}
