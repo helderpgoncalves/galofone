@@ -51,10 +51,9 @@ In real conversation it beats Apple, Whisper and both Parakeets, but that lead c
 has not improved conversation yet**. The level there is high for every model because the reference keeps hesitations and repeated
 words. Some of the voices of the European Parliament may be in our training.
 
-Another rival, GigaAM v2 (828 MB), makes fewer errors on read sentences up close, 4.6, a difference that may be chance. Galo beats it in
-conversation. [All nine models and every interval](docs/benchmarks.md).
+Another rival, GigaAM v2 (828 MB), makes fewer errors on read sentences up close, 4.6, a difference that may be chance. [All nine models and every interval](docs/benchmarks.md).
 
-"Across a room" and "table" are simulated from close recordings. Apple was run on a Mac, with the `SpeechTranscriber` that
+"Across a room" and "table" are simulated from close recordings, with the same simulator Galo trained on and other rooms, which may favour it. Apple was run on a Mac, with the `SpeechTranscriber` that
 iOS 26 also has. Pintainho will be added when its training ends.
 
 [What we claim and how to check it](docs/claims.md) lists the proof of each statement. Intervals, error types and limits are in [docs/benchmarks.md](docs/benchmarks.md). That page is computed from the transcripts

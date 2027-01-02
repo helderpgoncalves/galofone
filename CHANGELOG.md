@@ -24,6 +24,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Distant voices are brought to a normal level, and the speech detector can be told to listen more closely.
 
 ### Fixed
+- Made conversations: people take short turns and come back, as in real interviews. Before, nobody spoke twice.
+- The measure of overlap is called what it is, and says swapped and missing words apart. It is not MIMO-WER, as we had written.
+- The interval beside each error rate draws whole voices, not sentences: wider where there are few voices.
+- Training stops if a mark between two people is missing from what it asks for.
 - Training asks for the mark between two people. Without it Galo learned to stop after the first voice.
 - The program reads files with a beam of 4, as the engine recommends, and not 1. Pintainho in development: 13.8 to 12.9% far, 4.6 to 4.2% near.
 - Training Pintainho with full batches no longer breaks the GPU's memory: the loss is worked out in parts.

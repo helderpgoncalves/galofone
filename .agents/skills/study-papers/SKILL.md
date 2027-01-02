@@ -8,15 +8,8 @@ description: Find and judge recent scientific work that could make Galofone more
 1. **Start from a weakness, not from a topic.** Read `docs/research.md` (what was already read and decided) and `docs/benchmarks.md`.
    Write the question as: *what lowers X without raising Y*. Do not read again what is settled there, unless something newer says otherwise.
 2. **Search the last 12 months first**, then the work they all cite. Use arXiv (`cs.CL`, `cs.SD`, `eess.AS`, `cs.LG`), the Interspeech,
-   ICASSP and ASRU proceedings, and model pages with a written recipe. Search in these directions as the question asks:
-
-   | Aim | Words that find it |
-   |---|---|
-   | Better | far-field ASR, pseudo-labels, noisy student, dialect adaptation, European Portuguese, rare words, contextual biasing |
-   | Smaller | low-bit QAT, codebook quantisation, layer pruning, distillation, vocabulary pruning |
-   | Faster | token merging, streaming transducer, speculative decoding, on-device ASR |
-   | Fairer | speaker-disjoint evaluation, accent bias, hallucination on silence |
-
+   ICASSP and ASRU proceedings, and model pages with a written recipe. Before calling an idea ours, try to find it
+   already done, with other words and in other fields (images, translation, clinical speech). Open the nearest one and cite it.
 3. **Read the paper, not its abstract.** Take the size and family of the model, the hours of speech, the error before and after with
    the same scoring, what it cost, and whether code and weights exist and under which licence. A result on read English says little
    about a Portuguese meeting: write that down.

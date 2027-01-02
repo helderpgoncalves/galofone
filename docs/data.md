@@ -59,5 +59,9 @@ cases and *estou fazendo* in 7%; where fewer than 60% are, it is 1 to 6%. A show
 
 A strict choice also favours easy speech, which every source writes alike. Whether it gives a better model is measured, not assumed.
 
-Overlapping voices are made by adding recordings, with real timing but without people reacting to each other. Podcasts were cleaned by
+The pauses and overlaps used to make conversations come from 62 interviews; the 18 drawn for the tests were left out. Most short turns come from
+podcasts, where the mark of a voice is that of its show, so a person who "comes back" may be somebody else of the same show. We have not
+counted how many podcast clips hold a second voice that the text leaves out.
+
+Overlapping voices are made by adding recordings, without people reacting to each other. Podcasts were cleaned by
 their authors with a program that remakes the sound, and are not meetings. Children and many regional accents are missing or rare. Expect worse results there.

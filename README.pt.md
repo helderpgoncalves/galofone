@@ -51,10 +51,9 @@ Na conversa real erra menos do que a Apple, o Whisper e os dois Parakeet, mas es
 treino ainda não melhorou a conversa**. Ali o erro é alto em todos os modelos, porque a referência guarda hesitações e repetições. Algumas
 das vozes do Parlamento Europeu podem estar no nosso treino.
 
-Outro rival, o GigaAM v2 (828 MB), erra menos nas frases lidas ao perto, 4,6, uma diferença que pode ser acaso. Na conversa, o Galo erra
-menos do que ele. [Os nove modelos e todos os intervalos](docs/benchmarks.md).
+Outro rival, o GigaAM v2 (828 MB), erra menos nas frases lidas ao perto, 4,6, uma diferença que pode ser acaso. [Os nove modelos e todos os intervalos](docs/benchmarks.md).
 
-«Longe» e «mesa» são simulados a partir de gravações ao perto. A Apple foi medida num Mac, com o `SpeechTranscriber` que o iOS 26
+«Longe» e «mesa» são simulados a partir de gravações ao perto, com o simulador do treino do Galo e outras salas, o que o pode favorecer. A Apple foi medida num Mac, com o `SpeechTranscriber` que o iOS 26
 também tem. O Pintainho entra na tabela quando o treino acabar.
 
 [O que afirmamos e como se confirma](docs/claims.md) (em inglês) traz a prova de cada afirmação. Os intervalos, os tipos de erro e os limites estão em [docs/benchmarks.md](docs/benchmarks.md) (em inglês). Essa página é

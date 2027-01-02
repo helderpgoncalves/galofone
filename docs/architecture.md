@@ -28,10 +28,12 @@ different lengths it writes the same text as the port it comes from.
 ## Decisions
 
 **Talk comes first.** The aim is a meeting. Training on parliament alone did not improve conversation ([benchmarks](benchmarks.md)). So the models
-also learn from podcasts of Portugal, and from small conversations made by `galofone.talk`: recordings of different people placed with the
-timing of real interviews, where one starts before the other ends or says a short word meanwhile. The text holds everybody, in the order
-they began, with the mark `<|spkchange|>` that the starting model already has in its vocabulary. Who each person is stays with the voices
-model.
+also learn from podcasts of Portugal, and from small conversations made by `galofone.talk`: recordings of two or three people who take short
+turns and **come back**, with pauses and overlaps drawn from real interviews. In 93% of the 28 s windows of those interviews somebody speaks
+again after another person; in our first made conversations nobody ever did ([experiments](experiments.md), 21 and 22). The text holds everybody, in the
+order they began, with the mark `<|spkchange|>` that the starting model already has in its vocabulary. Who each person is stays with the voices
+model. Still unlike a meeting: all voices of a conversation go through the same room response, as if they sat in one place, and a reply
+does not answer what was said before it.
 
 **The student hears a worse copy than the teacher.** The teacher writes down clean audio. The student gets half of it clean and
 half with the echo and noise of a room, and must produce the same text.
@@ -60,5 +62,7 @@ no place.
 4. the compressed file loses at most 0.3 points against the full one;
 5. it writes the Portuguese of Portugal: no more forms of Brazil than the starting model on any set, and none that is only a
    spelling on the development voices;
-6. in real talk of several people, Galo does not lose more of the words said while somebody else talks than its starting model;
-7. it is measured on the test voices once, after every choice has been made on the development voices.
+6. in real talk of several people, Galo does not lose more of the words in turns that overlap than its starting model;
+7. in the same talk, over all words, the upper end of the 95% interval of Galo minus its starting model is below +1.5 points. We write
+   "better in conversation" only if that interval leaves out zero;
+8. it is measured on the test voices once, after every choice has been made on the development voices.

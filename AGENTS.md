@@ -17,7 +17,7 @@ Training needs Linux, an NVIDIA card and `pip install -e ".[train]"`: `docs/trai
 ## Rules that are never broken
 
 1. **No number is typed by hand.** Results go into `benchmarks/results` as transcripts; `galofone.report` does the arithmetic.
-2. **The test sets are for finished models.** Choose checkpoints, mixes and compression on `dev-*`. Look at `test-*` once per model.
+2. **The final sets are for finished models.** Choose everything on the development sets. The final sets run once, from a clean copy at a tagged commit.
 3. **Test voices, rooms and references never reach training.** References never come from the teacher.
 4. **Say what is not known.** "Better" needs a paired interval that leaves out zero. Otherwise write "no clear difference".
 5. **No private audio.** No client, meeting or user recording in training, tests, issues or examples.

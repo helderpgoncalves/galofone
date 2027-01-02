@@ -1,7 +1,7 @@
 # Experiments
 
-Every training run that led to a decision, those that failed included. The complete output of each is in
-[`benchmarks/logs`](../benchmarks/logs); paths and progress bars were taken out, nothing else.
+Every training run that led to a decision, those that failed included. The output of each training is in
+[`benchmarks/logs`](../benchmarks/logs), without paths and progress bars. Rows 17 to 19 are measurements, not trainings, and have no log there.
 
 Machine: one NVIDIA GB10 with 121 GB shared by processor and graphics. PyTorch 2.14.1, torchaudio 2.11.0, Transformers 5.27.1, CUDA 13.0,
 driver 580.178.04. Seed 1 from run 10 on; the earlier ones did not fix every source of chance, so they will not repeat exactly. Errors below are on the development voices, close / far, in percent.
@@ -27,11 +27,12 @@ to the model. **Compare numbers only inside one row.**
 | 14 | 13 to the end | 8000 steps, rounded from 1101 on | 4.49 / 13.18 in training; its real file 4.21 / 12.89 (steps 7000, 7500 and 8000 averaged) | keep. The authors' detector of the end of a sentence, which we did not train, costs up to 0.4 points: without it 4.13 / 12.45 |
 | 15 | Galo on 718.1 h | twice | **out of memory**: a silence of up to 12 s among a hundred short sentences stretches all of them | a silence lasts no longer than the speech it replaces |
 | 16 | Again | planned for 8000 steps | 3.63 / 10.22 → 2.97 / 7.22 after 1000 steps | stopped on purpose, to go on with conversation |
-| 17 | Real talk, where people overlap | Galo of 06, Pintainho of 14 and Apple on 10 interviews | error 22.1, 38.8 and 29.1%; of the words said while somebody else talked, 44, 64 and 53% lost | this is where the error is: learn from talk |
+| 17 | Real talk, where people overlap | Galo of 06, Pintainho of 14 and Apple on 10 interviews | error 22.1, 38.7 and 29.1%; in turns that overlap, 44, 64 and 53% of the words swapped or missing. Measured later, the model Galo starts from: 22.4%, no clear difference (+0.30 [-0.42, +0.99]) | learn from talk. Most of the missing words, 62%, are **outside** overlap |
 | 18 | Podcasts of Portugal | TAGARELA: 4,256 shows, chosen whole, by the variety marked and by how people speak (*estou a fazer*, not *estou fazendo*) | 235 shows, 365.7 h. The teacher heard 187 h of them, in an order drawn by lot: 102.5 h kept, from 224 shows; 58 h go because the two texts disagree | use |
 | 19 | Why does the same Pintainho make fewer errors in a browser? | same file, same sound | program 4.59 / 13.84, browser 4.23 / 12.74: **our program asked for a beam of 0, which the browser takes as 4 and the program as 1** | program corrected: 4.21 / 12.89. Row 14 and 17 were measured again |
 | 20 | Galo learns from talk | from step 1200 of 16: 300 h of parliament, the podcasts twice and 500 h of made conversations | after 1000 steps, of the second voice in made conversations 36.5% of the words lost, against 22.2% before: **worse**. The program that prepares the text asked for no mark between people, so the model learned to stop at the first | stopped; the mark is asked for, and all labels of 3,000 lines checked |
-| 21 | Again | the same, 8000 steps | | running |
+| 21 | Again | the same, with the mark | after 1000 steps, in the real 4-bit file, on the 10 interviews: 22.0% against 22.4% for the starting model, no clear difference (-0.43 [-2.12, +1.15]). In turns that overlap, missing words 28.6 → 17.2%, but swapped 15.1 → 24.0% | paused at 1000: in its made conversations nobody speaks twice and there are 1.7 changes of person in each, against 93% of windows and 5.3 changes in 28 s of real talk |
+| 22 | Does talk where people come back teach more? | same start, same seed, same speech of one person; 400 h of conversations of short turns where people return (95%, 8.0 changes in 28 s) | | running. Rule written before the result: 21 and 22 at step 1000 on the 10 interviews, the lower error goes on; a tie goes to 22 |
 
 Two changes that are not training, on the program with the model Pintainho starts from, development voices, far: bringing the sound to a normal
 level takes the error from 33.0 to 30.3, and a speech detector that needs less certainty (0.15 to start, 0.08 to go on) to 28.1. Close, nothing changes
@@ -40,7 +41,9 @@ level takes the error from 33.0 to 30.3, and a speech detector that needs less c
 ## For who writes about this
 
 - Choices were made on the development sets, so results there are optimistic. The evidence is the [final test](protocol.md).
-- Each row is one run with one seed. None was repeated.
+- Each row is one run with one seed. None was repeated, so none of them proves a method: 21 and 22 also differ in overlap and number of changes.
+- `talk30`, in the logs from 20 on, is the 10 development interviews cut in 90 pieces. It is not a separate test.
+- The overlaps of those interviews are marked by hand in whole stretches: all 304 overlapping turns start and end exactly with the other person's.
 - 01 to 06 came before the rule that keeps parliament sittings of the tests out of training; no voice was shared.
 - Rows 07 and 13 were measured apart from training. The transcripts of 07 are not in the repository; those of its compressed file are, as
   `galo-development`.

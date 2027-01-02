@@ -27,4 +27,4 @@ official record without a person checking it.
 - [x] A licence for the weights that holds under both licences FalAR shows
 - [ ] Model card with data, limits and results of the final test
 - [ ] Checksums of every file
-- [ ] The seven release conditions in [architecture](architecture.md) met, with the transcripts in `benchmarks/`
+- [ ] The eight release conditions in [architecture](architecture.md) met, with the transcripts in `benchmarks/`
