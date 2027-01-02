@@ -43,7 +43,7 @@ def render(root=ROOT):
         "",
         "Written by `python -m galofone.report` from the transcripts in `benchmarks/`; the tests fail if it is edited by hand.",
         "",
-        "Word error rate in percent, lower is better, with its 95% interval over utterances. Each result file says the exact model and how it was run.",
+        "Word error rate in percent, lower is better, with its 95% interval, drawing whole voices. Each result file says the exact model and how it was run.",
         "",
     ]
     for s, title in SETS.items():
