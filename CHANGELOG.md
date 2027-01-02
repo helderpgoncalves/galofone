@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Distant voices are brought to a normal level, and the speech detector can be told to listen more closely.
 
 ### Fixed
+- The program no longer stops, losing the rest of the file, when Galo repeats itself without end: that part is written by Pintainho.
 - Made conversations: people take short turns and come back, as in real interviews. Before, nobody spoke twice.
 - The measure of overlap is called what it is, and says swapped and missing words apart. It is not MIMO-WER, as we had written.
 - The interval beside each error rate draws whole voices, not sentences: wider where there are few voices.
