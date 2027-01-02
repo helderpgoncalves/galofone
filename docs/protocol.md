@@ -54,6 +54,9 @@ The files that people will download, run by the program they will run:
 - Forms of Brazil and text written in silence are counted for every model.
 - The `verbs` sets hold sentences with a verb and a pronoun (*trata-se*), chosen for that. They are reported apart and never joined.
 
+The program that does all of it is `benchmarks/run/final.py`. It was tried on development sets on 2 January 2027, and refuses sound whose
+fingerprint is not the one above.
+
 ## Rules
 
 1. One run. If a program fails, the cause is fixed and written here, and every model is run again.
