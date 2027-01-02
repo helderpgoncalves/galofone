@@ -19,13 +19,16 @@ def count(x, h):
 
 
 def score(items, hyps):
-    err, words, parts = [], [], [0, 0, 0]
-    for x, h in zip(items, hyps):
+    """Word error rate with its 95% interval, by drawing whole voices: sentences of one person are not separate evidence."""
+    by, parts = collections.defaultdict(lambda: [0, 0]), [0, 0, 0]
+    for i, (x, h) in enumerate(zip(items, hyps, strict=True)):
         n, *wrong = count(x, h)
         parts = [a + b for a, b in zip(parts, wrong)]
-        err.append(sum(wrong))
-        words.append(n)
-    rng, ix = random.Random(1), range(len(items))
+        voice = by[x.get("voice", i)]
+        voice[0] += sum(wrong)
+        voice[1] += n
+    err, words = zip(*by.values())
+    rng, ix = random.Random(1), range(len(err))
     boot = sorted(
         100 * sum(err[i] for i in s) / sum(words[i] for i in s) for s in (rng.choices(ix, k=len(ix)) for _ in range(1000))
     )

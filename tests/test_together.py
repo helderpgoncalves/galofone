@@ -20,10 +20,11 @@ class Together(unittest.TestCase):
             "Ontem fui ao mercado comprar peixe. Estava fresco? Sim.",
             "Ontem fui ao mercado estava fresco comprar peixe sim",
         ):
-            self.assertEqual(count(TALK, text), [9, 0, 0, 0, 8, 0], text)
+            self.assertEqual(count(TALK, text), [9, 0, 0, 0, 8, 0, 0], text)
 
     def test_the_voice_that_was_not_written_is_counted_as_lost(self):
-        self.assertEqual(count(TALK, "Ontem fui ao mercado comprar peixe. Sim."), [9, 0, 2, 0, 8, 2])
+        self.assertEqual(count(TALK, "Ontem fui ao mercado comprar peixe. Sim."), [9, 0, 2, 0, 8, 0, 2])
+        self.assertEqual(count(TALK, "Ontem fui ao mercado comprar peixe. Estava frio? Sim."), [9, 1, 0, 0, 8, 1, 0])
 
     def test_nobody_may_change_their_own_order(self):
         self.assertGreater(sum(count(TALK, "Comprar peixe ontem fui ao mercado. Estava fresco? Sim.")[1:4]), 0)

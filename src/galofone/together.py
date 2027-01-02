@@ -1,9 +1,12 @@
 """Errors in the talk of several people, where two of them may speak at the same time.
 
-python -m galofone.together SET.json TRANSCRIPTS.json
+python -m galofone.together SET.json TRANSCRIPTS.json [OTHER.json]
+
+With a second model, its difference from the first, by swapping the two in whole conversations.
 
 A set is a list of {"wav", "voice", "said": [{"who", "a", "b", "text"}, ...]}. A model writes one text. Two people who talk together
-have no right order between them, so any order is accepted, as long as each person keeps their own: this is MIMO-WER with one output.
+have no right order between them, so the words of one may come between those of the other, as long as each keeps their own order. That
+is kinder than MIMO-WER, where a turn may not be broken. Everybody but the person who talks most counts as one, in the order they began.
 Sounds of hesitation do not count, in the reference or in the transcript.
 """
 
@@ -13,6 +16,7 @@ import sys
 
 import numpy as np
 
+from .score import paired
 from .text import spoken
 
 SOUNDS = re.compile(r"(?<![\w-])(?:hum|ah|hã|eh|hm|uh|ham|ahn)(?![\w-])[,.…]*\s*", re.I)
@@ -74,7 +78,10 @@ except ImportError:
 
 
 def count(x, text):
-    """[words, swapped, missing, extra, words said while somebody else talked, and of those, how many were lost]."""
+    """[words, swapped, missing, extra, words of turns that overlap another person's, and of those, swapped and missing].
+
+    The references say when a turn starts and ends, not when each word is said: in a turn that overlaps, every word counts.
+    """
     said = sorted(x["said"], key=lambda s: s["a"])
     much = {}
     for s in said:
@@ -92,14 +99,32 @@ def count(x, text):
     code = lambda ws: np.array([number.setdefault(w, len(number)) for w in ws], np.int32)
     a, b, extra = _align(code(lines[0]), code(lines[1]), code(words(text)))
     how, together = np.concatenate([a, b]), np.array(over[0] + over[1], bool)
-    return [int(v) for v in (len(how), (how == 1).sum(), (how == 2).sum(), extra, together.sum(), (how[together] > 0).sum())]
+    return [
+        int(v)
+        for v in (
+            len(how),
+            (how == 1).sum(),
+            (how == 2).sum(),
+            extra,
+            together.sum(),
+            *((how[together] == k).sum() for k in (1, 2)),
+        )
+    ]
 
 
 def main():
-    items, texts = (json.load(open(f, encoding="utf-8")) for f in sys.argv[1:3])
-    n, swapped, missing, extra, together, lost = np.sum([count(x, t) for x, t in zip(items, texts, strict=True)], 0)
+    items, *models = (json.load(open(f, encoding="utf-8")) for f in sys.argv[1:])
+    counts = [[count(x, t) for x, t in zip(items, texts, strict=True)] for texts in models]
+    for c in counts:
+        show(*np.sum(c, 0))
+    if len(counts) == 2:
+        print(json.dumps(paired(items, *([c[:4] for c in of] for of in counts))))
+
+
+def show(n, swapped, missing, extra, together, wrong, gone):
     print(f"{n} words, error {100 * (swapped + missing + extra) / n:.1f}%: {swapped} swapped, {missing} missing, {extra} extra")
-    print(f"{together} words said while somebody else talked, {100 * lost / max(together, 1):.1f}% lost")
+    share = 100 / max(together, 1)
+    print(f"{together} words in turns that overlap: {wrong * share:.1f}% swapped, {gone * share:.1f}% missing")
 
 
 if __name__ == "__main__":
