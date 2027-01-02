@@ -178,7 +178,7 @@ def main():
             save_file({k: v.contiguous() for k, v in copy.deepcopy(model.state_dict()).items()}, f"{to}/model.safetensors")
             shutil.copy(f"{a.init}/tokens.json", to)
             json.dump(hyps, open(f"{to}/hyps.json", "w"), ensure_ascii=False)
-        if step % 100 == 0 or step == a.steps:
+        if step % 25 == 0 or step == a.steps:
             state = dict(model=model.state_dict(), opt=opt.state_dict(), rate=rate.state_dict(), step=step)
             torch.save(state, keep + ".new")
             os.replace(keep + ".new", keep)

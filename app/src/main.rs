@@ -91,11 +91,14 @@ impl Galo {
         ))
     }
 
-    fn write(&mut self, x: &[f32]) -> Result<String, String> {
-        self.0
-            .run(x, &self.1)
-            .map(|r| r.text.trim().to_string())
-            .map_err(|e| e.to_string())
+    /// Nothing, if the model began to repeat itself without end: what Pintainho wrote is better than that, and than stopping.
+    fn write(&mut self, x: &[f32]) -> Result<Option<String>, String> {
+        use transcribe_cpp::Error::{OutputRepetition, OutputTruncated};
+        match self.0.run(x, &self.1) {
+            Ok(r) => Ok(Some(r.text.trim().to_string())),
+            Err(OutputTruncated { .. } | OutputRepetition { .. }) => Ok(None),
+            Err(e) => Err(e.to_string()),
+        }
     }
 }
 
@@ -108,7 +111,7 @@ impl Galo {
         Err("este programa foi feito sem o Galo: veja app/README.md".into())
     }
 
-    fn write(&mut self, _: &[f32]) -> Result<String, String> {
+    fn write(&mut self, _: &[f32]) -> Result<Option<String>, String> {
         unreachable!()
     }
 }
@@ -132,7 +135,10 @@ fn file(path: &str, a: &Args, m: &Models, galo: Option<&mut Galo>) -> Result<(),
             if silent && !words.iter().any(|w| w.start < to && w.end > from) {
                 continue;
             }
-            let line = g.write(y)?;
+            let line = g.write(y)?.unwrap_or_else(|| {
+                let here = |w: &&Word| w.start < to && w.end > from;
+                text(&words.iter().filter(here).cloned().collect::<Vec<_>>())
+            });
             if !line.is_empty() {
                 println!(
                     "{}{line}",
@@ -318,7 +324,7 @@ fn live(a: &Args, m: &Models, mut galo: Option<Galo>) -> Result<(), String> {
                                 .min(kept.len())
                         };
                         let better = g.write(&kept[place(start - 0.2)..place(end + 0.3)])?;
-                        if !better.is_empty() {
+                        if let Some(better) = better.filter(|b| !b.is_empty()) {
                             line = better;
                         }
                         let done = place(end);
