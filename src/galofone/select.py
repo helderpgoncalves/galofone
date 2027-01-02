@@ -104,7 +104,7 @@ def main():
         people, sittings = {str(r["speaker_id"]) for r in kept_apart}, {sitting(r) for r in kept_apart}
     if a.aside:
         more = json.load(open(a.aside))
-        people, sittings = people | set(more["voices"]), sittings | set(more["sittings"])
+        people, sittings = people | {str(x) for x in more["voices"]}, sittings | {str(x) for x in more["sittings"]}
     with open(a.out, "w") as out:
         for f in a.labels:
             for r in map(json.loads, open(f)):

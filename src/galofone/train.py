@@ -79,6 +79,8 @@ class Collate:
         # The processor asks for no special word but the last, and so never for the mark between two people: a model taught
         # that way stops after the first of them. Each label is the word after the one that goes in.
         x["labels"][:, :-1][x["decoder_input_ids"][:, 1:] == self.change] = self.change
+        if int((x["labels"] == self.change).sum()) != sum(t.count(CHANGE) for _, t in batch):
+            raise ValueError("a mark between two people is missing from what the model is asked to write")
         return dict(x)
 
 
