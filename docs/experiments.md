@@ -30,7 +30,8 @@ to the model. **Compare numbers only inside one row.**
 | 17 | Real talk, where people overlap | Galo of 06, Pintainho of 14 and Apple on 10 interviews | error 22.1, 38.8 and 29.1%; of the words said while somebody else talked, 44, 64 and 53% lost | this is where the error is: learn from talk |
 | 18 | Podcasts of Portugal | TAGARELA: 4,256 shows, chosen whole, by the variety marked and by how people speak (*estou a fazer*, not *estou fazendo*) | 235 shows, 365.7 h. The teacher heard 187 h of them, in an order drawn by lot: 102.5 h kept, from 224 shows; 58 h go because the two texts disagree | use |
 | 19 | Why does the same Pintainho make fewer errors in a browser? | same file, same sound | program 4.59 / 13.84, browser 4.23 / 12.74: **our program asked for a beam of 0, which the browser takes as 4 and the program as 1** | program corrected: 4.21 / 12.89. Row 14 and 17 were measured again |
-| 20 | Galo learns from talk | from step 1200 of 16: 300 h of parliament, the podcasts twice and 500 h of made conversations, 8000 steps | | running |
+| 20 | Galo learns from talk | from step 1200 of 16: 300 h of parliament, the podcasts twice and 500 h of made conversations | after 1000 steps, of the second voice in made conversations 36.5% of the words lost, against 22.2% before: **worse**. The program that prepares the text asked for no mark between people, so the model learned to stop at the first | stopped; the mark is asked for, and all labels of 3,000 lines checked |
+| 21 | Again | the same, 8000 steps | | running |
 
 Two changes that are not training, on the program with the model Pintainho starts from, development voices, far: bringing the sound to a normal
 level takes the error from 33.0 to 30.3, and a speech detector that needs less certainty (0.15 to start, 0.08 to go on) to 28.1. Close, nothing changes

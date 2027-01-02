@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Distant voices are brought to a normal level, and the speech detector can be told to listen more closely.
 
 ### Fixed
+- Training asks for the mark between two people. Without it Galo learned to stop after the first voice.
 - The program reads files with a beam of 4, as the engine recommends, and not 1. Pintainho in development: 13.8 to 12.9% far, 4.6 to 4.2% near.
 - Training Pintainho with full batches no longer breaks the GPU's memory: the loss is worked out in parts.
 - Silence, which teaches Pintainho to write nothing, no longer gives invalid gradients on the GPU.

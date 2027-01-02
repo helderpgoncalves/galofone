@@ -22,7 +22,7 @@ from .audio import RATE, Reader, across, noise
 from .evaluate import transcribe
 from .score import score
 from .squeeze import Squeezed, divergence, megabytes, plan
-from .talk import hear
+from .talk import CHANGE, hear
 
 PROMPT = "<|startofcontext|><|startoftranscript|><|pnc|><|verbatim|><|pt|>"
 
@@ -68,6 +68,7 @@ def groups(model, step):
 class Collate:
     def __init__(self, processor):
         self.processor = processor
+        self.change = processor.tokenizer.convert_tokens_to_ids(CHANGE)
 
     def __call__(self, batch):
         torch.set_num_threads(1)
@@ -75,6 +76,9 @@ class Collate:
             audio=[y for y, _ in batch], text=[PROMPT + t + "<|endoftext|>" for _, t in batch], output_labels=True
         )
         x.pop("audio_chunk_index", None)
+        # The processor asks for no special word but the last, and so never for the mark between two people: a model taught
+        # that way stops after the first of them. Each label is the word after the one that goes in.
+        x["labels"][:, :-1][x["decoder_input_ids"][:, 1:] == self.change] = self.change
         return dict(x)
 
 

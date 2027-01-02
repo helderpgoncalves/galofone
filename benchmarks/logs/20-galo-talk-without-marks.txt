@@ -1,0 +1,28 @@
+292467 utterances 1018.0 h 2000 rooms 843 sounds
+TEST {"step": 0, "mean": 12.284, "dev-clean": 2.86, "dev-far": 7.44, "read-clean": 4.58, "read-far": 21.85, "talk30": 24.69, "extra": {"dev-clean": 71, "dev-far": 118, "read-clean": 19, "read-far": 82, "talk30": 143}}
+50 loss 0.626 grad 16.78 rate 0.25 311x 21 GB
+100 loss 0.607 grad 12.32 rate 0.50 311x 21 GB
+150 loss 0.533 grad 10.94 rate 0.75 304x 21 GB
+200 loss 0.523 grad 11.36 rate 1.00 310x 21 GB
+250 loss 0.550 grad 14.13 rate 1.00 309x 21 GB
+300 loss 0.500 grad 14.97 rate 1.00 312x 21 GB
+350 loss 0.514 grad 11.98 rate 1.00 313x 21 GB
+400 loss 0.470 grad 10.06 rate 0.99 317x 21 GB
+450 loss 0.506 grad 11.12 rate 0.99 318x 21 GB
+500 loss 0.498 grad 14.80 rate 0.99 320x 22 GB
+TEST {"step": 500, "mean": 12.5, "dev-clean": 3.02, "dev-far": 7.34, "read-clean": 4.65, "read-far": 22.79, "talk30": 24.7, "extra": {"dev-clean": 71, "dev-far": 116, "read-clean": 16, "read-far": 107, "talk30": 151}}
+550 loss 0.481 grad 12.03 rate 0.99 314x 22 GB
+600 loss 0.472 grad 9.67 rate 0.99 316x 22 GB
+650 loss 0.475 grad 11.55 rate 0.98 316x 22 GB
+700 loss 0.464 grad 11.22 rate 0.98 318x 22 GB
+750 loss 0.473 grad 10.63 rate 0.98 319x 22 GB
+800 loss 0.476 grad 12.31 rate 0.98 320x 22 GB
+850 loss 0.450 grad 12.64 rate 0.97 320x 22 GB
+900 loss 0.467 grad 10.00 rate 0.97 321x 22 GB
+950 loss 0.445 grad 19.18 rate 0.97 322x 22 GB
+1000 loss 0.437 grad 11.88 rate 0.96 323x 22 GB
+TEST {"step": 1000, "mean": 12.77, "dev-clean": 3.07, "dev-far": 7.24, "read-clean": 5.29, "read-far": 22.79, "talk30": 25.46, "extra": {"dev-clean": 71, "dev-far": 112, "read-clean": 27, "read-far": 108, "talk30": 140}}
+1050 loss 0.461 grad 13.77 rate 0.96 320x 22 GB
+1100 loss 0.464 grad 12.31 rate 0.96 321x 22 GB
+1150 loss 0.446 grad 10.59 rate 0.95 321x 22 GB
+1200 loss 0.448 grad 14.50 rate 0.95 319x 22 GB
