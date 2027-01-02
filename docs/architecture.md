@@ -21,6 +21,10 @@ in Portuguese, 155 words, beam 4), a word of the final text first shows 0.3 s af
 the sentence is fixed after 1.9 s, using 11% of that core. Phones have not been measured.
 This is one measurement of ours, and its program is not published yet.
 
+A whole meeting of 40 minutes given to the phone library 0.1 s at a time, on an Apple M1 with Pintainho of run 14: 42% of one core, at most
+539 MB of memory, of which about 130 MB are the model, and 99% of the pieces answered within 0.1 s (the slowest 0.3 s). It is the library that phones
+use, but not a phone.
+
 The network also learns with plain PyTorch and the transducer loss of torchaudio, through the port in
 [tinyasr.blood](https://github.com/mahimairaja/tinyasr.blood) (Apache 2.0), so its training needs neither k2 nor icefall. `galofone.zipformer` is that network for whole batches; on 12 clips of
 different lengths it writes the same text as the port it comes from.
